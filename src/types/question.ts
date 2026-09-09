@@ -24,6 +24,8 @@ export interface Question {
 export interface QuestionCatalog {
   source: 'iface'
   sourceVersion: string
+  /** Fingerprint of the published catalog. Used to isolate cache entries across catalog releases. */
+  catalogVersion: string
   count: number
   categories: Array<{ name: QuestionCategory; count: number }>
   questions: Question[]

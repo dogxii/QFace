@@ -25,6 +25,7 @@ interface GeneratedQuestion {
   id: string
   ref: string
   slug: string
+  aliases?: string[]
   category: string
   module: string
   difficulty: 1 | 2 | 3
@@ -211,11 +212,28 @@ function serialize(questions: GeneratedQuestion[]) {
     name,
     count: questions.filter((question) => question.category === name).length,
   }))
+  // Keep CDN and browser caches isolated when an immutable ID, route, or question changes.
+  // `contentHash` already fingerprints the public question payload without its own hash field.
+  const catalogVersion = createHash('sha256')
+    .update(
+      JSON.stringify(
+        questions.map(({ id, ref, slug, aliases, contentHash }) => ({
+          id,
+          ref,
+          slug,
+          aliases,
+          contentHash,
+        })),
+      ),
+    )
+    .digest('hex')
+    .slice(0, 16)
 
   return `${JSON.stringify(
     {
       source: 'iface',
       sourceVersion: '0.19.0',
+      catalogVersion,
       count: questions.length,
       categories,
       questions,

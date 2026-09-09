@@ -3,7 +3,8 @@ import { getQuestionStatsRows, toQuestionStats } from '../../_lib/question-stats
 import { isKnownQuestionId } from '../../_lib/questions'
 import type { Env } from '../../_lib/types'
 
-const cacheControl = 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600'
+// Stats are inexpensive to read but must not keep a pre-migration catalog mapping alive for an hour.
+const cacheControl = 'public, max-age=60, s-maxage=60, stale-while-revalidate=60'
 
 export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
   const rows = (await getQuestionStatsRows(env)).filter((row) => isKnownQuestionId(row.source_id))

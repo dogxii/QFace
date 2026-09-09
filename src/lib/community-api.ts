@@ -1,4 +1,4 @@
-import { getQuestionBySlug } from '@/lib/questions'
+import { getQuestionBySlug, questionCatalog } from '@/lib/questions'
 import type {
   CommentKind,
   CommunityComment,
@@ -80,7 +80,7 @@ interface QuestionStatsPayload {
   stats: QuestionStatsMap
 }
 
-const questionStatsCacheKey = 'qface:question-stats:v2'
+const questionStatsCacheKey = `qface:question-stats:${questionCatalog.catalogVersion}`
 const questionStatsCacheTtl = 5 * 60 * 1000
 
 function isQuestionStatsPayload(payload: unknown): payload is { stats: QuestionStatsMap } {
@@ -431,7 +431,9 @@ export async function getQuestionStats() {
 
   try {
     const payload = await parseResponse<QuestionStatsPayload>(
-      await fetch('/api/questions/stats', { credentials: 'omit' }),
+      await fetch(`/api/questions/stats?catalog=${questionCatalog.catalogVersion}`, {
+        credentials: 'omit',
+      }),
     )
     if (isQuestionStatsPayload(payload)) {
       writeQuestionStatsCache(payload)
