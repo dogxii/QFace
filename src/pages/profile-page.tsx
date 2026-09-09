@@ -133,7 +133,11 @@ function ProfileQuestionRow({
   return (
     <article className="note-row">
       <div className="note-row__content">
-        <Link className="note-row__title" to="/q/$sourceId" params={{ sourceId }}>
+        <Link
+          className="note-row__title"
+          to="/q/$slug"
+          params={{ slug: question?.slug ?? sourceId }}
+        >
           {question?.title ?? sourceId}
         </Link>
         <div className="note-row__meta">
@@ -153,7 +157,7 @@ function ProfileQuestionRow({
         {preview ? <p>{preview}</p> : null}
         {!preview && emptyText ? <p className="note-row__placeholder">{emptyText}</p> : null}
       </div>
-      <Link className="answer-state" to="/q/$sourceId" params={{ sourceId }}>
+      <Link className="answer-state" to="/q/$slug" params={{ slug: question?.slug ?? sourceId }}>
         打开
       </Link>
     </article>

@@ -96,7 +96,7 @@ function sortQuestions(
 ) {
   if (sort === 'default') return questions
 
-  const order = new Map(questions.map((question, index) => [question.sourceId, index]))
+  const order = new Map(questions.map((question, index) => [question.id, index]))
   const descending = sort.startsWith('-')
   const field = getSortField(sort)
 
@@ -105,15 +105,12 @@ function sortQuestions(
     if (field === 'difficulty') value = left.difficulty - right.difficulty
     if (field === 'discussion')
       value =
-        (questionStats[left.sourceId]?.commentCount ?? 0) -
-        (questionStats[right.sourceId]?.commentCount ?? 0)
-    if (field === 'mastery')
-      value = (masteryMap[left.sourceId] ?? 0) - (masteryMap[right.sourceId] ?? 0)
+        (questionStats[left.id]?.commentCount ?? 0) - (questionStats[right.id]?.commentCount ?? 0)
+    if (field === 'mastery') value = (masteryMap[left.id] ?? 0) - (masteryMap[right.id] ?? 0)
     if (field === 'answered')
-      value =
-        Number(answeredSourceIds.has(left.sourceId)) - Number(answeredSourceIds.has(right.sourceId))
+      value = Number(answeredSourceIds.has(left.id)) - Number(answeredSourceIds.has(right.id))
     if (value !== 0) return descending ? -value : value
-    return (order.get(left.sourceId) ?? 0) - (order.get(right.sourceId) ?? 0)
+    return (order.get(left.id) ?? 0) - (order.get(right.id) ?? 0)
   })
 }
 
@@ -437,19 +434,19 @@ export function HomePage() {
           <div className="question-list">
             {pageQuestions.length ? (
               pageQuestions.map((question, index) => {
-                const answered = answeredSourceIds.has(question.sourceId)
-                const commentCount = questionStats[question.sourceId]?.commentCount ?? 0
+                const answered = answeredSourceIds.has(question.id)
+                const commentCount = questionStats[question.id]?.commentCount ?? 0
 
                 return (
-                  <article className="question-row" key={question.sourceId}>
+                  <article className="question-row" key={question.id}>
                     <div className="question-row__index" aria-hidden="true">
                       {String((page - 1) * pageSize + index + 1).padStart(2, '0')}
                     </div>
                     <div className="question-row__content">
                       <Link
                         className="question-row__title"
-                        to="/q/$sourceId"
-                        params={{ sourceId: question.sourceId }}
+                        to="/q/$slug"
+                        params={{ slug: question.slug }}
                       >
                         {question.title}
                       </Link>
@@ -459,22 +456,22 @@ export function HomePage() {
                     </div>
                     <Link
                       className="question-discussion-count"
-                      to="/q/$sourceId"
-                      params={{ sourceId: question.sourceId }}
+                      to="/q/$slug"
+                      params={{ slug: question.slug }}
                       aria-label={`${commentCount} 条讨论`}
                     >
                       {commentCount}
                     </Link>
                     <MasteryStars
-                      sourceId={question.sourceId}
-                      value={masteryMap[question.sourceId] ?? 0}
+                      sourceId={question.id}
+                      value={masteryMap[question.id] ?? 0}
                       onChange={setMastery}
                     />
                     <Link
                       className="answer-state"
                       data-answered={answered ? 'true' : undefined}
-                      to="/q/$sourceId"
-                      params={{ sourceId: question.sourceId }}
+                      to="/q/$slug"
+                      params={{ slug: question.slug }}
                     >
                       {answered ? '已答' : '未答'}
                     </Link>

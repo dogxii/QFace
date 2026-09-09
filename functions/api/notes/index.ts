@@ -1,12 +1,12 @@
 import { requireAuth } from '../../_lib/auth'
 import { assertSameOrigin, json, readJson } from '../../_lib/http'
+import { cleanQuestionId, isKnownQuestionId } from '../../_lib/questions'
 import type { Env } from '../../_lib/types'
 import {
   cleanMastery,
   cleanNoteSaveAction,
   cleanOptionalContent,
   cleanPublicCommentKind,
-  cleanSourceId,
   type NoteSaveAction,
   type PublicCommentKind,
 } from '../../_lib/validators'
@@ -220,7 +220,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const sourceId = url.searchParams.get('sourceId')
 
   if (sourceId) {
-    const note = await getNoteForResponse(env, auth.user.id, cleanSourceId(sourceId))
+    const note = await getNoteForResponse(env, auth.user.id, cleanQuestionId(sourceId))
 
     return json({ note: note ? toNote(note) : null })
   }
@@ -241,14 +241,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     .bind(auth.user.id)
     .all<NoteRow>()
 
-  return json({ notes: rows.results.map(toNote) })
+  return json({ notes: rows.results.filter((row) => isKnownQuestionId(row.source_id)).map(toNote) })
 }
 
 export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
   assertSameOrigin(request)
   const auth = await requireAuth(request, env)
   const body = await readJson<SaveNoteBody>(request)
-  const sourceId = cleanSourceId(body.sourceId)
+  const sourceId = cleanQuestionId(body.sourceId)
   const kind = cleanKind(body.kind)
   const action = cleanNoteSaveAction(body.action)
   const existing = await getStoredNote(env, auth.user.id, sourceId)

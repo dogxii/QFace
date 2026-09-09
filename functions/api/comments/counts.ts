@@ -2,8 +2,8 @@ import { getAuth } from '../../_lib/auth'
 import { canViewExperience, getExperienceAccessByCommentSource } from '../../_lib/experiences'
 import { json } from '../../_lib/http'
 import { getQuestionStatsRowsForSourceIds } from '../../_lib/question-stats'
+import { cleanCommentSourceId, isExperienceCommentSourceId } from '../../_lib/questions'
 import type { Env } from '../../_lib/types'
-import { cleanSourceId } from '../../_lib/validators'
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const url = new URL(request.url)
@@ -13,7 +13,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     .map((item) => item.trim())
     .filter(Boolean)
     .slice(0, 100)
-    .map(cleanSourceId)
+    .map(cleanCommentSourceId)
 
   if (!sourceIds.length) return json({ counts: {} })
 
@@ -23,7 +23,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const visibleSourceIds: string[] = []
 
   for (const sourceId of sourceIds) {
-    if (!sourceId.startsWith('exp-')) {
+    if (!isExperienceCommentSourceId(sourceId)) {
       visibleSourceIds.push(sourceId)
       continue
     }

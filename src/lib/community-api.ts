@@ -1,3 +1,4 @@
+import { getQuestionBySlug } from '@/lib/questions'
 import type {
   CommentKind,
   CommunityComment,
@@ -79,7 +80,7 @@ interface QuestionStatsPayload {
   stats: QuestionStatsMap
 }
 
-const questionStatsCacheKey = 'qface:question-stats:v1'
+const questionStatsCacheKey = 'qface:question-stats:v2'
 const questionStatsCacheTtl = 5 * 60 * 1000
 
 function isQuestionStatsPayload(payload: unknown): payload is { stats: QuestionStatsMap } {
@@ -128,33 +129,35 @@ function clearQuestionStatsCache() {
 }
 
 function createDevQuestionStats(): { stats: QuestionStatsMap } {
+  const stat = (
+    slug: string,
+    commentCount: number,
+    answerCount: number,
+    explainCount: number,
+    discussionCount: number,
+    lastCommentAt: string,
+  ) => {
+    const question = getQuestionBySlug(slug)
+    if (!question) throw new Error(`Missing development question: ${slug}`)
+    return [
+      question.id,
+      {
+        sourceId: question.id,
+        commentCount,
+        answerCount,
+        explainCount,
+        discussionCount,
+        lastCommentAt,
+      },
+    ] as const
+  }
+
   return {
-    stats: {
-      'agent-001': {
-        sourceId: 'agent-001',
-        commentCount: 6,
-        answerCount: 1,
-        explainCount: 1,
-        discussionCount: 4,
-        lastCommentAt: '2026-07-23T06:41:00.000Z',
-      },
-      'js-001': {
-        sourceId: 'js-001',
-        commentCount: 4,
-        answerCount: 1,
-        explainCount: 1,
-        discussionCount: 2,
-        lastCommentAt: '2026-07-22T10:20:00.000Z',
-      },
-      'code-001': {
-        sourceId: 'code-001',
-        commentCount: 2,
-        answerCount: 1,
-        explainCount: 0,
-        discussionCount: 1,
-        lastCommentAt: '2026-07-21T09:00:00.000Z',
-      },
-    },
+    stats: Object.fromEntries([
+      stat('agent-001', 6, 1, 1, 4, '2026-07-23T06:41:00.000Z'),
+      stat('js-001', 4, 1, 1, 2, '2026-07-22T10:20:00.000Z'),
+      stat('code-001', 2, 1, 0, 1, '2026-07-21T09:00:00.000Z'),
+    ]),
   }
 }
 

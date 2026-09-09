@@ -3,12 +3,13 @@ import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 interface ModuleQuestion {
-  sourceId: string
+  id: string
+  slug: string
   title: string
 }
 
-function questionHref(sourceId: string) {
-  return `/q/${encodeURIComponent(sourceId)}`
+function questionHref(slug: string) {
+  return `/q/${encodeURIComponent(slug)}`
 }
 
 function isEditableTarget(target: EventTarget | null) {
@@ -20,11 +21,11 @@ function isEditableTarget(target: EventTarget | null) {
 export function QuestionModuleDrawer({
   module,
   questions,
-  currentSourceId,
+  currentQuestionId,
 }: {
   module: string
   questions: ModuleQuestion[]
-  currentSourceId: string
+  currentQuestionId: string
 }) {
   const [open, setOpen] = useState(false)
   const activeItemRef = useRef<HTMLAnchorElement>(null)
@@ -88,17 +89,17 @@ export function QuestionModuleDrawer({
             </header>
             <nav className="module-drawer__list" aria-label={`${module}题目`}>
               {questions.map((question, index) => {
-                const active = question.sourceId === currentSourceId
+                const active = question.id === currentQuestionId
 
                 return (
                   <Link
                     className="module-drawer__item"
                     data-active={active ? 'true' : undefined}
-                    to="/q/$sourceId"
-                    params={{ sourceId: question.sourceId }}
+                    to="/q/$slug"
+                    params={{ slug: question.slug }}
                     onClick={() => setOpen(false)}
                     ref={active ? activeItemRef : undefined}
-                    key={question.sourceId}
+                    key={question.id}
                   >
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     <strong>{question.title}</strong>
@@ -123,10 +124,10 @@ export function QuestionStepNav({
   listSearch: { category: string; module: string }
 }) {
   const navigate = useNavigate()
-  const previousHref = previous ? questionHref(previous.sourceId) : undefined
-  const nextHref = next ? questionHref(next.sourceId) : undefined
-  const previousSourceId = previous?.sourceId
-  const nextSourceId = next?.sourceId
+  const previousHref = previous ? questionHref(previous.slug) : undefined
+  const nextHref = next ? questionHref(next.slug) : undefined
+  const previousSlug = previous?.slug
+  const nextSlug = next?.slug
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -144,26 +145,25 @@ export function QuestionStepNav({
 
       if (event.key === 'ArrowLeft' && previousHref) {
         event.preventDefault()
-        if (previousSourceId)
-          navigate({ to: '/q/$sourceId', params: { sourceId: previousSourceId } })
+        if (previousSlug) navigate({ to: '/q/$slug', params: { slug: previousSlug } })
       }
       if (event.key === 'ArrowRight' && nextHref) {
         event.preventDefault()
-        if (nextSourceId) navigate({ to: '/q/$sourceId', params: { sourceId: nextSourceId } })
+        if (nextSlug) navigate({ to: '/q/$slug', params: { slug: nextSlug } })
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [navigate, nextHref, nextSourceId, previousHref, previousSourceId])
+  }, [navigate, nextHref, nextSlug, previousHref, previousSlug])
 
   return (
     <nav className="question-step-nav" aria-label="题目切换">
       {previous ? (
         <Link
           className="question-step-link question-step-link--previous"
-          to="/q/$sourceId"
-          params={{ sourceId: previous.sourceId }}
+          to="/q/$slug"
+          params={{ slug: previous.slug }}
           aria-keyshortcuts="ArrowLeft"
         >
           <ChevronLeft size={13} strokeWidth={1.9} aria-hidden="true" />
@@ -183,8 +183,8 @@ export function QuestionStepNav({
       {next ? (
         <Link
           className="question-step-link question-step-link--next"
-          to="/q/$sourceId"
-          params={{ sourceId: next.sourceId }}
+          to="/q/$slug"
+          params={{ slug: next.slug }}
           aria-keyshortcuts="ArrowRight"
         >
           下一题

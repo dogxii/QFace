@@ -1,4 +1,4 @@
-export const bookmarksStorageKey = 'qface:bookmarks:v1'
+export const bookmarksStorageKey = 'qface:bookmarks:v2'
 export const bookmarksChangedEvent = 'qface:bookmarks-changed'
 
 function isBrowser() {

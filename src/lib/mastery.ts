@@ -4,7 +4,7 @@ import { useSession } from '@/lib/session'
 
 export type MasteryMap = Record<string, number>
 
-const masteryKey = 'qface:mastery:v1'
+const masteryKey = 'qface:mastery:v2'
 export const masteryChangedEvent = 'qface:mastery-changed'
 
 function isBrowser() {

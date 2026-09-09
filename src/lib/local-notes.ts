@@ -15,12 +15,12 @@ export interface LocalNote {
 
 export interface NotesExportFile {
   app: 'QFace'
-  version: 1 | 2
+  version: 1 | 2 | 3
   exportedAt: string
   notes: LocalNote[]
 }
 
-export const notesStorageKey = 'qface:notes:v1'
+export const notesStorageKey = 'qface:notes:v2'
 export const notesChangedEvent = 'qface:notes-changed'
 
 const difficultyLabels: Record<QuestionDifficulty, string> = {
@@ -211,7 +211,7 @@ export function getLocalNoteList() {
 export function buildNotesExport(): NotesExportFile {
   return {
     app: 'QFace',
-    version: 2,
+    version: 3,
     exportedAt: now(),
     notes: getLocalNoteList().map(({ note }) => note),
   }
@@ -227,7 +227,7 @@ export function exportNotesAsMarkdown() {
     const title = question?.title ?? note.sourceId
     const meta = question
       ? [
-          `题号：${note.sourceId}`,
+          `题号：${question.ref}`,
           `岗位：${question.category}`,
           `模块：${question.module}`,
           `难度：${difficultyLabels[question.difficulty]}`,

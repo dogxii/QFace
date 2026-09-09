@@ -194,8 +194,8 @@ export function ExperienceQuestionPanelProvider({ children }: { children: ReactN
 
                     return (
                       <Link
-                        to="/q/$sourceId"
-                        params={{ sourceId: link.sourceId }}
+                        to="/q/$slug"
+                        params={{ slug: question?.slug ?? link.sourceId }}
                         data-visited={visited ? 'true' : undefined}
                         onClick={() => markVisited(link.sourceId)}
                         key={link.id}

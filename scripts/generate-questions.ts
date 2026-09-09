@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto'
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { createHash, randomBytes } from 'node:crypto'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
@@ -22,7 +22,9 @@ const sourceQuestionSchema = z.object({
 })
 
 interface GeneratedQuestion {
-  sourceId: string
+  id: string
+  ref: string
+  slug: string
   category: string
   module: string
   difficulty: 1 | 2 | 3
@@ -32,20 +34,83 @@ interface GeneratedQuestion {
   contentHash: string
 }
 
+interface SourceQuestion extends Omit<GeneratedQuestion, 'id' | 'ref' | 'slug' | 'contentHash'> {
+  sourceKey: string
+}
+
+interface QuestionIdentity {
+  id: string
+  ref: string
+  slug: string
+  aliases?: string[]
+}
+
+interface QuestionIdentityFile {
+  version: 1
+  identities: Record<string, QuestionIdentity>
+}
+
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sourceRoot = path.resolve(
   process.env.IFACE_QUESTIONS_DIR ?? path.join(workspaceRoot, '../iFace/public/questions'),
 )
 const outputPath = path.join(workspaceRoot, 'src/generated/questions.json')
+const identitiesPath = path.join(workspaceRoot, 'content/question-identities.json')
+const uuidV7Pattern = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+const publicSegmentPattern = /^[a-z0-9][a-z0-9-]{1,63}$/i
 
 function hashQuestion(question: Omit<GeneratedQuestion, 'contentHash'>) {
   return createHash('sha256').update(JSON.stringify(question)).digest('hex')
 }
 
-async function loadQuestions() {
+function createUuidV7() {
+  const bytes = randomBytes(16)
+  let timestamp = BigInt(Date.now())
+
+  for (let index = 5; index >= 0; index -= 1) {
+    bytes[index] = Number(timestamp & 0xffn)
+    timestamp >>= 8n
+  }
+
+  bytes[6] = (bytes[6] & 0x0f) | 0x70
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+
+  const hex = bytes.toString('hex')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
+function assertIdentity(sourceKey: string, identity: QuestionIdentity) {
+  if (!uuidV7Pattern.test(identity.id)) throw new Error(`题目 ${sourceKey} 的 UUIDv7 无效`)
+  if (!publicSegmentPattern.test(identity.ref)) throw new Error(`题目 ${sourceKey} 的展示题号无效`)
+  if (!publicSegmentPattern.test(identity.slug)) throw new Error(`题目 ${sourceKey} 的 slug 无效`)
+  if (identity.aliases?.some((alias) => !publicSegmentPattern.test(alias))) {
+    throw new Error(`题目 ${sourceKey} 的 slug 别名无效`)
+  }
+}
+
+async function readIdentities(): Promise<QuestionIdentityFile> {
+  const raw = await readFile(identitiesPath, 'utf8').catch(() => '')
+  if (!raw) return { version: 1, identities: {} }
+
+  const parsed = JSON.parse(raw) as Partial<QuestionIdentityFile>
+  if (parsed.version !== 1 || !parsed.identities || typeof parsed.identities !== 'object') {
+    throw new Error(`题目身份文件格式无效：${identitiesPath}`)
+  }
+  for (const [sourceKey, identity] of Object.entries(parsed.identities)) {
+    assertIdentity(sourceKey, identity)
+  }
+  return { version: 1, identities: parsed.identities }
+}
+
+async function writeIdentities(file: QuestionIdentityFile) {
+  await mkdir(path.dirname(identitiesPath), { recursive: true })
+  await writeFile(identitiesPath, `${JSON.stringify(file, null, 2)}\n`)
+}
+
+async function loadSourceQuestions() {
   const directories = await readdir(sourceRoot, { withFileTypes: true })
-  const questions: GeneratedQuestion[] = []
-  const ids = new Set<string>()
+  const questions: SourceQuestion[] = []
+  const sourceKeys = new Set<string>()
 
   for (const directory of directories.sort((a, b) => a.name.localeCompare(b.name))) {
     if (!directory.isDirectory()) continue
@@ -68,30 +133,76 @@ async function loadQuestions() {
       }
 
       for (const item of parsed.data) {
-        if (ids.has(item.id)) {
-          throw new Error(`发现重复题目 ID：${item.id}`)
+        if (sourceKeys.has(item.id)) {
+          throw new Error(`发现重复的题库源键：${item.id}`)
         }
-        ids.add(item.id)
+        sourceKeys.add(item.id)
 
         // Deliberately construct a new object. The iFace `answer` field must never enter QFace.
-        const publicQuestion = {
-          sourceId: item.id,
+        questions.push({
+          sourceKey: item.id,
           category,
           module: item.module,
           difficulty: item.difficulty,
           title: item.question,
           tags: [...new Set(item.tags.map((tag) => tag.trim()).filter(Boolean))],
           ...(item.source?.trim() ? { source: item.source.trim() } : {}),
-        }
-
-        questions.push({
-          ...publicQuestion,
-          contentHash: hashQuestion(publicQuestion),
         })
       }
     }
   }
 
+  return questions
+}
+
+async function loadQuestions() {
+  const sourceQuestions = await loadSourceQuestions()
+  const identities = await readIdentities()
+  let identitiesChanged = false
+
+  for (const question of sourceQuestions) {
+    if (identities.identities[question.sourceKey]) continue
+    if (process.argv.includes('--check')) {
+      throw new Error(`题目 ${question.sourceKey} 缺少永久身份，请执行 bun run content:generate`)
+    }
+
+    identities.identities[question.sourceKey] = {
+      id: createUuidV7(),
+      ref: question.sourceKey,
+      slug: question.sourceKey,
+    }
+    identitiesChanged = true
+  }
+
+  const ids = new Set<string>()
+  const refs = new Set<string>()
+  const slugs = new Set<string>()
+  const questions = sourceQuestions.map(({ sourceKey, ...question }) => {
+    const identity = identities.identities[sourceKey]
+    if (!identity) throw new Error(`题目 ${sourceKey} 缺少永久身份`)
+    assertIdentity(sourceKey, identity)
+
+    if (ids.has(identity.id)) throw new Error(`发现重复题目 UUID：${identity.id}`)
+    if (refs.has(identity.ref)) throw new Error(`发现重复展示题号：${identity.ref}`)
+    const paths = [identity.slug, ...(identity.aliases ?? [])]
+    for (const path of paths) {
+      if (slugs.has(path)) throw new Error(`发现重复题目 slug：${path}`)
+      slugs.add(path)
+    }
+    ids.add(identity.id)
+    refs.add(identity.ref)
+
+    const publicQuestion = {
+      id: identity.id,
+      ref: identity.ref,
+      slug: identity.slug,
+      ...(identity.aliases?.length ? { aliases: identity.aliases } : {}),
+      ...question,
+    }
+    return { ...publicQuestion, contentHash: hashQuestion(publicQuestion) }
+  })
+
+  if (identitiesChanged) await writeIdentities(identities)
   return questions
 }
 
@@ -104,7 +215,7 @@ function serialize(questions: GeneratedQuestion[]) {
   return `${JSON.stringify(
     {
       source: 'iface',
-      sourceVersion: '0.18.0',
+      sourceVersion: '0.19.0',
       count: questions.length,
       categories,
       questions,
@@ -116,10 +227,6 @@ function serialize(questions: GeneratedQuestion[]) {
 
 const questions = await loadQuestions()
 const generated = serialize(questions)
-
-if (questions.length !== 1222) {
-  throw new Error(`预期导入 1222 道题，实际得到 ${questions.length} 道`)
-}
 
 if (process.argv.includes('--check')) {
   const current = await readFile(outputPath, 'utf8').catch(() => '')

@@ -8,12 +8,12 @@ import { MasteryStars } from '@/components/progress'
 import { QuestionModuleDrawer, QuestionStepNav } from '@/components/question-module-navigator'
 import { ShareButton } from '@/components/share-button'
 import { useMastery } from '@/lib/mastery'
-import { allQuestions, getQuestion } from '@/lib/questions'
+import { allQuestions, getQuestionBySlug } from '@/lib/questions'
 import { questionRoute } from '@/router'
 
 export function QuestionPage() {
-  const { sourceId } = questionRoute.useParams()
-  const question = getQuestion(sourceId)
+  const { slug } = questionRoute.useParams()
+  const question = getQuestionBySlug(slug)
   const { masteryMap, setMastery } = useMastery()
 
   useEffect(() => {
@@ -37,13 +37,14 @@ export function QuestionPage() {
   )
   const currentIndex = Math.max(
     0,
-    moduleQuestions.findIndex((item) => item.sourceId === question.sourceId),
+    moduleQuestions.findIndex((item) => item.id === question.id),
   )
   const previousQuestion = currentIndex > 0 ? moduleQuestions[currentIndex - 1] : undefined
   const nextQuestion =
     currentIndex < moduleQuestions.length - 1 ? moduleQuestions[currentIndex + 1] : undefined
   const drawerQuestions = moduleQuestions.map((item) => ({
-    sourceId: item.sourceId,
+    id: item.id,
+    slug: item.slug,
     title: item.title,
   }))
 
@@ -55,7 +56,7 @@ export function QuestionPage() {
         <QuestionModuleDrawer
           module={question.module}
           questions={drawerQuestions}
-          currentSourceId={question.sourceId}
+          currentQuestionId={question.id}
         />
         <ChevronRight size={10} aria-hidden="true" />
         <span>{question.title}</span>
@@ -64,7 +65,7 @@ export function QuestionPage() {
       <div className="question-main">
         <article className="question-card">
           <div className="question-card__actions">
-            <BookmarkButton sourceId={question.sourceId} />
+            <BookmarkButton sourceId={question.id} />
             <ShareButton title={question.title} />
           </div>
           <h1>{question.title}</h1>
@@ -76,24 +77,28 @@ export function QuestionPage() {
               </span>
             ))}
             <MasteryStars
-              sourceId={question.sourceId}
-              value={masteryMap[question.sourceId] ?? 0}
+              sourceId={question.id}
+              value={masteryMap[question.id] ?? 0}
               onChange={setMastery}
             />
           </div>
         </article>
 
-        <CommunityComments sourceId={question.sourceId} />
+        <CommunityComments sourceId={question.id} />
 
         <QuestionStepNav
           previous={
             previousQuestion
-              ? { sourceId: previousQuestion.sourceId, title: previousQuestion.title }
+              ? {
+                  id: previousQuestion.id,
+                  slug: previousQuestion.slug,
+                  title: previousQuestion.title,
+                }
               : undefined
           }
           next={
             nextQuestion
-              ? { sourceId: nextQuestion.sourceId, title: nextQuestion.title }
+              ? { id: nextQuestion.id, slug: nextQuestion.slug, title: nextQuestion.title }
               : undefined
           }
           listSearch={{ category: question.category, module: question.module }}

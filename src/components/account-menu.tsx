@@ -198,7 +198,7 @@ export function AccountMenu() {
     [progressScope],
   )
   const progressDone = progressQuestions.reduce(
-    (count, question) => count + (doneSourceIds.has(question.sourceId) ? 1 : 0),
+    (count, question) => count + (doneSourceIds.has(question.id) ? 1 : 0),
     0,
   )
   const progressTotal = progressQuestions.length

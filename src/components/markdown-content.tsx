@@ -3,16 +3,16 @@ import { createPortal } from 'react-dom'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import rehypeHighlight from 'rehype-highlight'
 import remarkGfm from 'remark-gfm'
-import { getQuestion } from '@/lib/questions'
+import { getQuestionBySlug } from '@/lib/questions'
 
 function getQuestionLinkTitle(href: string) {
   const match = href.match(/^\/q\/([^/?#]+)/)
   if (!match) return ''
 
   try {
-    return getQuestion(decodeURIComponent(match[1]))?.title ?? ''
+    return getQuestionBySlug(decodeURIComponent(match[1]))?.title ?? ''
   } catch {
-    return getQuestion(match[1])?.title ?? ''
+    return getQuestionBySlug(match[1])?.title ?? ''
   }
 }
 

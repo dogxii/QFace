@@ -1,5 +1,6 @@
 import { apiGet, apiSend } from '@/lib/community-api'
 import { questionLinkHref } from '@/lib/experience-links'
+import { getQuestionBySlug } from '@/lib/questions'
 import type { Experience, ExperienceInput, ExperienceSort } from '@/types/experience'
 
 const devExperiencesKey = 'qface:dev-experiences:v1'
@@ -22,8 +23,14 @@ function now() {
   return new Date().toISOString()
 }
 
-function devQuestionLink(sourceId: string, title: string) {
-  return `[↗](${questionLinkHref(sourceId, title)})`
+function devQuestionLink(slug: string, title: string) {
+  return `[↗](${questionLinkHref(slug, title)})`
+}
+
+function questionIdForSlug(slug: string) {
+  const question = getQuestionBySlug(slug)
+  if (!question) throw new Error(`Missing development question: ${slug}`)
+  return question.id
 }
 
 function createDevExperience(input?: Partial<Experience>): Experience {
@@ -74,12 +81,27 @@ function createDevExperience(input?: Partial<Experience>): Experience {
     downvotes: 1,
     viewerVote: 0,
     links: [
-      { id: 'dev-link-xss', sourceId: 'net-044', label: 'XSS', position: 0 },
-      { id: 'dev-link-csrf', sourceId: 'net-045', label: 'CSRF', position: 1 },
-      { id: 'dev-link-url', sourceId: 'net-025', label: 'URL 流程', position: 2 },
-      { id: 'dev-link-event-loop', sourceId: 'js-006', label: '事件循环', position: 3 },
-      { id: 'dev-link-vite', sourceId: 'perf-025', label: 'Vite', position: 4 },
-      { id: 'dev-link-react-vdom', sourceId: 'react-010', label: '虚拟 DOM', position: 5 },
+      { id: 'dev-link-xss', sourceId: questionIdForSlug('net-044'), label: 'XSS', position: 0 },
+      { id: 'dev-link-csrf', sourceId: questionIdForSlug('net-045'), label: 'CSRF', position: 1 },
+      {
+        id: 'dev-link-url',
+        sourceId: questionIdForSlug('net-025'),
+        label: 'URL 流程',
+        position: 2,
+      },
+      {
+        id: 'dev-link-event-loop',
+        sourceId: questionIdForSlug('js-006'),
+        label: '事件循环',
+        position: 3,
+      },
+      { id: 'dev-link-vite', sourceId: questionIdForSlug('perf-025'), label: 'Vite', position: 4 },
+      {
+        id: 'dev-link-react-vdom',
+        sourceId: questionIdForSlug('react-010'),
+        label: '虚拟 DOM',
+        position: 5,
+      },
     ],
     canEdit: true,
     canDelete: true,
@@ -161,9 +183,24 @@ function devExperienceList() {
         htmlUrl: 'https://github.com/lin-dev',
       },
       links: [
-        { id: 'dev-link-promise', sourceId: 'js-026', label: 'Promise', position: 0 },
-        { id: 'dev-link-closure', sourceId: 'js-004', label: '闭包', position: 1 },
-        { id: 'dev-link-memo', sourceId: 'react-021', label: 'React.memo', position: 2 },
+        {
+          id: 'dev-link-promise',
+          sourceId: questionIdForSlug('js-026'),
+          label: 'Promise',
+          position: 0,
+        },
+        {
+          id: 'dev-link-closure',
+          sourceId: questionIdForSlug('js-004'),
+          label: '闭包',
+          position: 1,
+        },
+        {
+          id: 'dev-link-memo',
+          sourceId: questionIdForSlug('react-021'),
+          label: 'React.memo',
+          position: 2,
+        },
       ],
     }),
   ]

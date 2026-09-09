@@ -4,7 +4,14 @@ export type QuestionCategory = (typeof categories)[number]
 export type QuestionDifficulty = 1 | 2 | 3
 
 export interface Question {
-  sourceId: string
+  /** Immutable UUIDv7. Persisted user data must reference this field. */
+  id: string
+  /** Human-readable question code, intended for display only. */
+  ref: string
+  /** Public URL segment. It can change without changing the question identity. */
+  slug: string
+  /** Previous public URL segments that should continue resolving to this question. */
+  aliases?: string[]
   category: QuestionCategory
   module: string
   difficulty: QuestionDifficulty

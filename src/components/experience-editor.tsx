@@ -153,7 +153,7 @@ export function ExperienceEditor({
     const start = editorSelection?.from ?? textarea?.selectionStart ?? value.content.length
     const end = editorSelection?.to ?? textarea?.selectionEnd ?? value.content.length
     const selected = value.content.slice(start, end).trim()
-    const insertion = appendQuestionLink(selected, question.sourceId, '↗', question.title)
+    const insertion = appendQuestionLink(selected, question.slug, '↗', question.title)
     const nextContent = `${value.content.slice(0, start)}${insertion}${value.content.slice(end)}`
 
     updateField('content', nextContent)
@@ -348,10 +348,10 @@ export function ExperienceEditor({
             <div className="experience-question-results">
               {questionResults.length ? (
                 questionResults.map((question) => {
-                  const href = questionLinkHref(question.sourceId, question.title)
+                  const href = questionLinkHref(question.slug, question.title)
 
                   return (
-                    <div className="experience-question-result" key={question.sourceId}>
+                    <div className="experience-question-result" key={question.id}>
                       <button
                         className="experience-question-result__insert"
                         type="button"

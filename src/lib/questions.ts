@@ -6,7 +6,13 @@ const catalog = catalogJson as QuestionCatalog
 export const questionCatalog = catalog
 export const allQuestions = catalog.questions
 
-const questionById = new Map(allQuestions.map((question) => [question.sourceId, question]))
+const questionById = new Map(allQuestions.map((question) => [question.id, question]))
+const questionBySlug = new Map<string, QuestionCatalog['questions'][number]>()
+
+for (const question of allQuestions) {
+  questionBySlug.set(question.slug, question)
+  for (const alias of question.aliases ?? []) questionBySlug.set(alias, question)
+}
 
 const moduleOrder: Record<QuestionCategory, string[]> = {
   前端: ['JS基础', 'CSS', '网络', 'React', 'TypeScript', 'Vue', '性能优化', '手写题', '项目深挖'],
@@ -40,8 +46,12 @@ function orderModules(category: string | undefined, modules: string[]) {
   })
 }
 
-export function getQuestion(sourceId: string) {
-  return questionById.get(sourceId)
+export function getQuestion(id: string) {
+  return questionById.get(id)
+}
+
+export function getQuestionBySlug(slug: string) {
+  return questionBySlug.get(slug)
 }
 
 export function getModules(category?: string) {

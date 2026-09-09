@@ -8,18 +8,6 @@ const publicCommentKinds = new Set<PublicCommentKind>(['answer', 'explain'])
 const noteSaveActions = new Set<NoteSaveAction>(['draft', 'publish', 'unpublish'])
 const experienceVisibilities = new Set<ExperienceVisibility>(['public', 'private'])
 
-export function cleanSourceId(value: unknown) {
-  const sourceId = typeof value === 'string' ? value.trim() : ''
-  if (!/^[a-z0-9][a-z0-9-]{1,63}$/i.test(sourceId)) {
-    throw new Response(JSON.stringify({ error: 'Invalid source id' }), {
-      status: 400,
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-    })
-  }
-
-  return sourceId
-}
-
 export function cleanContent(value: unknown, maxLength = 12000) {
   const content = typeof value === 'string' ? value.trim() : ''
   if (content.length < 2) {

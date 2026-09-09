@@ -5,6 +5,7 @@ import {
   questionLinkHref,
   searchExperienceQuestions,
 } from './experience-links'
+import { getQuestionBySlug } from './questions'
 
 describe('experience question links', () => {
   it('keeps inserted question links readable while extracting source ids', () => {
@@ -14,7 +15,7 @@ describe('experience question links', () => {
 
     const [link] = extractExperienceLinks(content)
     expect(link).toMatchObject({
-      sourceId: 'net-044',
+      sourceId: getQuestionBySlug('net-044')?.id,
       label: 'XSS 是什么',
     })
   })
@@ -23,7 +24,7 @@ describe('experience question links', () => {
     const [link] = extractExperienceLinks('说一下事件循环 [↗](/q/js-006)')
 
     expect(link).toMatchObject({
-      sourceId: 'js-006',
+      sourceId: getQuestionBySlug('js-006')?.id,
       label: '说一下事件循环',
     })
   })

@@ -18,7 +18,7 @@ interface NoteRow {
 
 const catalog = catalogJson as QuestionCatalog
 const questionById = new Map<string, Question>(
-  catalog.questions.map((question) => [question.sourceId, question]),
+  catalog.questions.map((question) => [question.id, question]),
 )
 const difficultyLabels: Record<QuestionDifficulty, string> = {
   1: '初级',
@@ -36,7 +36,7 @@ function noteMeta(sourceId: string) {
   if (!question) return [`题目 ID：${sourceId}`]
 
   return [
-    `题号：${sourceId}`,
+    `题号：${question.ref}`,
     `岗位：${question.category}`,
     `模块：${question.module}`,
     `难度：${difficultyLabels[question.difficulty]}`,
@@ -102,8 +102,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     .bind(auth.user.id)
     .all<NoteRow>()
 
+  const currentNotes = rows.results.filter((note) => questionById.has(note.source_id))
+
   if (format === 'markdown') {
-    return new Response(markdownExport(rows.results), {
+    return new Response(markdownExport(currentNotes), {
       headers: {
         'content-type': 'text/markdown; charset=utf-8',
         'content-disposition': 'attachment; filename="qface-notes.md"',
@@ -115,9 +117,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     JSON.stringify(
       {
         app: 'QFace',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
-        notes: rows.results.map((note) => ({
+        notes: currentNotes.map((note) => ({
           sourceId: note.source_id,
           content: note.answer_content || note.explain_content,
           answerContent: note.answer_content,

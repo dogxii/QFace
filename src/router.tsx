@@ -72,7 +72,7 @@ export const homeRoute = createRoute({
 
 export const questionRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/q/$sourceId',
+  path: '/q/$slug',
   component: QuestionPage,
 })
 

@@ -1,13 +1,13 @@
-import { allQuestions } from '@/lib/questions'
+import { allQuestions, getQuestionBySlug } from '@/lib/questions'
 import type { Question, QuestionCategory } from '@/types/question'
 
-const sourceIdPattern = '[a-z0-9][a-z0-9-]{1,63}'
+const slugPattern = '[a-z0-9][a-z0-9-]{1,63}'
 const qfaceQuestionLinkPattern = new RegExp(
-  `\\[[^\\]]*\\]\\(\\/q\\/(${sourceIdPattern})(?:\\?[^\\s)]*)?\\)`,
+  `\\[[^\\]]*\\]\\(\\/q\\/(${slugPattern})(?:\\?[^\\s)]*)?\\)`,
   'gi',
 )
 const qfaceQuestionLinkReplacePattern = new RegExp(
-  `\\[[^\\]]*\\]\\(\\/q\\/${sourceIdPattern}(?:\\?[^\\s)]*)?\\)`,
+  `\\[[^\\]]*\\]\\(\\/q\\/${slugPattern}(?:\\?[^\\s)]*)?\\)`,
   'gi',
 )
 
@@ -19,10 +19,10 @@ function readableTitleParam(value: string) {
     .slice(0, 72)
 }
 
-export function questionLinkHref(sourceId: string, title?: string) {
+export function questionLinkHref(slug: string, title?: string) {
   const titleParam = title ? readableTitleParam(title) : ''
 
-  return `/q/${sourceId}${titleParam ? `?t=${titleParam}` : ''}`
+  return `/q/${slug}${titleParam ? `?t=${titleParam}` : ''}`
 }
 
 function normalize(value: string) {
@@ -88,16 +88,16 @@ export function extractExperienceLinks(content: string) {
   const links: Array<{ sourceId: string; label: string; position: number }> = []
 
   for (const match of content.matchAll(qfaceQuestionLinkPattern)) {
-    const sourceId = match[1]
-    if (seen.has(sourceId)) continue
-    seen.add(sourceId)
+    const question = getQuestionBySlug(decodeURIComponent(match[1]))
+    if (!question || seen.has(question.id)) continue
+    seen.add(question.id)
 
     const lineStart = content.lastIndexOf('\n', match.index ?? 0) + 1
     const lineEnd = content.indexOf('\n', match.index ?? 0)
     const line = content.slice(lineStart, lineEnd === -1 ? content.length : lineEnd)
 
     links.push({
-      sourceId,
+      sourceId: question.id,
       label: line.replace(qfaceQuestionLinkReplacePattern, '').trim().slice(0, 80),
       position: match.index ?? links.length,
     })
@@ -106,8 +106,8 @@ export function extractExperienceLinks(content: string) {
   return links
 }
 
-export function appendQuestionLink(content: string, sourceId: string, label = '↗', title?: string) {
-  const link = `[${label}](${questionLinkHref(sourceId, title)})`
+export function appendQuestionLink(content: string, slug: string, label = '↗', title?: string) {
+  const link = `[${label}](${questionLinkHref(slug, title)})`
   if (!content.trim()) return link
 
   return `${content}${content.endsWith(' ') ? '' : ' '}${link}`
@@ -135,7 +135,7 @@ export function autoLinkExperienceContent(
       if (!match || scoreQuestion(line, match) < 6) return line
 
       added += 1
-      return appendQuestionLink(line, match.sourceId, '↗', match.title)
+      return appendQuestionLink(line, match.slug, '↗', match.title)
     })
     .join('\n')
 

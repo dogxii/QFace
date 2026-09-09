@@ -156,8 +156,8 @@ export function NotesPage() {
               <div className="note-row__content">
                 <Link
                   className="note-row__title"
-                  to="/q/$sourceId"
-                  params={{ sourceId: note.sourceId }}
+                  to="/q/$slug"
+                  params={{ slug: question?.slug ?? note.sourceId }}
                 >
                   {question?.title ?? note.sourceId}
                 </Link>
@@ -177,7 +177,11 @@ export function NotesPage() {
                 </div>
                 <p>{createPreview(getPreviewContent(note))}</p>
               </div>
-              <Link className="answer-state" to="/q/$sourceId" params={{ sourceId: note.sourceId }}>
+              <Link
+                className="answer-state"
+                to="/q/$slug"
+                params={{ slug: question?.slug ?? note.sourceId }}
+              >
                 打开
               </Link>
             </article>

@@ -6,8 +6,9 @@ import {
   getExperienceAccessByCommentSource,
 } from '../../_lib/experiences'
 import { assertSameOrigin, json, readJson } from '../../_lib/http'
+import { cleanCommentSourceId, isExperienceCommentSourceId } from '../../_lib/questions'
 import type { Env } from '../../_lib/types'
-import { cleanCommentKind, cleanContent, cleanParentId, cleanSourceId } from '../../_lib/validators'
+import { cleanCommentKind, cleanContent, cleanParentId } from '../../_lib/validators'
 
 interface CreateCommentBody {
   sourceId?: string
@@ -18,7 +19,7 @@ interface CreateCommentBody {
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const url = new URL(request.url)
-  const sourceId = cleanSourceId(url.searchParams.get('sourceId'))
+  const sourceId = cleanCommentSourceId(url.searchParams.get('sourceId'))
   const kind = url.searchParams.get('kind')
   const auth = await getAuth(request, env)
   const viewerUserId = auth?.user.id ?? null
@@ -27,7 +28,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (experience && !canViewExperience(experience, auth)) {
     return json({ error: 'Experience not found' }, { status: 404 })
   }
-  if (sourceId.startsWith('exp-') && !experience) {
+  if (isExperienceCommentSourceId(sourceId) && !experience) {
     return json({ error: 'Experience not found' }, { status: 404 })
   }
 
@@ -62,13 +63,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   assertSameOrigin(request)
   const auth = await requireAuth(request, env)
   const body = await readJson<CreateCommentBody>(request)
-  const sourceId = cleanSourceId(body.sourceId)
+  const sourceId = cleanCommentSourceId(body.sourceId)
   const parentId = cleanParentId(body.parentId)
   const kind = parentId ? 'discussion' : cleanCommentKind(body.kind)
   const content = cleanContent(body.content)
   const experience = await getExperienceAccessByCommentSource(env, sourceId)
 
-  if (sourceId.startsWith('exp-') && (!experience || !canInteractWithExperience(experience))) {
+  if (
+    isExperienceCommentSourceId(sourceId) &&
+    (!experience || !canInteractWithExperience(experience))
+  ) {
     return json({ error: 'Experience not found' }, { status: 404 })
   }
 

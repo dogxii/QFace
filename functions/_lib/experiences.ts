@@ -1,6 +1,6 @@
 import { canModerate } from './auth'
+import { cleanQuestionId } from './questions'
 import type { AuthContext, Env } from './types'
-import { cleanSourceId } from './validators'
 
 export interface ExperienceQuestionLinkRow {
   id: string
@@ -185,7 +185,7 @@ export function cleanExperienceLinks(value: unknown): ExperienceLinkInput[] {
     if (!item || typeof item !== 'object') continue
 
     const raw = item as { sourceId?: unknown; label?: unknown; position?: unknown }
-    const sourceId = cleanSourceId(raw.sourceId)
+    const sourceId = cleanQuestionId(raw.sourceId)
     if (seen.has(sourceId)) continue
     seen.add(sourceId)
 

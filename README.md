@@ -139,6 +139,13 @@ IFACE_QUESTIONS_DIR=/path/to/iFace/public/questions bun run content:generate
 
 生成物只包含题面、分类、模块、难度、标签、来源和内容哈希；iFace 的 `answer` 字段不会进入 QFace。
 
+题库中的每道题同时拥有三个独立字段：不可变的 UUIDv7 `id` 用于笔记、作答、评论和进度；`ref` 是展示题号；`slug` 是公开链接。永久身份记录在 `content/question-identities.json`，由生成脚本在新增题目时自动创建。
+
+- 改写同一道题时，保留 iFace 源题的 `id`，QFace 的用户数据会持续关联到同一题。
+- 删除题目时，身份记录会保留，题目则不再出现在生成题库中；已删除的 iFace 源题 `id` 永远不要给另一道题复用。
+- 新增题目后执行 `bun run content:generate`，会生成新的 UUIDv7 身份。
+- 要调整展示题号或 URL，只编辑对应身份记录里的 `ref` 或 `slug`，不要修改其 UUID；改 URL 时将旧值加入 `aliases`，旧链接仍会跳到同一题。
+
 ## 🧱 技术栈
 
 | 模块     | 方案                                         |
