@@ -12,6 +12,8 @@
     "check": "biome check . && tsc --noEmit",
     "check:content": "bun scripts/generate-questions.ts --check",
     "content:generate": "bun scripts/generate-questions.ts",
+    "content:new-id": "bun scripts/create-question-id.ts",
+    "content:question": "bun scripts/question-cli.ts",
     "test": "vitest run"
   },
   "dependencies": {

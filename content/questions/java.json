@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "01a08445-b216-71f8-8c6f-f6d06cd19f1a",
+    "ref": "java-basics-001",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "Java 的基本类型、包装类型和自动装箱有哪些边界与陷阱？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-722b-9bea-c27124e3e149",
+    "ref": "java-basics-002",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "String 的不可变性、常量池和 intern() 机制如何工作？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73be-875e-f18cd47d02c2",
+    "ref": "java-basics-003",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "equals()、hashCode()、== 在集合和业务实体中如何正确使用？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d93-b5a1-7d0d2d1c7f7c",
+    "ref": "java-basics-004",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "final、static、this、super 的语义边界和误用如何区分？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-70cf-8e34-ae9787fa0fd6",
+    "ref": "java-basics-005",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "异常体系如何划分，受检异常和运行时异常该如何选择？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7029-b86f-b7a1f8f6430d",
+    "ref": "java-basics-006",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "泛型为什么要类型擦除，擦除会带来哪些限制和桥接方法问题？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a0b-a7e6-ff875ba93f2d",
+    "ref": "java-basics-007",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "注解的元注解、保留策略和运行时读取机制是怎样的？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-705f-a573-57edcd086a8c",
+    "ref": "java-basics-008",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "反射、MethodHandle 和动态代理分别适合什么场景？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7130-ada1-a53938ab6743",
+    "ref": "java-basics-009",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "枚举、record、sealed class 分别解决什么建模问题？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-769c-b722-63afb3987802",
+    "ref": "java-basics-010",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "模式匹配和 switch 表达式如何改善类型判断与分支逻辑？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7462-9e8b-f7cef51f5458",
+    "ref": "java-basics-011",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "Optional 应该如何使用，哪些场景不适合使用 Optional？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7172-a490-ae75d1dc54c2",
+    "ref": "java-basics-012",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "BigDecimal、浮点数和时间日期 API 为什么容易出错？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ac0-bf0e-79cc08d9ee11",
+    "ref": "java-basics-013",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "Java 集合框架的 List、Set、Queue、Map 如何选择？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f27-9d40-5977305b9847",
+    "ref": "java-basics-014",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "ArrayList、LinkedList、ArrayDeque 如何选型？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-790c-b29a-cfed5c172b2a",
+    "ref": "java-basics-015",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "HashMap 的 put/get、扩容、树化和哈希扰动机制是怎样的？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7505-a170-967a57c6b9f8",
+    "ref": "java-basics-016",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "ConcurrentHashMap 的并发模型和 HashMap 有何不同？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-774a-b5e3-f8ebf979b5cf",
+    "ref": "java-basics-017",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "LinkedHashMap、TreeMap、EnumMap 分别适合哪些业务场景？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71a8-804b-565b8c8bb75d",
+    "ref": "java-basics-018",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "fail-fast、fail-safe 和弱一致性迭代器分别意味着什么？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fee-8a75-ff4c93be837f",
+    "ref": "java-basics-019",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "Comparable 与 Comparator 如何配合排序集合使用？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-706a-99d1-91b104fdd428",
+    "ref": "java-basics-020",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "Stream API 的中间操作、终止操作和惰性求值如何工作？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-777f-bc23-48cabe80f1ac",
+    "ref": "java-basics-021",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "parallelStream 的执行模型、收益和风险是什么？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78a8-a92b-2e1b4a6374c8",
+    "ref": "java-basics-022",
+    "module": "Java基础",
+    "difficulty": 3,
+    "title": "Java 不可变集合、只读视图和 List.of 有什么区别？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7254-be44-0c845fde4122",
+    "ref": "java-basics-023",
+    "module": "Java基础",
+    "difficulty": 3,
+    "title": "Java 序列化、JSON、Protobuf 在对象传输上如何取舍？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fda-9f3f-d506a94faea4",
+    "ref": "java-basics-024",
+    "module": "Java基础",
+    "difficulty": 3,
+    "title": "如何根据数据规模、访问模式和并发需求选择集合实现？",
+    "tags": ["Java 核心", "Java基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7541-85ab-e9f642dedccd",
+    "ref": "java-basics-025",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "封装、继承、多态在 Java 中如何落地，过度继承有什么问题？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78c9-ba22-dfaa30e27d99",
+    "ref": "java-basics-026",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "重载、重写、隐藏和动态绑定有什么区别？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-74b3-be66-c5ec154748bb",
+    "ref": "java-basics-027",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "接口、抽象类、默认方法和密封接口如何取舍？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-739e-9478-9cdb00f9bc7a",
+    "ref": "java-basics-028",
+    "module": "Java基础",
+    "difficulty": 1,
+    "title": "组合优于继承的原因是什么，在 Java 代码中如何实践？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7855-a5df-e31f87103a67",
+    "ref": "java-basics-029",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "SOLID 原则分别解决哪些可维护性问题？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78d9-a743-30f002b09479",
+    "ref": "java-basics-030",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "单例模式有哪些实现方式，如何处理线程安全和反射破坏？",
+    "tags": ["Java 核心", "Java面向对象", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-744b-8311-2695664c8093",
+    "ref": "java-basics-031",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "工厂、策略、模板方法、观察者模式分别适合什么业务场景？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7686-8d46-e4726c0349f8",
+    "ref": "java-basics-032",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "代理模式、装饰器模式和适配器模式如何区分？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7651-a999-41e8f7d58f60",
+    "ref": "java-basics-033",
+    "module": "Java基础",
+    "difficulty": 2,
+    "title": "Builder 模式如何解决复杂对象构造问题？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71c0-b527-5ee7cdb2d6d5",
+    "ref": "java-basics-034",
+    "module": "Java基础",
+    "difficulty": 3,
+    "title": "领域对象、DTO、VO、Entity 的边界应该如何划分？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f4d-8547-1dee81dc0c3f",
+    "ref": "java-basics-035",
+    "module": "Java基础",
+    "difficulty": 3,
+    "title": "如何识别贫血模型、过度抽象和循环依赖等设计坏味道？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-779d-ac56-f20af0705fb3",
+    "ref": "java-basics-036",
+    "module": "Java基础",
+    "difficulty": 3,
+    "title": "面向对象代码如何用测试反推接口边界和依赖设计？",
+    "tags": ["Java 核心", "Java面向对象"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-74a1-924a-4716d34f6b4a",
+    "ref": "java-concurrency-001",
+    "module": "Java并发",
+    "difficulty": 2,
+    "title": "Java 创建和编排异步任务有哪些方式？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7813-b72a-4571dec7e035",
+    "ref": "java-concurrency-002",
+    "module": "Java并发",
+    "difficulty": 2,
+    "title": "synchronized 的 Monitor、锁升级和可见性语义是怎样的？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7461-8f00-debd3eddccbd",
+    "ref": "java-concurrency-003",
+    "module": "Java并发",
+    "difficulty": 2,
+    "title": "volatile 能保证什么，为什么不能保证复合操作原子性？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d74-a23b-5ed26ab1e024",
+    "ref": "java-concurrency-004",
+    "module": "Java并发",
+    "difficulty": 2,
+    "title": "CAS、ABA 问题和原子类的实现原理是什么？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c0a-81bc-7ccc585f02b3",
+    "ref": "java-concurrency-005",
+    "module": "Java并发",
+    "difficulty": 2,
+    "title": "AQS 的 state、等待队列和 park/unpark 如何支撑同步器？",
+    "tags": ["Java 核心", "Java并发", "AQS"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c04-802a-cefc731ede92",
+    "ref": "java-concurrency-006",
+    "module": "Java并发",
+    "difficulty": 2,
+    "title": "ReentrantLock 的公平锁、Condition 和可中断锁有什么应用场景？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7066-96db-877b8686bc93",
+    "ref": "java-concurrency-007",
+    "module": "Java并发",
+    "difficulty": 3,
+    "title": "线程池核心参数、任务队列和拒绝策略如何配置？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-740d-852c-58f4ee5072d9",
+    "ref": "java-concurrency-008",
+    "module": "Java并发",
+    "difficulty": 3,
+    "title": "为什么不建议直接使用 Executors 创建线程池？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7703-8c0e-e6e325f707b0",
+    "ref": "java-concurrency-009",
+    "module": "Java并发",
+    "difficulty": 3,
+    "title": "ThreadLocal 的实现原理、使用场景和内存泄漏风险是什么？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7331-982b-e277646b44d6",
+    "ref": "java-concurrency-010",
+    "module": "Java并发",
+    "difficulty": 3,
+    "title": "happens-before 规则如何解释可见性、重排序和锁语义？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b8c-9da3-5a5a58e48a67",
+    "ref": "java-concurrency-011",
+    "module": "Java并发",
+    "difficulty": 3,
+    "title": "CompletableFuture 如何做任务编排、异常处理和超时控制？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f96-ab3c-8b88c71c9af9",
+    "ref": "java-concurrency-012",
+    "module": "Java并发",
+    "difficulty": 3,
+    "title": "Java 21 虚拟线程适合什么场景，哪些阻塞和 pinning 风险需要注意？",
+    "tags": ["Java 核心", "Java并发"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79b1-b826-ef92bfb0f2c0",
+    "ref": "java-jvm-001",
+    "module": "JVM",
+    "difficulty": 2,
+    "title": "JVM 运行时数据区包含哪些部分，各自会发生什么异常？",
+    "tags": ["Java 核心", "JVM"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ca7-9b19-99fd296089cf",
+    "ref": "java-jvm-002",
+    "module": "JVM",
+    "difficulty": 2,
+    "title": "对象创建、对象头、指针压缩和内存对齐的过程是什么？",
+    "tags": ["Java 核心", "JVM"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f3c-a1c3-8884b11627ef",
+    "ref": "java-jvm-003",
+    "module": "JVM",
+    "difficulty": 2,
+    "title": "类加载的加载、验证、准备、解析、初始化阶段分别做什么？",
+    "tags": ["Java 核心", "JVM"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79ef-80de-53425f070261",
+    "ref": "java-jvm-004",
+    "module": "JVM",
+    "difficulty": 2,
+    "title": "双亲委派模型解决什么问题，哪些场景会打破它？",
+    "tags": ["Java 核心", "JVM"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b33-a3d7-b0f062d47733",
+    "ref": "java-jvm-005",
+    "module": "JVM",
+    "difficulty": 2,
+    "title": "可达性分析、引用类型和 finalize/Cleaner 的关系是什么？",
+    "tags": ["Java 核心", "JVM"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fa5-a84a-c027f0009060",
+    "ref": "java-jvm-006",
+    "module": "JVM",
+    "difficulty": 2,
+    "title": "分代回收假设、GC Roots 和安全点如何影响停顿？",
+    "tags": ["Java 核心", "JVM", "GC", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73ef-86df-c12d60f98968",
+    "ref": "java-jvm-007",
+    "module": "JVM",
+    "difficulty": 3,
+    "title": "Serial、Parallel、G1、ZGC、Shenandoah 的适用场景如何选择？",
+    "tags": ["Java 核心", "JVM", "GC"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-76f2-9971-955a40242d8f",
+    "ref": "java-jvm-008",
+    "module": "JVM",
+    "difficulty": 3,
+    "title": "G1 的 Region、Remembered Set 和 mixed GC 如何工作？",
+    "tags": ["Java 核心", "JVM", "GC"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e95-b5d1-8ad45ce3a4ed",
+    "ref": "java-jvm-009",
+    "module": "JVM",
+    "difficulty": 3,
+    "title": "ZGC 的染色指针、读屏障和低延迟目标是什么？",
+    "tags": ["Java 核心", "JVM", "GC"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73f0-94ed-07c77b853e39",
+    "ref": "java-jvm-010",
+    "module": "JVM",
+    "difficulty": 3,
+    "title": "JIT 编译、方法内联、逃逸分析和标量替换如何提升性能？",
+    "tags": ["Java 核心", "JVM", "性能"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71c5-ba2c-ca30af0af94e",
+    "ref": "java-jvm-011",
+    "module": "JVM",
+    "difficulty": 3,
+    "title": "如何用 jps、jstack、jmap、jcmd、JFR、Arthas 定位线上问题？",
+    "tags": ["Java 核心", "JVM"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a2f-b90f-bed5ae5c6a91",
+    "ref": "java-jvm-012",
+    "module": "JVM",
+    "difficulty": 3,
+    "title": "OOM、内存泄漏、频繁 Full GC 和线程阻塞应如何排查？",
+    "tags": ["Java 核心", "JVM", "GC"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7077-b6b4-1945ca370fa5",
+    "ref": "java-mysql-001",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "MySQL 字段类型如何按范围、精度和索引成本选型？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-771e-9248-afaee7a5687a",
+    "ref": "java-mysql-002",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "表设计中主键、唯一键、外键和约束如何取舍？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7eb5-8ee2-c48c11c52dad",
+    "ref": "java-mysql-003",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "三范式和反范式分别解决什么问题，什么时候应该冗余字段？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-76ca-bdd7-f9681cb28e22",
+    "ref": "java-mysql-004",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "NULL、默认值、空字符串和三值逻辑会带来哪些坑？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d7f-a153-cfedcb78f74f",
+    "ref": "java-mysql-005",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "INNER、LEFT、RIGHT、SEMI JOIN 在结果集和执行上如何差异？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c3f-a74a-cde938850875",
+    "ref": "java-mysql-006",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "GROUP BY、HAVING、窗口函数和聚合函数如何正确使用？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71f7-8631-8e2ec62c7c93",
+    "ref": "java-mysql-007",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "分页查询为什么需要稳定排序，深分页如何优化？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7497-b696-ee773cd9af06",
+    "ref": "java-mysql-008",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "慢查询中的 SELECT *、隐式转换、函数索引失效有哪些风险？",
+    "tags": ["MySQL", "MySQL基础", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a16-80ec-aac3b82879cf",
+    "ref": "java-mysql-009",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "字符集、排序规则和大小写敏感如何影响查询和唯一约束？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7885-8923-93843941ccfb",
+    "ref": "java-mysql-010",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "如何设计审计字段、软删除、多租户和时间分区字段？",
+    "tags": ["MySQL", "MySQL基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fea-8d62-d60d97641e68",
+    "ref": "java-mysql-011",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "InnoDB 聚簇索引和二级索引的存储结构是什么？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71fe-b342-9b24085fe52c",
+    "ref": "java-mysql-012",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "为什么 InnoDB 表必须重视主键选择，UUID 和自增主键各有什么影响？",
+    "tags": ["MySQL", "MySQL索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e36-9a26-85cfb241739c",
+    "ref": "java-mysql-013",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "B+ 树索引为什么适合范围查询，和 Hash 索引有什么区别？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b6b-bc55-c17520f464fc",
+    "ref": "java-mysql-014",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "联合索引的最左前缀、范围截断和索引下推如何理解？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7af5-82ed-0e33a505b04b",
+    "ref": "java-mysql-015",
+    "module": "MySQL",
+    "difficulty": 1,
+    "title": "覆盖索引、回表、索引条件下推分别如何影响性能？",
+    "tags": ["MySQL", "MySQL索引", "索引", "性能"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ab8-ba5c-e224e16ddd2a",
+    "ref": "java-mysql-016",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "MySQL 优化器如何根据基数、成本和统计信息选择执行计划？",
+    "tags": ["MySQL", "MySQL索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-76fc-8ab9-8d9a3bc72046",
+    "ref": "java-mysql-017",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "EXPLAIN 的 type、key、rows、filtered、Extra 如何解读？",
+    "tags": ["MySQL", "MySQL索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7597-9831-48d7c32d0c2b",
+    "ref": "java-mysql-018",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "EXPLAIN Extra 中常见标记意味着什么？",
+    "tags": ["MySQL", "MySQL索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78e3-8634-f656446fe87a",
+    "ref": "java-mysql-019",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "ORDER BY、GROUP BY 如何利用索引避免排序和临时表？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-75e1-bfad-707c80c014ed",
+    "ref": "java-mysql-020",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "LIKE、前缀索引、全文索引和倒排索引分别适合什么搜索场景？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7182-ad0a-8e4ac9f380d5",
+    "ref": "java-mysql-021",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "索引过多会带来哪些写入、空间和优化器成本问题？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f40-a743-754684f055f8",
+    "ref": "java-mysql-022",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "索引失效的常见原因有哪些，如何系统排查？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b96-9e95-880ce164a43b",
+    "ref": "java-mysql-023",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "函数索引、生成列和 JSON 索引适合解决什么问题？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fa6-9032-7fdc97ce9f1e",
+    "ref": "java-mysql-024",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "唯一索引如何参与并发控制和业务幂等？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7236-bb51-953326df3527",
+    "ref": "java-mysql-025",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "高频查询的索引评审应检查哪些维度？",
+    "tags": ["MySQL", "MySQL索引", "索引"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-731c-a7d1-fac36bdfc9ab",
+    "ref": "java-mysql-026",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "下线无用索引前如何验证使用情况和回滚方案？",
+    "tags": ["MySQL", "MySQL索引", "索引", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c4f-8bd1-764f3ea565e1",
+    "ref": "java-mysql-027",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "ACID 四个特性在 InnoDB 中分别由什么机制保障？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d7f-a3ab-79e756bbbe66",
+    "ref": "java-mysql-028",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "MySQL 四种隔离级别分别会出现哪些并发现象？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-769b-8694-b42199fb2435",
+    "ref": "java-mysql-029",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "MVCC、Read View、undo log 如何实现一致性读？",
+    "tags": ["MySQL", "MySQL事务", "MVCC"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7104-9ea0-6153737aa457",
+    "ref": "java-mysql-030",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "快照读和当前读有什么区别，哪些 SQL 会加锁？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d30-bd0f-24742423bbdb",
+    "ref": "java-mysql-031",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "InnoDB 的记录锁、间隙锁和临键锁如何触发？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7bc9-9f2c-d2e88e558bf4",
+    "ref": "java-mysql-032",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "InnoDB 如何避免幻读，为什么 RR 下仍要理解 next-key lock？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7552-8637-3fba6e200faa",
+    "ref": "java-mysql-033",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "死锁如何产生，如何通过日志定位和降低死锁概率？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7797-ace4-d6984a7c1cec",
+    "ref": "java-mysql-034",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "锁定读、NOWAIT 和 SKIP LOCKED 如何使用？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73b9-942e-d5cbee9702d6",
+    "ref": "java-mysql-035",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "自增锁 innodb_autoinc_lock_mode 如何影响并发插入？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c95-a982-27c383e9122c",
+    "ref": "java-mysql-036",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "长事务会带来哪些 undo、锁等待、主从延迟和 purge 问题？",
+    "tags": ["MySQL", "MySQL事务", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7305-a92c-853b93e7705b",
+    "ref": "java-mysql-037",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "事务中的 autocommit、显式事务和只读事务有什么区别？",
+    "tags": ["MySQL", "MySQL事务", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f82-bff2-6623b00b3a0e",
+    "ref": "java-mysql-038",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "分布式事务、XA、TCC、Saga 和本地消息表如何取舍？",
+    "tags": ["MySQL", "MySQL事务", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7138-96dd-7c6b182ad596",
+    "ref": "java-mysql-039",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "幂等、唯一约束和乐观锁如何配合处理并发写？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f03-a363-d3a14a61ba47",
+    "ref": "java-mysql-040",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "在线业务如何设计扣库存、转账等强一致写流程？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fb7-9af8-7346b8889806",
+    "ref": "java-mysql-041",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "如何监控锁等待、事务年龄和死锁？",
+    "tags": ["MySQL", "MySQL事务", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7284-b282-996580a5ad71",
+    "ref": "java-mysql-042",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "RC 与 RR 在真实业务中如何选择？",
+    "tags": ["MySQL", "MySQL事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7187-a6e5-f71aeffbff2a",
+    "ref": "java-mysql-043",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "redo log、undo log、binlog 分别在何时写入、解决什么问题？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-76bc-b418-2566df94f174",
+    "ref": "java-mysql-044",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "两阶段提交如何保证 redo log 和 binlog 的一致性？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-726b-8a82-c15472ad6e79",
+    "ref": "java-mysql-045",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "MySQL 崩溃恢复流程如何利用 redo log 和 undo log？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78ad-8a7d-29e6f712caf7",
+    "ref": "java-mysql-046",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "binlog row、statement、mixed 格式有什么区别？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7014-89da-857654e6ec75",
+    "ref": "java-mysql-047",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "主从复制的 dump、relay log、SQL thread 流程是怎样的？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e26-96c2-014593f5ca55",
+    "ref": "java-mysql-048",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "半同步复制、GTID 和复制延迟如何影响高可用？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e08-82ca-0502d12735ca",
+    "ref": "java-mysql-049",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "主从切换、读写分离和延迟读如何避免读到旧数据？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d95-9bc6-00c67745cc65",
+    "ref": "java-mysql-050",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "MHA、Orchestrator、MGR/InnoDB Cluster 各自解决什么问题？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7084-8e5b-89ff6817b5e8",
+    "ref": "java-mysql-051",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "备份恢复中 mysqldump、xtrabackup、binlog 增量如何取舍？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ebd-8c27-3e7ba618a4d4",
+    "ref": "java-mysql-052",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "如何做按时间点恢复和演练验证？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d99-89e8-8e7cf0fbefd9",
+    "ref": "java-mysql-053",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "DDL 变更为什么有风险，online DDL、gh-ost、pt-osc 如何选择？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b6d-9500-b5d18ca391fa",
+    "ref": "java-mysql-054",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "分库分表、分区表和归档策略分别适合什么规模问题？",
+    "tags": ["MySQL", "MySQL日志与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ad7-9ecf-56b0c4620eea",
+    "ref": "java-mysql-055",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "慢查询治理应该如何从采集、归因到改写闭环？",
+    "tags": ["MySQL", "MySQL优化"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71fb-938f-b834a9b7faf3",
+    "ref": "java-mysql-056",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "InnoDB 缓存和写优化机制如何影响性能？",
+    "tags": ["MySQL", "MySQL优化", "缓存", "性能"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79c4-9447-d126135aebf6",
+    "ref": "java-mysql-057",
+    "module": "MySQL",
+    "difficulty": 2,
+    "title": "如何判断瓶颈在 CPU、IO、锁等待、连接数还是 SQL 计划？",
+    "tags": ["MySQL", "MySQL优化"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-75ea-bc05-55b6cfbcad0a",
+    "ref": "java-mysql-058",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "连接池参数、最大连接数和线程模型如何影响 MySQL 稳定性？",
+    "tags": ["MySQL", "MySQL优化"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-72b6-9f31-afd3f8d34118",
+    "ref": "java-mysql-059",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "热点行、热点索引页和大事务如何导致性能抖动？",
+    "tags": ["MySQL", "MySQL优化", "索引", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-704d-84a7-7b19577147c5",
+    "ref": "java-mysql-060",
+    "module": "MySQL",
+    "difficulty": 3,
+    "title": "MySQL 容量规划需要关注哪些核心指标和增长模型？",
+    "tags": ["MySQL", "MySQL优化"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7368-b573-cd912f2e0d33",
+    "ref": "java-network-001",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "OSI 七层模型和 TCP/IP 四层模型如何对应，实际排障时怎么用？",
+    "tags": ["计算机网络", "网络基础", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d8f-bd74-86538e25af22",
+    "ref": "java-network-002",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "IP 地址、子网掩码、CIDR 和路由表如何决定数据包转发？",
+    "tags": ["计算机网络", "网络基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7689-af8e-f22b5bd5bc30",
+    "ref": "java-network-003",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "ARP、ICMP、NAT 分别解决什么网络问题？",
+    "tags": ["计算机网络", "网络基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7358-99ac-89d19b1f7a8c",
+    "ref": "java-network-004",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "DNS 解析完整流程是怎样的，递归查询和迭代查询有什么区别？",
+    "tags": ["计算机网络", "网络基础", "DNS"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-753c-bfc0-78c03a80bc3f",
+    "ref": "java-network-005",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "DNS 缓存、TTL、负载均衡和故障切换有哪些设计取舍？",
+    "tags": ["计算机网络", "网络基础", "DNS", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-75f4-82d8-09d632829f95",
+    "ref": "java-network-006",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "CDN 的 DNS 调度、边缘缓存和回源机制如何工作？",
+    "tags": ["计算机网络", "网络基础", "DNS", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-72be-b21d-2d05fb46a28a",
+    "ref": "java-network-007",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "什么是 MTU、MSS 和分片，为什么路径 MTU 发现重要？",
+    "tags": ["计算机网络", "网络基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7693-b903-0a143277f0d3",
+    "ref": "java-network-008",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "localhost、0.0.0.0、127.0.0.1 和 ::1 有什么区别？",
+    "tags": ["计算机网络", "网络基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-792a-adcf-731bfd0c2823",
+    "ref": "java-network-009",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "网络延迟、带宽、吞吐、RTT、BDP 之间是什么关系？",
+    "tags": ["计算机网络", "网络基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7bdf-b017-21126d360f82",
+    "ref": "java-network-010",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "常见网络故障如何用 ping、traceroute、dig、tcpdump 定位？",
+    "tags": ["计算机网络", "网络基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fe9-b36d-da7c6f99182b",
+    "ref": "java-network-011",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "TCP 三次握手和四次挥手分别解决什么问题？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-746a-9c1f-f0a2c5646a45",
+    "ref": "java-network-012",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "为什么 TCP 连接需要 TIME_WAIT，2MSL 的作用是什么？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78ee-8b01-705c153688fb",
+    "ref": "java-network-013",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "CLOSE_WAIT、FIN_WAIT、SYN_SENT 堆积分别说明什么问题？",
+    "tags": ["计算机网络", "TCP/UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7140-b44c-25098db23a26",
+    "ref": "java-network-014",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "TCP 如何通过序列号、ACK、重传和校验和保证可靠性？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-72e3-ae75-655cdccc1a91",
+    "ref": "java-network-015",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "滑动窗口、流量控制和拥塞控制之间有什么区别？",
+    "tags": ["计算机网络", "TCP/UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-70e6-974b-e61f6887d95a",
+    "ref": "java-network-016",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "慢启动、拥塞避免、快重传、快恢复和 CUBIC 如何工作？",
+    "tags": ["计算机网络", "TCP/UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79c8-8fbd-ee43c3fb46e3",
+    "ref": "java-network-017",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "RTO、快速重传、SACK、DSACK、RACK 分别优化什么问题？",
+    "tags": ["计算机网络", "TCP/UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d61-a583-99fd960c1edb",
+    "ref": "java-network-018",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "TCP 粘包/拆包产生的根源是什么，应用层协议如何设计边界？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-729d-b190-08f7c2bccd21",
+    "ref": "java-network-019",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "Nagle、延迟确认、TCP_NODELAY 和 TCP_CORK 如何影响延迟？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b02-aacf-b15fcb98e362",
+    "ref": "java-network-020",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "TCP KeepAlive 和应用层心跳有什么区别？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7486-8d31-20ea22ecd4ee",
+    "ref": "java-network-021",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "半连接队列、全连接队列和 SYN Flood 防护如何设计？",
+    "tags": ["计算机网络", "TCP/UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-726f-bebf-348460a0dbcd",
+    "ref": "java-network-022",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "UDP 的报文模型、校验和和 MTU 限制有哪些影响？",
+    "tags": ["计算机网络", "TCP/UDP", "UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-75d7-ad59-d311d7caa101",
+    "ref": "java-network-023",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "如何在 UDP 上实现可靠传输，QUIC 做了哪些事情？",
+    "tags": ["计算机网络", "TCP/UDP", "UDP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d4f-b6e6-3f1b965113da",
+    "ref": "java-network-024",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "高并发 TCP 连接会遇到哪些系统资源瓶颈？",
+    "tags": ["计算机网络", "TCP/UDP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b77-ab31-2bc1072f78a1",
+    "ref": "java-network-025",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "HTTP 请求报文、响应报文和常见状态码如何理解？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-788e-a39e-784977e36176",
+    "ref": "java-network-026",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "HTTP/1.1 的长连接、管线化和队头阻塞有什么问题？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7250-b923-42438e60c37b",
+    "ref": "java-network-027",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "HTTP/2 的二进制分帧、多路复用、HPACK 和流优先级如何工作？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71eb-ae49-44a8eeb8bda2",
+    "ref": "java-network-028",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "HTTP/3 为什么基于 QUIC，它解决了 HTTP/2 over TCP 的哪些问题？",
+    "tags": ["计算机网络", "HTTP", "TCP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e55-b6e8-f10788719b93",
+    "ref": "java-network-029",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "GET、POST、PUT、PATCH、DELETE 的语义和幂等性如何区分？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fc0-a5e9-cf8fc7a66d4a",
+    "ref": "java-network-030",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "Cookie、Session、Token 和 JWT 的职责边界是什么？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-722a-a2ac-e0dec4ba68cf",
+    "ref": "java-network-031",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "浏览器从输入 URL 到页面展示经历了哪些网络步骤？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7059-b13a-7b7ca2c5f0a8",
+    "ref": "java-network-032",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "CORS、同源策略、预检请求和凭证请求如何工作？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-75d4-abee-e873af24aa7b",
+    "ref": "java-network-033",
+    "module": "计算机网络",
+    "difficulty": 1,
+    "title": "Cache-Control、ETag、Last-Modified 等 HTTP 缓存头如何协作？",
+    "tags": ["计算机网络", "HTTP", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7bbe-94f5-3e125e272d98",
+    "ref": "java-network-034",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "断点续传、Range 请求和大文件下载如何设计？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78fb-8b47-1dfbcf5f27cc",
+    "ref": "java-network-035",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "反向代理、网关、负载均衡和 API Gateway 有什么区别？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7006-8e1d-3033f948c74c",
+    "ref": "java-network-036",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "WebSocket、SSE、长轮询分别适合什么实时通信场景？",
+    "tags": ["计算机网络", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7bdb-b6d0-07fe51b4cacb",
+    "ref": "java-network-037",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "TLS 握手如何协商密钥，TLS 1.2 和 TLS 1.3 有什么关键差异？",
+    "tags": ["计算机网络", "网络安全", "TLS"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f57-a2a4-c5ec89265d42",
+    "ref": "java-network-038",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "HTTPS 证书链、CA、SAN、OCSP 和证书校验流程是什么？",
+    "tags": ["计算机网络", "网络安全", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7179-99f4-103b6f3de3dd",
+    "ref": "java-network-039",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "对称加密、非对称加密、哈希和数字签名分别解决什么问题？",
+    "tags": ["计算机网络", "网络安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c21-8060-23e9ffda6c01",
+    "ref": "java-network-040",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "HSTS、证书透明度和证书固定分别防御什么风险？",
+    "tags": ["计算机网络", "网络安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7dba-a08e-f3edd96b95e3",
+    "ref": "java-network-041",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "XSS、CSRF、SSRF、SQL 注入、XXE 的攻击面如何区分？",
+    "tags": ["计算机网络", "网络安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-76da-ad04-999faf11d1e9",
+    "ref": "java-network-042",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "CSRF Token、SameSite Cookie、双重 Cookie 防御如何选择？",
+    "tags": ["计算机网络", "网络安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b14-a1aa-c252575a69db",
+    "ref": "java-network-043",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "JWT 常见安全问题有哪些，如何设计刷新和吊销机制？",
+    "tags": ["计算机网络", "网络安全", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f34-8d44-9cfb1fa65e66",
+    "ref": "java-network-044",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "OAuth 2.0 授权码模式和 PKCE 解决什么问题？",
+    "tags": ["计算机网络", "网络安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-792a-8b3f-56b056a1dcda",
+    "ref": "java-network-045",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "DDoS、CC 攻击和 WAF/限流/清洗如何配合防御？",
+    "tags": ["计算机网络", "网络安全", "限流"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7dfb-b250-beb2fbf44fd8",
+    "ref": "java-network-046",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "服务间 mTLS、零信任和证书轮换如何设计？",
+    "tags": ["计算机网络", "网络安全", "TLS"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d2f-8ed9-9a65513cf97a",
+    "ref": "java-network-047",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "如何定位慢请求是 DNS、连接建立、TLS、TTFB 还是下载阶段慢？",
+    "tags": ["计算机网络", "网络性能与排障", "TLS", "DNS"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a9d-b856-183e7b9ea25a",
+    "ref": "java-network-048",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "tcpdump/Wireshark 如何分析三次握手、重传、乱序和窗口问题？",
+    "tags": ["计算机网络", "网络性能与排障"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d24-82cc-cb8a64a25a66",
+    "ref": "java-network-049",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "连接池、Keep-Alive、HTTP/2 多路复用如何降低延迟和资源开销？",
+    "tags": ["计算机网络", "网络性能与排障", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-702d-bd60-99de1013a932",
+    "ref": "java-network-050",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "代理层的超时、重试、熔断和限流如何避免放大故障？",
+    "tags": ["计算机网络", "网络性能与排障", "限流"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fce-a03a-29e367ab4a48",
+    "ref": "java-network-051",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "如何设计服务端和客户端的超时预算？",
+    "tags": ["计算机网络", "网络性能与排障"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-735b-b157-9138161bfa7d",
+    "ref": "java-network-052",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "什么是背压，网络层和应用层如何体现？",
+    "tags": ["计算机网络", "网络性能与排障"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73cd-9c0a-ddc05f604ec6",
+    "ref": "java-network-053",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "如何通过指标监控连接数、错误率、重传率、P95/P99 延迟？",
+    "tags": ["计算机网络", "网络性能与排障"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-761b-8ad8-960f64474a8a",
+    "ref": "java-network-054",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "跨地域访问如何用 CDN、就近接入和协议优化降低延迟？",
+    "tags": ["计算机网络", "网络性能与排障"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7b7e-8857-19468e4a57a1",
+    "ref": "java-network-055",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "QUIC 的连接迁移、0-RTT 和拥塞控制如何取舍？",
+    "tags": ["计算机网络", "现代网络协议"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-74c7-8950-71de02563542",
+    "ref": "java-network-056",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "gRPC 基于 HTTP/2 的调用模型、流式传输和负载均衡如何工作？",
+    "tags": ["计算机网络", "现代网络协议", "HTTP"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7024-b8ae-eda53f342321",
+    "ref": "java-network-057",
+    "module": "计算机网络",
+    "difficulty": 2,
+    "title": "服务网格在流量治理、mTLS、观测性上解决什么问题？",
+    "tags": ["计算机网络", "现代网络协议", "TLS"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f4b-9a67-79321027ee9c",
+    "ref": "java-network-058",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "IPv6 与 IPv4 在地址、NAT、双栈部署上有什么差异？",
+    "tags": ["计算机网络", "现代网络协议"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e70-b6f2-2bb255c02b35",
+    "ref": "java-network-059",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "移动网络和弱网场景下协议设计需要考虑哪些问题？",
+    "tags": ["计算机网络", "现代网络协议"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7882-8d0e-986cdbe974fd",
+    "ref": "java-network-060",
+    "module": "计算机网络",
+    "difficulty": 3,
+    "title": "如何为大型系统设计网络分层、入口网关和内部服务通信？",
+    "tags": ["计算机网络", "现代网络协议"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73a2-ba18-33f84a514907",
+    "ref": "java-redis-001",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "Redis 为什么快，单线程事件循环和 I/O 多路复用如何配合？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d0d-a781-d818471a01be",
+    "ref": "java-redis-002",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "Redis 6+ 多线程主要优化什么，为什么命令执行仍强调单线程模型？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c07-a4a8-23cb3a6a24a2",
+    "ref": "java-redis-003",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "String、Hash、List、Set、Sorted Set 如何根据业务场景选择？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79af-9938-74e14636b4e8",
+    "ref": "java-redis-004",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "Bitmap、HyperLogLog、Geo、Stream 分别适合什么问题？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7667-aeed-03109f17320b",
+    "ref": "java-redis-005",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Redis 底层编码与数据类型如何对应？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7571-93f5-3b572d6ab185",
+    "ref": "java-redis-006",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Hash 为什么推荐 HSET 多字段写入替代旧 HMSET？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7f7d-a08d-bd1543497ba3",
+    "ref": "java-redis-007",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "List、Stream、Pub/Sub 作为消息模型有什么差异？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c2d-982e-9eb95e3d04a3",
+    "ref": "java-redis-008",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Sorted Set 为什么适合排行榜和延迟队列，复杂度如何评估？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-779f-91be-1be4bd2e06c5",
+    "ref": "java-redis-009",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "SCAN 系列命令与 KEYS/HGETALL 如何取舍？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73be-abdf-2442da5c1187",
+    "ref": "java-redis-010",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Lua 脚本和 Redis Function 的原子性来自哪里，风险在哪里？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d05-a54f-ba803fb1a5b5",
+    "ref": "java-redis-011",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Pipeline、事务 MULTI/EXEC、WATCH 分别解决什么问题？",
+    "tags": ["Redis", "Redis基础", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ca3-9486-bc8e40022bed",
+    "ref": "java-redis-012",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis key 命名、过期时间和大 key 设计有哪些规范？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-761a-a2e8-09c47c81441a",
+    "ref": "java-redis-013",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 模块生态（Bloom、JSON、Search、TimeSeries）适合哪些场景？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-778e-8f52-56f3f0784ae4",
+    "ref": "java-redis-014",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "如何从内存占用和访问复杂度角度选择数据结构？",
+    "tags": ["Redis", "Redis基础"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-747c-8155-f2995c1e6fc5",
+    "ref": "java-redis-015",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "缓存旁路、读写穿透、写回、写直达分别如何工作？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7870-872b-0db35ce153aa",
+    "ref": "java-redis-016",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "缓存穿透、击穿、雪崩分别是什么，如何防御？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-72be-831d-a1ef45242bc4",
+    "ref": "java-redis-017",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "布隆过滤器、空值缓存和互斥重建分别适合什么场景？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7832-ac8c-73289e934bd7",
+    "ref": "java-redis-018",
+    "module": "Redis",
+    "difficulty": 1,
+    "title": "缓存与数据库双写不一致的根源是什么，常见解决方案如何取舍？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-76df-87de-ac72c7d3cab1",
+    "ref": "java-redis-019",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "延迟双删、订阅 binlog、消息队列和本地事务消息如何保证最终一致？",
+    "tags": ["Redis", "Redis缓存设计", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7596-b0ba-62c83cb75db5",
+    "ref": "java-redis-020",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "热点 key 如何发现、拆分、复制和本地缓存降级？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-752b-ac86-17e792cf5fff",
+    "ref": "java-redis-021",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "大 key 会造成哪些阻塞和网络问题，如何拆分和迁移？",
+    "tags": ["Redis", "Redis缓存设计"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73a8-be7d-39b4ab97bf24",
+    "ref": "java-redis-022",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "缓存预热、缓存降级和熔断在上线和故障时如何设计？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a40-97f0-4a44829ea293",
+    "ref": "java-redis-023",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "TTL 随机化、逻辑过期和后台刷新如何降低峰值风险？",
+    "tags": ["Redis", "Redis缓存设计"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ad1-923a-64bab2052b11",
+    "ref": "java-redis-024",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "多级缓存中本地缓存、Redis、CDN 的一致性如何处理？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7525-9052-a953a4a19063",
+    "ref": "java-redis-025",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "缓存命中率、穿透率、重建耗时应该如何监控？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7efc-9d7b-b0c141448fd2",
+    "ref": "java-redis-026",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "商品详情缓存如何兼顾高可用、一致性和热点保护？",
+    "tags": ["Redis", "Redis缓存设计", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a92-aa23-55e92d4cc5e6",
+    "ref": "java-redis-027",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "RDB、AOF 和混合持久化各自的恢复速度和数据安全性如何取舍？",
+    "tags": ["Redis", "Redis持久化与高可用", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7d00-8d73-5cbea3ba3844",
+    "ref": "java-redis-028",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "BGSAVE、BGREWRITEAOF 与 fork/COW 会带来哪些资源风险？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7de8-b619-3d1707028be2",
+    "ref": "java-redis-029",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "appendfsync always/everysec/no 如何影响性能和丢数据窗口？",
+    "tags": ["Redis", "Redis持久化与高可用", "性能"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7ffc-8b8e-2eecba3f03f4",
+    "ref": "java-redis-030",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Redis 重启时如何选择 RDB/AOF 文件恢复数据？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7dda-adf4-6e28a7a72bbf",
+    "ref": "java-redis-031",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "主从复制全量同步、增量同步和 repl_backlog 如何工作？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73cd-81f5-6a79fbc03a86",
+    "ref": "java-redis-032",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "复制积压、网络抖动和从库加载 RDB 会造成什么风险？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a92-b52e-d78bb1b5c643",
+    "ref": "java-redis-033",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Sentinel 的监控、主观下线、客观下线和故障转移流程是什么？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7922-96f4-72e99b7e810e",
+    "ref": "java-redis-034",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Sentinel 如何选主，如何避免脑裂和错误切换？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-78c0-839d-b4cd2360142c",
+    "ref": "java-redis-035",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis Cluster 的 16384 槽、MOVED、ASK 和客户端缓存如何工作？",
+    "tags": ["Redis", "Redis持久化与高可用", "缓存"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7fb0-8de6-f18e63a68239",
+    "ref": "java-redis-036",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Cluster 扩缩容、resharding 和 slot 迁移如何保证可用性？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7bd0-8015-c1d6ff0507bf",
+    "ref": "java-redis-037",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 高可用架构中哨兵、Cluster、代理模式如何选择？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79a3-8338-2c34945e51da",
+    "ref": "java-redis-038",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 备份、恢复演练和跨机房灾备应如何设计？",
+    "tags": ["Redis", "Redis持久化与高可用"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e14-b9ca-5dcf1e222319",
+    "ref": "java-redis-039",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "SET NX PX 实现分布式锁有哪些必要条件和缺陷？",
+    "tags": ["Redis", "Redis分布式能力", "分布式锁"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-70cf-96be-d0b259c87f33",
+    "ref": "java-redis-040",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Redlock 的假设、争议和适用边界是什么？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-70c7-a4fd-1c1860d50ae8",
+    "ref": "java-redis-041",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "如何用 Lua 实现安全释放锁和锁续期？",
+    "tags": ["Redis", "Redis分布式能力", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79a7-bf90-315f66bc9ef6",
+    "ref": "java-redis-042",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "令牌桶、漏桶、固定窗口、滑动窗口限流如何用 Redis 实现？",
+    "tags": ["Redis", "Redis分布式能力", "限流"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-70e9-a92f-afd80881f5d6",
+    "ref": "java-redis-043",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "ZSet 延迟队列有哪些可靠性问题，如何避免任务丢失和重复执行？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-798e-851e-4ef8c757e079",
+    "ref": "java-redis-044",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Stream 消费者组、pending list 和 ack 机制如何实现可靠消费？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-73c1-98e1-c690757f4a28",
+    "ref": "java-redis-045",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 如何实现排行榜分页、同分排序和历史榜单归档？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7da9-baa7-ac2f49d223ab",
+    "ref": "java-redis-046",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Geo 附近搜索为什么推荐 GEOSEARCH 替代旧 GEORADIUS？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7606-a1ca-47fae980a301",
+    "ref": "java-redis-047",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "发布订阅、Stream 和消息队列系统的可靠性差异是什么？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-72e1-8651-cdfb7e439a8f",
+    "ref": "java-redis-048",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 在秒杀、库存、会话、验证码等场景下如何设计原子操作？",
+    "tags": ["Redis", "Redis分布式能力"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7e54-8788-f8cf5cd9188c",
+    "ref": "java-redis-049",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Redis 慢查询、LATENCY、MONITOR、INFO 分别用于排查什么问题？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7a23-a974-4d29aef2c00a",
+    "ref": "java-redis-050",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "Redis 内存碎片和主动整理如何处理？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-74ac-ae9d-8dbf135aecf2",
+    "ref": "java-redis-051",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "maxmemory 与 LRU、LFU、TTL 淘汰策略如何选择？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7507-ab43-b01da3d8a17d",
+    "ref": "java-redis-052",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "为什么禁止在生产使用 KEYS、FLUSHALL、大范围删除等危险操作？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7cd9-aea2-285979aba6a4",
+    "ref": "java-redis-053",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "DEL、UNLINK、lazyfree 在删除大 key 时有什么区别？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-72e9-8684-663291c3bb21",
+    "ref": "java-redis-054",
+    "module": "Redis",
+    "difficulty": 2,
+    "title": "连接数、客户端缓冲区、输出缓冲区膨胀如何影响稳定性？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-71db-b26c-3de0dde2b2fb",
+    "ref": "java-redis-055",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis CPU 飙高可能由哪些命令、数据结构或网络因素导致？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7478-a578-afe3aa7c0edc",
+    "ref": "java-redis-056",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 集群热点槽、倾斜数据和跨 slot 操作如何治理？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7892-9f62-6788791764d5",
+    "ref": "java-redis-057",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 监控告警应覆盖哪些核心指标和阈值？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7af9-8937-279b57b558a2",
+    "ref": "java-redis-058",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 版本升级、参数变更和数据迁移如何安全实施？",
+    "tags": ["Redis", "Redis性能与运维", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7aca-87e3-d795e92445d2",
+    "ref": "java-redis-059",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 安全配置应覆盖哪些方面？",
+    "tags": ["Redis", "Redis性能与运维", "安全"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7dfa-bf21-9070b16a1df6",
+    "ref": "java-redis-060",
+    "module": "Redis",
+    "difficulty": 3,
+    "title": "Redis 容量规划如何估算内存、QPS、带宽和副本成本？",
+    "tags": ["Redis", "Redis性能与运维"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-738f-ab80-d1a7653154e1",
+    "ref": "java-spring-001",
+    "module": "Spring框架",
+    "difficulty": 1,
+    "title": "Spring IoC 创建 Bean 的流程和生命周期扩展点是什么？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7dda-8b45-4f4f21efc3a2",
+    "ref": "java-spring-002",
+    "module": "Spring框架",
+    "difficulty": 1,
+    "title": "构造器注入、字段注入、Setter 注入分别有什么利弊？",
+    "tags": ["Java 核心", "Spring框架"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7023-8554-498927cfaebc",
+    "ref": "java-spring-003",
+    "module": "Spring框架",
+    "difficulty": 1,
+    "title": "Spring AOP 的代理模型、切点表达式和调用限制是什么？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7338-b6f4-96ff01ba0f2b",
+    "ref": "java-spring-004",
+    "module": "Spring框架",
+    "difficulty": 1,
+    "title": "Spring 如何解决单例 Bean 的循环依赖，哪些场景无法解决？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7332-b24d-bd963634c522",
+    "ref": "java-spring-005",
+    "module": "Spring框架",
+    "difficulty": 2,
+    "title": "@Transactional 的传播行为、隔离级别和回滚规则如何工作？",
+    "tags": ["Java 核心", "Spring框架"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7448-b594-e16699969255",
+    "ref": "java-spring-006",
+    "module": "Spring框架",
+    "difficulty": 2,
+    "title": "Spring 事务为什么会失效，如何避免自调用和异常吞掉问题？",
+    "tags": ["Java 核心", "Spring框架", "Spring", "事务"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7490-94ad-f2e993ec33df",
+    "ref": "java-spring-007",
+    "module": "Spring框架",
+    "difficulty": 2,
+    "title": "Spring MVC 的请求分发流程是怎样的？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-79b3-a9b3-af0eee189774",
+    "ref": "java-spring-008",
+    "module": "Spring框架",
+    "difficulty": 2,
+    "title": "Spring Boot 自动配置如何通过条件注解和 starter 生效？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7c3e-bfe3-d4269595d779",
+    "ref": "java-spring-009",
+    "module": "Spring框架",
+    "difficulty": 2,
+    "title": "Spring Boot 配置加载、Profile 和外部化配置优先级如何理解？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7558-b655-d540e3e00359",
+    "ref": "java-spring-010",
+    "module": "Spring框架",
+    "difficulty": 3,
+    "title": "Spring Security 的认证、授权和过滤器链如何工作？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-7dcd-9915-26153a46b000",
+    "ref": "java-spring-011",
+    "module": "Spring框架",
+    "difficulty": 3,
+    "title": "Spring 应用如何做指标、日志和链路观测？",
+    "tags": ["Java 核心", "Spring框架", "Spring"],
+    "source": "精选"
+  },
+  {
+    "id": "01a08445-b216-75d2-89f3-6c2523392099",
+    "ref": "java-spring-012",
+    "module": "Spring框架",
+    "difficulty": 3,
+    "title": "Spring 应用如何做优雅停机、限流、超时和健康检查？",
+    "tags": ["Java 核心", "Spring框架", "Spring", "限流"],
+    "source": "精选"
+  }
+]

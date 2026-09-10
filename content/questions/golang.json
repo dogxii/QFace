@@ -1,0 +1,1577 @@
+[
+  {
+    "id": "01a08445-b215-7f95-8a1e-8faecdc1c062",
+    "ref": "go-basics-001",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中 `var` 声明和 `:=` 短变量声明有什么区别？",
+    "tags": ["变量", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f91-8c58-669f24b3ab2f",
+    "ref": "go-basics-002",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中空白标识符 `_` 有哪些使用场景？",
+    "tags": ["变量", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-797d-986a-da557ba9939b",
+    "ref": "go-basics-003",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "请说明 `iota` 的用法，以及它在 `const` 块中的行为规则。",
+    "tags": ["变量", "iota"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72e8-b783-4459a8db6d48",
+    "ref": "go-basics-004",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中 `byte`、`rune`、`string` 的区别是什么？",
+    "tags": ["类型", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d61-b9d2-d4e753ce63c1",
+    "ref": "go-basics-005",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 中整数类型有哪些？`int` 和 `int32` 有什么区别？类型转换需要注意什么？",
+    "tags": ["类型", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ab7-94b2-8e6bdb4262d9",
+    "ref": "go-basics-006",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中 array（数组）和 slice（切片）有什么区别？",
+    "tags": ["切片", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74b3-8201-94f6414bdc36",
+    "ref": "go-basics-007",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "请详细解释 Go 切片的扩容机制，`append` 时发生了什么？",
+    "tags": ["切片", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7960-b6bf-8441bfe0b965",
+    "ref": "go-basics-008",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "`copy` 函数的行为是什么？有哪些注意事项？",
+    "tags": ["切片", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7413-adbf-dd7c79eb92b9",
+    "ref": "go-basics-009",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中 map 如何初始化？直接声明和 make 有什么区别？",
+    "tags": ["map", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7714-8c63-2c82eb3ccc99",
+    "ref": "go-basics-010",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "为什么 Go 的 map 并发不安全？如何安全地并发使用 map？",
+    "tags": ["map", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-773d-867a-8a233765909e",
+    "ref": "go-basics-011",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go map 的遍历顺序是什么？为什么？",
+    "tags": ["map", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7efd-bc9b-b0739d683bcb",
+    "ref": "go-basics-012",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go struct 如何定义？什么是嵌入（embedding）？有什么特点？",
+    "tags": ["结构体", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71ec-a3b1-bbdbd3c5be17",
+    "ref": "go-basics-013",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 中值接收者和指针接收者有什么区别？如何选择？",
+    "tags": ["结构体", "指针"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f29-9b6b-926478f8f187",
+    "ref": "go-basics-014",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 接口是如何实现的？什么是隐式实现？",
+    "tags": ["接口", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7621-ab6f-29b2034a9b18",
+    "ref": "go-basics-015",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 中类型断言和类型 switch 的使用方式是什么？",
+    "tags": ["接口", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f52-a0df-26bc044ad084",
+    "ref": "go-basics-016",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 函数支持多返回值，如何使用具名返回值？有什么优缺点？",
+    "tags": ["函数", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7372-b08f-be703e736fb0",
+    "ref": "go-basics-017",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中可变参数函数（variadic）如何定义和调用？",
+    "tags": ["函数", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f78-96fe-ce0d322c5778",
+    "ref": "go-basics-018",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "请详细说明 `defer` 的执行顺序和核心特性。",
+    "tags": ["defer", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f70-aa64-cd53490a8e33",
+    "ref": "go-basics-019",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "`defer`、`panic`、`recover` 三者如何配合工作？请给出完整示例并说明执行流程。",
+    "tags": ["defer", "panic"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a25-8349-f86e44dafe4b",
+    "ref": "go-basics-020",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中 `error` 是什么？如何创建和处理 error？",
+    "tags": ["error", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7755-bf95-811da3694155",
+    "ref": "go-basics-021",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "`errors.Is`、`errors.As` 和 `fmt.Errorf %w` 分别是什么？如何配合使用？",
+    "tags": ["error", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79b8-bc90-2c9d2cf718e1",
+    "ref": "go-basics-022",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "如何自定义一个携带更多上下文信息的 error 类型？",
+    "tags": ["error", "Go基础"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7cfc-ad18-806429026635",
+    "ref": "go-basics-023",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "Go 中标识符大小写与可见性有什么关系？",
+    "tags": ["包管理", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7554-baae-a8a1e4ffef05",
+    "ref": "go-basics-024",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 中 `init()` 函数的执行顺序是什么？有什么特点？",
+    "tags": ["包管理", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a99-bc0d-20c79f04a8bc",
+    "ref": "go-basics-025",
+    "module": "Go基础",
+    "difficulty": 1,
+    "title": "`import _ \"pkg\"` 和 `import . \"pkg\"` 分别是什么意思？",
+    "tags": ["包管理", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fe7-bf4f-0cef7fc2c140",
+    "ref": "go-basics-026",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "以下代码输出什么？请解释原因。\n\n```go\nfunc main() {\n    s := []int{1, 2, 3}\n    modify(s)\n    fmt.Println(s)\n\n    grow(s)\n    fmt.Println(s)\n}\n\nfunc modify(s []int) {\n    s[0] = 100\n}\n\nfunc grow(s []int) {\n    s = append(s, 4)\n    s[0] = 999\n}\n```",
+    "tags": ["切片", "Go基础"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7b3d-8ff0-473f9cd31d42",
+    "ref": "go-basics-027",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "解释\"接口的 nil 陷阱\"，以下代码为什么 `err != nil` 为 true？\n\n```go\nfunc getError() error {\n    var p *PathError = nil\n    return p\n}\n\nfunc main() {\n    err := getError()\n    fmt.Println(err == nil)  // false，为什么？\n}\n```",
+    "tags": ["接口", "Go基础"],
+    "source": "阿里"
+  },
+  {
+    "id": "01a08445-b215-7e47-b53f-ecaf71d655ba",
+    "ref": "go-basics-028",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "以下代码输出什么？解释 `defer` 与循环、闭包的交互。\n\n```go\nfunc main() {\n    for i := 0; i < 3; i++ {\n        defer fmt.Println(i)\n    }\n}\n\nfunc main2() {\n    for i := 0; i < 3; i++ {\n        defer func() {\n            fmt.Println(i)\n        }()\n    }\n}\n```",
+    "tags": ["defer", "Go基础"],
+    "source": "腾讯"
+  },
+  {
+    "id": "01a08445-b215-7997-8340-f257b20295d0",
+    "ref": "go-basics-029",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "为什么不能对 map 中的 struct 字段直接赋值？如何绕过这个限制？",
+    "tags": ["map", "结构体"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-741d-b8f6-8f2572ddef6f",
+    "ref": "go-basics-030",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "Go 中函数是一等公民，请解释闭包的原理，并给出一个实际应用场景中的陷阱案例。",
+    "tags": ["函数", "变量"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7d4a-849d-8cb52b228284",
+    "ref": "go-basics-031",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 中字符串是不可变的，这意味着什么？字符串拼接的最佳实践是什么？",
+    "tags": ["类型", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7395-a2d8-9d0aa002ffd1",
+    "ref": "go-basics-032",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go struct 的零值初始化是什么？有哪些实际应用？",
+    "tags": ["结构体", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-756f-a749-24b18e918e22",
+    "ref": "go-basics-033",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "Go 中如何用接口实现多态？与面向对象语言的继承有什么本质区别？",
+    "tags": ["接口", "结构体"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7342-9d69-20de7623ae8c",
+    "ref": "go-basics-034",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "Go 中指针的基本用法是什么？什么时候应该使用指针？",
+    "tags": ["指针", "Go基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7141-91ba-5fb194926716",
+    "ref": "go-basics-035",
+    "module": "Go基础",
+    "difficulty": 2,
+    "title": "什么是函数类型？Go 中函数类型如何实现策略模式？",
+    "tags": ["函数", "接口"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7206-8e8c-41ecaeb45991",
+    "ref": "go-basics-036",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "以下代码输出什么？解释 `make` 创建切片时 len 和 cap 的关系。\n\n```go\nfunc main() {\n    s1 := make([]int, 5)\n    s2 := make([]int, 0, 5)\n\n    s1 = append(s1, 1)\n    s2 = append(s2, 1)\n\n    fmt.Println(s1, len(s1), cap(s1))\n    fmt.Println(s2, len(s2), cap(s2))\n}\n```",
+    "tags": ["切片", "变量"],
+    "source": "腾讯"
+  },
+  {
+    "id": "01a08445-b215-7c94-a5c4-cbc228076e24",
+    "ref": "go-basics-037",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "Go 中 `interface{}` / `any` 有什么特性？为什么要谨慎使用？",
+    "tags": ["接口", "类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-701c-9926-33f68357bfd2",
+    "ref": "go-basics-038",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "在 Go 中，什么时候应该使用 `panic`，什么时候应该返回 `error`？",
+    "tags": ["error", "panic"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ee5-a873-144e404b70b6",
+    "ref": "go-basics-039",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "请解释 Go 的\"组合优于继承\"理念，并给出一个实际的设计示例。",
+    "tags": ["结构体", "接口"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7340-961a-3720418428af",
+    "ref": "go-basics-040",
+    "module": "Go基础",
+    "difficulty": 3,
+    "title": "Go 中类型别名（type alias）和类型定义（type definition）有什么区别？",
+    "tags": ["变量", "类型"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7285-b896-cc0dae7e1198",
+    "ref": "go-concurrency-001",
+    "module": "并发编程",
+    "difficulty": 1,
+    "title": "goroutine 和线程有什么区别？",
+    "tags": ["goroutine", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e4a-8e22-04e2ab2d13bd",
+    "ref": "go-concurrency-002",
+    "module": "并发编程",
+    "difficulty": 1,
+    "title": "简单解释 Go 的 GMP 调度模型是什么？",
+    "tags": ["goroutine", "GMP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ad9-8cb9-1e5bf28683ea",
+    "ref": "go-concurrency-003",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "goroutine 的栈是如何动态增长的？什么是栈分裂（stack split）？",
+    "tags": ["goroutine", "GMP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a74-8d23-e7bc06dd2d23",
+    "ref": "go-concurrency-004",
+    "module": "并发编程",
+    "difficulty": 1,
+    "title": "Go 中有缓冲 channel 和无缓冲 channel 的区别是什么？",
+    "tags": ["channel", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-702d-af0c-94d36cccf8be",
+    "ref": "go-concurrency-005",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "如何正确关闭 channel？关闭 channel 后读写会发生什么？",
+    "tags": ["channel", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d03-b6c2-b4f6d35cc62f",
+    "ref": "go-concurrency-006",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "nil channel 有什么行为？有什么实际应用场景？",
+    "tags": ["channel", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75bf-88e5-55d594884956",
+    "ref": "go-concurrency-007",
+    "module": "并发编程",
+    "difficulty": 1,
+    "title": "`select` 语句的基本用法是什么？有哪些特性？",
+    "tags": ["select", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-796d-84d7-0a3ea117e16f",
+    "ref": "go-concurrency-008",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "如何用 `select` 实现优先级调度？即优先处理高优先级 channel 的消息。",
+    "tags": ["select", "并发编程"],
+    "source": "腾讯"
+  },
+  {
+    "id": "01a08445-b215-7b10-825d-4620189dd63e",
+    "ref": "go-concurrency-009",
+    "module": "并发编程",
+    "difficulty": 1,
+    "title": "`sync.Mutex` 和 `sync.RWMutex` 有什么区别？分别适用于什么场景？",
+    "tags": ["sync", "mutex"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7403-9937-826743afd9ca",
+    "ref": "go-concurrency-010",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "Go 中死锁（deadlock）是如何产生的？给出常见的死锁场景和解决方案。",
+    "tags": ["sync", "mutex"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73cb-aa61-82ffa6d5a4a9",
+    "ref": "go-concurrency-011",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`sync.WaitGroup` 的正确使用方式是什么？有哪些常见错误？",
+    "tags": ["sync", "WaitGroup"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7752-b313-5e52047aa7b5",
+    "ref": "go-concurrency-012",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`sync.Once` 的作用是什么？如何实现线程安全的单例？",
+    "tags": ["sync", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ee4-b46c-5d6f61bc66ec",
+    "ref": "go-concurrency-013",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`sync/atomic` 包提供哪些操作？什么时候用原子操作，什么时候用互斥锁？",
+    "tags": ["atomic", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d4b-acfa-d3e375cf29d8",
+    "ref": "go-concurrency-014",
+    "module": "并发编程",
+    "difficulty": 1,
+    "title": "`context` 包的作用是什么？有哪四种构造方式？",
+    "tags": ["context", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e33-899f-956f985a4646",
+    "ref": "go-concurrency-015",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`context.WithValue` 的最佳实践是什么？为什么要用自定义类型作为 key？",
+    "tags": ["context", "并发编程"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7e85-b660-3f79aaa88c2e",
+    "ref": "go-concurrency-016",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "如何用 context 实现 goroutine 的优雅退出？",
+    "tags": ["context", "goroutine"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-764b-aa19-56f969abf3a8",
+    "ref": "go-concurrency-017",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "什么是 Pipeline 模式？请用 Go 实现一个简单的 pipeline。",
+    "tags": ["并发模式", "channel"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fa4-a586-2694305bcf8c",
+    "ref": "go-concurrency-018",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "什么是 Fan-out / Fan-in 模式？请实现一个带 context 取消的版本。",
+    "tags": ["并发模式", "channel"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7425-9a2c-00b409fa7806",
+    "ref": "go-concurrency-019",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "如何实现一个 Worker Pool（工作池）？为什么需要限制并发数量？",
+    "tags": ["并发模式", "goroutine"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7562-ab50-3a764df8cc18",
+    "ref": "go-concurrency-020",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "`errgroup` 是什么？相比 `WaitGroup` 有什么优势？",
+    "tags": ["errgroup", "并发模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73e7-a780-8b5de2cf5fb0",
+    "ref": "go-concurrency-021",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "什么是数据竞争（data race）？如何检测和避免？",
+    "tags": ["竞态", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c2d-94bd-d3ce356911cd",
+    "ref": "go-concurrency-022",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "什么是 goroutine 泄漏？有哪些常见原因和检测方法？",
+    "tags": ["竞态", "goroutine"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d7d-8396-710d869d3f5f",
+    "ref": "go-concurrency-023",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "以下代码有什么问题？输出什么？如何修复？\n\n```go\nfunc main() {\n    var wg sync.WaitGroup\n    for i := 0; i < 5; i++ {\n        wg.Add(1)\n        go func() {\n            defer wg.Done()\n            fmt.Println(i)\n        }()\n    }\n    wg.Wait()\n}\n```",
+    "tags": ["竞态", "goroutine"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7e1f-b164-e7bbf4dd8bc7",
+    "ref": "go-concurrency-024",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "什么是 work stealing？Go 的调度器如何通过它提高效率？",
+    "tags": ["GMP", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d82-a794-bf4d38f5edc8",
+    "ref": "go-concurrency-025",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`GOMAXPROCS` 设置为 1 和 CPU 核心数时有什么区别？",
+    "tags": ["GMP", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7232-bb62-38d7914256ef",
+    "ref": "go-concurrency-026",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "Go 1.14 引入的基于信号的异步抢占是什么？解决了什么问题？",
+    "tags": ["GMP", "goroutine"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70d9-a061-f8e240195f31",
+    "ref": "go-concurrency-027",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "如何用 channel 实现一个超时重试机制？",
+    "tags": ["channel", "并发模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77b9-8c21-ccb214351a48",
+    "ref": "go-concurrency-028",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`sync.Cond` 是什么？在什么场景下需要使用它？",
+    "tags": ["sync", "并发编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ac8-9e8d-26f4f16d518b",
+    "ref": "go-concurrency-029",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "如何实现一个线程安全的、支持过期淘汰的本地缓存？",
+    "tags": ["channel", "并发模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7729-affd-a617dacaa057",
+    "ref": "go-concurrency-030",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "channel 和 mutex 该如何选择？分别适合什么场景？",
+    "tags": ["channel", "mutex"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7738-922f-8fd204c17098",
+    "ref": "go-concurrency-031",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "`sync.Map` 和带锁的普通 map 有什么区别？什么时候用 `sync.Map`？",
+    "tags": ["sync", "mutex"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76d8-ade1-5ffb29a7a8c2",
+    "ref": "go-concurrency-032",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "如何实现一个支持并发安全的发布-订阅（Pub/Sub）系统？",
+    "tags": ["goroutine", "并发模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7621-b006-44a36d2e4080",
+    "ref": "go-concurrency-033",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "如何实现一个无锁的、并发安全的栈（lock-free stack）？",
+    "tags": ["atomic", "并发模式"],
+    "source": "腾讯"
+  },
+  {
+    "id": "01a08445-b215-75de-91fd-e026e1920ee0",
+    "ref": "go-concurrency-034",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "以下代码有什么 bug？如何修复？\n\n```go\ntype SafeCounter struct {\n    mu sync.Mutex\n    v  map[string]int\n}\n\nfunc (c *SafeCounter) Inc(key string) {\n    c.mu.Lock()\n    c.v[key]++\n    c.mu.Unlock()\n}\n\nfunc (c *SafeCounter) Value(key string) int {\n    return c.v[key]  // 直接读取，没有加锁\n}\n```",
+    "tags": ["goroutine", "竞态"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e5d-99ab-d6d7d5028084",
+    "ref": "go-concurrency-035",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "如何实现一个可以被取消的 ticker（定时任务）？",
+    "tags": ["channel", "select"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7195-baab-6dd3e4ff90fe",
+    "ref": "go-concurrency-036",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "如何实现一个支持并发限制和超时的批量处理函数？",
+    "tags": ["goroutine", "并发模式", "context"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b87-b3bd-52fc40a7ad2a",
+    "ref": "go-concurrency-037",
+    "module": "并发编程",
+    "difficulty": 2,
+    "title": "channel 的方向类型（单向 channel）有什么用？",
+    "tags": ["channel", "goroutine"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7361-a46b-d66b1993fd81",
+    "ref": "go-concurrency-038",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "系统调用会对 GMP 调度产生什么影响？Go 如何处理阻塞的系统调用？",
+    "tags": ["GMP", "goroutine"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7637-9252-6ca52114e4cc",
+    "ref": "go-concurrency-039",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "实现一个支持超时、并发限制、结果聚合的并发请求函数，类似\"选最快的 N 个结果\"。",
+    "tags": ["并发模式", "channel", "context"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-702e-8a50-c4998a4b2240",
+    "ref": "go-concurrency-040",
+    "module": "并发编程",
+    "difficulty": 3,
+    "title": "以下代码有几个并发问题？全部找出来并修复。\n\n```go\ntype Server struct {\n    connections map[string]net.Conn\n    count       int\n}\n\nfunc (s *Server) Add(id string, conn net.Conn) {\n    s.connections[id] = conn\n    s.count++\n}\n\nfunc (s *Server) Remove(id string) {\n    delete(s.connections, id)\n    s.count--\n}\n\nfunc (s *Server) Get(id string) net.Conn {\n    return s.connections[id]\n}\n\nfunc (s *Server) Count() int {\n    return s.count\n}\n\nfunc (s *Server) Broadcast(msg []byte) {\n    for _, conn := range s.connections {\n        go func() {\n            conn.Write(msg)\n        }()\n    }\n}\n```",
+    "tags": ["goroutine", "竞态", "channel"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-740c-a120-023cfdc1004b",
+    "ref": "go-engineering-001",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "`go.mod` 文件的结构是什么？其中 `require`、`replace`、`exclude` 指令分别有什么作用？",
+    "tags": ["modules", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-789f-83d7-cd01ef640570",
+    "ref": "go-engineering-002",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "`go mod tidy`、`go mod vendor`、`go mod download` 三个命令分别做什么？",
+    "tags": ["modules", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7244-9122-fb6045b9e7ef",
+    "ref": "go-engineering-003",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "什么是 Table-Driven Test？请用示例说明其优势和写法。",
+    "tags": ["testing", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-798c-8d29-6ea7943e83d9",
+    "ref": "go-engineering-004",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "`go test` 常用标志有哪些？`-race` 标志的作用是什么？",
+    "tags": ["testing", "benchmark"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7881-a424-ada58a75296a",
+    "ref": "go-engineering-005",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "Go 中 `errors.Is` 和 `errors.As` 的区别是什么？分别适用于什么场景？",
+    "tags": ["错误处理", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c47-a63e-26f6ef413082",
+    "ref": "go-engineering-006",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "Go 项目的标准目录结构是什么？`cmd`、`internal`、`pkg` 目录各有什么含义？",
+    "tags": ["项目结构", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bd4-8cdd-33e1de54e50f",
+    "ref": "go-engineering-007",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "`go vet` 能检查哪些问题？它与 `golangci-lint` 有什么区别？",
+    "tags": ["lint", "编译"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73db-a674-583a5922b942",
+    "ref": "go-engineering-008",
+    "module": "工程化",
+    "difficulty": 1,
+    "title": "Go 中 `panic` 和 `recover` 的使用边界是什么？什么场景下应该使用 `panic`？",
+    "tags": ["错误处理", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79be-9431-fc012f169780",
+    "ref": "go-engineering-009",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "`go work`（工作区模式）解决了什么问题？如何配置多模块工作区？",
+    "tags": ["modules", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-705f-8889-2b28323ef18a",
+    "ref": "go-engineering-010",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "如何编写 Go Benchmark 基准测试？`b.N`、`b.ResetTimer`、`b.ReportAllocs` 各有什么作用？",
+    "tags": ["testing", "benchmark"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ae3-9121-8ec466e3db2b",
+    "ref": "go-engineering-011",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "`TestMain` 的作用是什么？何时需要使用它？",
+    "tags": ["testing", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73aa-b392-c605f77a2a1b",
+    "ref": "go-engineering-012",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "`reflect.TypeOf` 和 `reflect.ValueOf` 有什么区别？`Kind` 和 `Type` 分别表示什么？",
+    "tags": ["反射", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a83-9d04-cfe4302de0b1",
+    "ref": "go-engineering-013",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "如何用反射动态调用方法？如何修改结构体字段的值？",
+    "tags": ["反射", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b91-b47b-02cacf3d6694",
+    "ref": "go-engineering-014",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "Go 泛型的类型参数语法是什么？如何定义类型约束？请写一个泛型工具函数示例。",
+    "tags": ["泛型", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76ad-8268-a8d41ee36863",
+    "ref": "go-engineering-015",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "泛型和接口在 Go 中各有什么适用场景？如何选型？",
+    "tags": ["泛型", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70be-840b-e30c51c7d755",
+    "ref": "go-engineering-016",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "如何使用 `//go:build` build tags 控制条件编译？如何用 `ldflags` 在编译时注入版本信息？",
+    "tags": ["编译", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b26-80fb-6d9a4443e80c",
+    "ref": "go-engineering-017",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "如何进行 Go 的交叉编译？在 Docker 和 CI 中如何优化构建？",
+    "tags": ["编译", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7429-820a-005968a10047",
+    "ref": "go-engineering-018",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "什么是哨兵错误（Sentinel Error）？与自定义错误类型相比有什么优缺点？",
+    "tags": ["错误处理", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75bf-ac56-107d27cadb68",
+    "ref": "go-engineering-019",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "Go 项目中依赖注入（DI）有哪些常见方式？请对比构造函数注入和 Wire 框架。",
+    "tags": ["项目结构", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7204-80b2-10a5da1ea28d",
+    "ref": "go-engineering-020",
+    "module": "工程化",
+    "difficulty": 2,
+    "title": "`go generate` 的作用是什么？在哪些场景下会用到它？",
+    "tags": ["go generate", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76b9-a4e6-53d853f0d04d",
+    "ref": "go-engineering-021",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "`unsafe.Pointer` 的合法使用规则是什么？`uintptr` 与 `unsafe.Pointer` 有什么陷阱？",
+    "tags": ["unsafe", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7026-983e-4ee9422cdefd",
+    "ref": "go-engineering-022",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何利用反射实现一个通用的深拷贝（Deep Copy）函数？请分析其性能瓶颈和替代方案。",
+    "tags": ["反射", "泛型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75b9-a826-ddb02adb9c17",
+    "ref": "go-engineering-023",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "请用 Go 泛型实现一个类型安全的 `Result[T]` 类型（类似 Rust 的 Result），并说明其适用场景。",
+    "tags": ["泛型", "错误处理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d60-99d5-98739a297374",
+    "ref": "go-engineering-024",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何在 Go 中实现集成测试和 E2E 测试的隔离？如何使用 `httptest` 包测试 HTTP Handler？",
+    "tags": ["testing", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7cf3-8058-9e4b112c17f1",
+    "ref": "go-engineering-025",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何分析和优化 Go 二进制文件的体积？有哪些常用手段？",
+    "tags": ["编译", "modules"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fec-8a13-254e0ff96025",
+    "ref": "go-engineering-026",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何设计一个生产级别的错误处理体系？请涵盖错误分类、上下文包装、日志记录和 HTTP 映射。",
+    "tags": ["错误处理", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f46-900f-98fbfac3752d",
+    "ref": "go-engineering-027",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何管理 Go 项目的多环境配置？请对比 `init()` 函数加载、`embed` 嵌入和环境变量三种方式。",
+    "tags": ["modules", "编译"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ba1-b680-497000ff84c2",
+    "ref": "go-engineering-028",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何用 `go/ast` 和 `analysis` 框架编写自定义静态分析 Pass？请给出一个检查\"error 返回值未被处理\"的简化示例。",
+    "tags": ["lint", "go generate"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79bf-8e46-e0728e63ae07",
+    "ref": "go-engineering-029",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何使用 `go:linkname` 访问标准库的私有符号？有哪些风险和合法使用场景？",
+    "tags": ["unsafe", "反射"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74c5-88e5-7bc632299b35",
+    "ref": "go-engineering-030",
+    "module": "工程化",
+    "difficulty": 3,
+    "title": "如何设计一个支持插件化扩展的 Go 微服务框架骨架？请涵盖中间件链、依赖注入和优雅关闭。",
+    "tags": ["项目结构", "测试", "编译"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a24-b856-0b83db8e88cd",
+    "ref": "go-memory-001",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "Go 中栈（stack）和堆（heap）的主要区别是什么？各自适合存储什么数据？",
+    "tags": ["栈堆", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b34-8434-389d43462275",
+    "ref": "go-memory-002",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "如何查看 Go 程序的逃逸分析结果？相关命令是什么？",
+    "tags": ["逃逸分析", "栈堆"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72ca-997d-5d07f5516c7b",
+    "ref": "go-memory-003",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "简述 Go GC 的三色标记算法，白、灰、黑三种颜色分别代表什么？",
+    "tags": ["GC", "三色标记"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7802-95c5-4d7b4b093e78",
+    "ref": "go-memory-004",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "GOGC 环境变量的作用是什么？默认值是多少？如何调整它影响 GC 行为？",
+    "tags": ["GOGC", "GC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7be3-87ef-7cb25f54ddf4",
+    "ref": "go-memory-005",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "Go 中常见的内存泄漏场景有哪些？请列举至少 4 种。",
+    "tags": ["内存泄漏", "GC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7497-b04e-8dd4a6ed02c4",
+    "ref": "go-memory-006",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "`sync.Pool` 的作用是什么？它能彻底防止 GC 回收对象吗？",
+    "tags": ["sync.Pool", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71ef-b9b6-7573922a4571",
+    "ref": "go-memory-007",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "什么是内存对齐？为什么 CPU 需要内存对齐访问？",
+    "tags": ["内存对齐", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c37-bd18-c0beeb7f9824",
+    "ref": "go-memory-008",
+    "module": "内存与GC",
+    "difficulty": 1,
+    "title": "Go 中如何使用 `pprof` 分析堆内存占用？有哪些基本步骤？",
+    "tags": ["pprof", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79d1-a9b9-25281e95ff02",
+    "ref": "go-memory-009",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "以下哪些情况会导致变量逃逸到堆？请分别解释原因。",
+    "tags": ["逃逸分析", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-731e-8ebc-3cecd09d7688",
+    "ref": "go-memory-010",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "为什么向 `fmt.Println` 传参会导致逃逸？如何验证？",
+    "tags": ["逃逸分析", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dcd-aa53-8f1f89232ba2",
+    "ref": "go-memory-011",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "闭包捕获变量时，捕获的是值还是引用？请结合逃逸分析说明。",
+    "tags": ["逃逸分析", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c45-a3f8-4343f1bf52fd",
+    "ref": "go-memory-012",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "什么是 GC 写屏障（Write Barrier）？为什么三色标记算法需要它？",
+    "tags": ["GC", "写屏障"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75ff-be08-3b3f1f9e1482",
+    "ref": "go-memory-013",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "Go GC 有哪几种触发方式？分别在什么场景下发生？",
+    "tags": ["GC", "GOGC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7709-a65a-321fa180d47c",
+    "ref": "go-memory-014",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "如何通过调整 struct 字段顺序来减少内存占用？请举例说明。",
+    "tags": ["内存对齐", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c07-b422-f4f745beed20",
+    "ref": "go-memory-015",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "slice 截取操作为什么可能造成内存泄漏？如何安全地从大 slice 中截取小片段？",
+    "tags": ["内存泄漏", "slice", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7559-9245-5d47433663c2",
+    "ref": "go-memory-016",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "为什么 Go 的 map 在大量删除元素后内存不会归还给 OS？如何解决？",
+    "tags": ["内存泄漏", "GC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74e7-b5df-32fe74174afc",
+    "ref": "go-memory-017",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "使用 `sync.Pool` 时有哪些常见的使用错误？如何正确使用？",
+    "tags": ["sync.Pool", "GC", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70e6-bf3d-65aec731f24d",
+    "ref": "go-memory-018",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "如何使用 `pprof` 的 goroutine profile 定位 goroutine 泄漏？",
+    "tags": ["pprof", "内存泄漏"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79a0-8048-a0f4a34b26a1",
+    "ref": "go-memory-019",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "`runtime.ReadMemStats` 中常用字段的含义是什么？如何通过它监控内存状况？",
+    "tags": ["内存", "GC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7189-833a-9eeefc9e1c9e",
+    "ref": "go-memory-020",
+    "module": "内存与GC",
+    "difficulty": 2,
+    "title": "Go 的栈是如何动态扩容和收缩的？`goroutine` 初始栈大小是多少？",
+    "tags": ["内存", "栈堆"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d41-ab12-fe76785b0b9e",
+    "ref": "go-memory-021",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "详解 Go 混合写屏障（Hybrid Write Barrier）的工作原理，它解决了什么问题？与 Dijkstra 写屏障有何区别？",
+    "tags": ["GC", "写屏障", "三色标记"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-758a-9b1b-e1d4ebe62b02",
+    "ref": "go-memory-022",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "如何通过逃逸分析优化一个高频调用函数的性能？请给出一个完整的优化案例。",
+    "tags": ["逃逸分析", "内存", "栈堆"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70bf-a831-adaef4521dbd",
+    "ref": "go-memory-023",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "Go 1.19 引入的 `SetMemoryLimit` 是什么？它与 `GOGC` 如何配合使用？",
+    "tags": ["GC", "内存", "GOGC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76de-8752-67fe3d69c102",
+    "ref": "go-memory-024",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "详述 `time.Ticker` 和 `time.Timer` 不 Stop 导致泄漏的底层原因，以及正确的使用模式。",
+    "tags": ["内存", "GC", "内存泄漏"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70f6-a678-2e0d899369ca",
+    "ref": "go-memory-025",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "`unsafe.Sizeof`、`unsafe.Alignof`、`unsafe.Offsetof` 的区别是什么？如何用它们分析 struct 内存布局？",
+    "tags": ["内存对齐", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7626-85bc-9835ae799207",
+    "ref": "go-memory-026",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "Go GC 中的\"标记辅助（Mark Assist）\"机制是什么？它对应用延迟有何影响？",
+    "tags": ["GC", "内存", "三色标记"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7080-bd8c-b56f18fab9f3",
+    "ref": "go-memory-027",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "如何使用 `go tool pprof` 对比两个内存快照来定位内存增长的根因？请给出完整操作流程。",
+    "tags": ["pprof", "内存", "内存泄漏"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bbf-9505-947b226db540",
+    "ref": "go-memory-028",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "如何设计一个生产级别的无泄漏 goroutine 并发模式？请结合 context 和 WaitGroup 给出完整示例。",
+    "tags": ["内存", "GC", "内存泄漏"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7031-b725-42481f103967",
+    "ref": "go-memory-029",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "如何实现一个基于 `sync.Pool` 的高性能零分配序列化缓冲区？请分析其内存优化原理。",
+    "tags": ["内存", "GC", "sync.Pool"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f9f-9c72-98be4c09ffae",
+    "ref": "go-memory-030",
+    "module": "内存与GC",
+    "difficulty": 3,
+    "title": "如何系统性地对一个 Go 服务进行内存优化？请给出完整的排查与优化方法论。",
+    "tags": ["GC", "内存", "pprof"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bd6-ba03-0fa1fcac24f9",
+    "ref": "go-web-001",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "Go 标准库 `net/http` 中 `Handler` 接口的定义是什么？如何实现一个最简单的 HTTP 服务器？",
+    "tags": ["net/http", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7246-8340-d777a3bc6a9e",
+    "ref": "go-web-002",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "`http.ServeMux` 的路由匹配规则是什么？它有哪些局限性？",
+    "tags": ["net/http", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-757b-b608-698f38fc50c8",
+    "ref": "go-web-003",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "如何正确配置 `http.Server` 的超时参数？不配置超时会有什么风险？",
+    "tags": ["net/http", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a78-a018-d94d430c88dd",
+    "ref": "go-web-004",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "Gin 框架中如何进行路由分组（Group）？分组有什么作用？",
+    "tags": ["Gin", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7705-bb13-2adfa91880da",
+    "ref": "go-web-005",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "Gin 中 `ShouldBind`、`ShouldBindJSON`、`Bind` 的区别是什么？如何正确处理参数绑定错误？",
+    "tags": ["Gin", "JSON"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7763-b383-8ea8a394c522",
+    "ref": "go-web-006",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "Go 的 `encoding/json` 中常用的 struct tag 选项有哪些？",
+    "tags": ["JSON", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f48-a185-52e4b5c7627c",
+    "ref": "go-web-007",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "`database/sql` 中如何配置连接池？各参数的含义是什么？",
+    "tags": ["数据库", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7d52-a00e-01258ccfa2db",
+    "ref": "go-web-008",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "go-redis 客户端如何初始化和基本使用？如何处理连接错误和超时？",
+    "tags": ["Redis", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7808-8ed0-9b064871a9d1",
+    "ref": "go-web-009",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "gRPC 与 REST API 相比有哪些优缺点？分别适用于什么场景？",
+    "tags": ["gRPC", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7593-80e2-cc5efefbcfcc",
+    "ref": "go-web-010",
+    "module": "Web开发",
+    "difficulty": 1,
+    "title": "如何实现 Go HTTP 服务的优雅关闭（Graceful Shutdown）？",
+    "tags": ["部署", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-77b5-a723-5697748aaf9f",
+    "ref": "go-web-011",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何在 Gin 中实现日志记录中间件？请包含请求 ID 注入、耗时统计和结构化日志输出。",
+    "tags": ["中间件", "Gin"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-738a-b137-3806dc4d55ef",
+    "ref": "go-web-012",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何用 Gin 中间件实现 JWT 认证？请包含 Token 生成、验证和刷新机制。",
+    "tags": ["中间件", "JWT"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-733c-bd42-710b5cd22c5a",
+    "ref": "go-web-013",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何实现一个基于令牌桶算法的 HTTP 限流中间件？",
+    "tags": ["中间件", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-72c3-b414-07490a6b29a9",
+    "ref": "go-web-014",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何实现 `json.Marshaler` 接口自定义 JSON 序列化？请给出 `time.Time` 格式化和枚举字符串化的示例。",
+    "tags": ["JSON", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7130-b784-cea071c8d5b5",
+    "ref": "go-web-015",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "GORM 中什么是 N+1 问题？如何通过 Preload 和 Joins 解决？",
+    "tags": ["数据库", "GORM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7e90-91bd-6f7bb37cead6",
+    "ref": "go-web-016",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "GORM 中如何正确使用事务？如何处理事务中的错误回滚？",
+    "tags": ["数据库", "GORM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7dc2-b3fb-691f0972ea69",
+    "ref": "go-web-017",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "Redis 中缓存穿透、缓存击穿、缓存雪崩分别是什么？如何在 Go 中应对？",
+    "tags": ["Redis", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7a1c-afa1-ee1a48812170",
+    "ref": "go-web-018",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何用 Redis 实现分布式锁？使用 `SET NX` 和 Lua 脚本有什么区别？",
+    "tags": ["Redis", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7cad-9476-8ea65bb0ca9d",
+    "ref": "go-web-019",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何实现 gRPC 服务端和客户端拦截器（Interceptor）？请实现日志记录和认证两个拦截器。",
+    "tags": ["gRPC", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7099-9dc1-95ca03f6d39f",
+    "ref": "go-web-020",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何在 Go Web 服务中嵌入 pprof 端点，并在不影响业务流量的情况下使用？",
+    "tags": ["性能", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7f64-9413-d1cc61d25471",
+    "ref": "go-web-021",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "什么是服务注册与发现？在 Go 微服务中如何结合 Consul 或 etcd 实现？",
+    "tags": ["微服务", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-772e-8fcb-6d07654f9110",
+    "ref": "go-web-022",
+    "module": "Web开发",
+    "difficulty": 2,
+    "title": "如何编写 Go 服务的多阶段 Dockerfile？如何使用健康检查和非 root 用户提升安全性？",
+    "tags": ["部署", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7999-8300-4c0df85ecce3",
+    "ref": "go-web-023",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何实现一个支持连接复用、超时控制和重试的 HTTP 客户端？",
+    "tags": ["net/http", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-75b3-8247-e0f18eefc7e9",
+    "ref": "go-web-024",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何实现 gRPC 服务端流式 RPC？请以\"订阅实时消息推送\"为例给出完整实现。",
+    "tags": ["gRPC", "微服务"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7a92-85ff-92fb64440744",
+    "ref": "go-web-025",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何在 Go 微服务中实现熔断器（Circuit Breaker）模式？请用 `go-breaker` 或手写实现说明状态机。",
+    "tags": ["微服务", "Web开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7d65-afe6-f30868af4844",
+    "ref": "go-web-026",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "Go HTTP 服务在高并发下有哪些常见性能瓶颈？如何通过 `sync.Pool`、zero-copy 和连接池优化？",
+    "tags": ["性能", "net/http"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-75d4-8afd-71064896700f",
+    "ref": "go-web-027",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何实现 Gin 的请求超时中间件？如何防止超时后继续写入响应导致 panic？",
+    "tags": ["Gin", "中间件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7653-a480-8a3b4aaa97fa",
+    "ref": "go-web-028",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何设计一个支持读写分离的 GORM 数据库连接管理器？",
+    "tags": ["数据库", "连接池"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7518-af92-8c8ffb2d37fd",
+    "ref": "go-web-029",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何实现基于 `signal.NotifyContext` 的完整微服务优雅关闭，包括停止接收流量、排空请求、关闭依赖？",
+    "tags": ["微服务", "部署"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7715-926d-9a04a976c633",
+    "ref": "go-web-030",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何用 Redis Pipeline 和 Lua 脚本优化高频批量操作？请对比单条命令、Pipeline 和事务的性能差异。",
+    "tags": ["Redis", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7e34-a131-1b8aa9ed69fb",
+    "ref": "go-web-031",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何实现一个 HTTP 反向代理中间件，支持路径重写和请求头转发？",
+    "tags": ["net/http", "中间件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-70f0-954e-8def35e61a98",
+    "ref": "go-web-032",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何用 `go tool trace` 分析 Go Web 服务的调度延迟和 GC 停顿？请给出完整的分析流程。",
+    "tags": ["性能", "JSON"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-788d-8380-4ff60d510767",
+    "ref": "go-web-033",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何实现微服务间的负载均衡？请对比客户端负载均衡和服务端负载均衡，并给出 gRPC 客户端负载均衡的实现。",
+    "tags": ["微服务", "连接池"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7466-9c86-c275424f9a77",
+    "ref": "go-web-034",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何在 Gin 中实现完整的文件上传接口，支持大文件分片上传和进度追踪？",
+    "tags": ["Gin", "数据库"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b216-7151-913a-7ec34e682ca5",
+    "ref": "go-web-035",
+    "module": "Web开发",
+    "difficulty": 3,
+    "title": "如何设计一个 Go 微服务的全链路追踪方案？请结合 OpenTelemetry 说明 Trace、Span 和 Context 传播。",
+    "tags": ["微服务", "部署"],
+    "source": "高频"
+  }
+]

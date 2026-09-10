@@ -1,6 +1,7 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/react-router'
 import { ExperienceQuestionPanelProvider } from '@/components/experience-question-panel'
 import { SiteHeader } from '@/components/site-header'
+import { ContentAdminPage } from '@/pages/content-admin-page'
 import { EditExperiencePage, NewExperiencePage } from '@/pages/experience-edit-page'
 import { ExperiencesPage, type ExperiencesSearch } from '@/pages/experiences-page'
 import { HomePage, type HomeSearch } from '@/pages/home-page'
@@ -70,6 +71,12 @@ export const homeRoute = createRoute({
   component: HomePage,
 })
 
+export const contentAdminRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/manage',
+  component: ContentAdminPage,
+})
+
 export const questionRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/q/$slug',
@@ -109,6 +116,7 @@ export const experienceEditRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   homeRoute,
+  contentAdminRoute,
   questionRoute,
   notesRoute,
   profileRoute,

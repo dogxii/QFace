@@ -123,28 +123,42 @@ VITE_QFACE_REPO_URL=https://github.com/dogxii/QFace
 4. 使用「关联题目」按岗位搜索，并插入带题目标题的 `[↗]` 题库链接
 5. 也可以点击「自动匹配题库」，快速把常见八股问题连回题库
 
-### 生成题库
+### 维护题库
 
-默认读取相邻的 `../iFace/public/questions`：
+QFace 的题库已独立保存在仓库内，初始题目来自 iFace，但不会携带 AI 答案：
+
+```text
+content/questions/
+├── frontend.json
+├── ai-agent.json
+├── golang.json
+└── java.json
+```
+
+文件名决定岗位；每道题直接保存 `id`、`ref`、模块、难度、题面、标签和来源。编辑后生成面向运行时的单一题库：
 
 ```bash
 bun run content:generate
+bun run check:content
 ```
 
-如果 iFace 路径不同，可指定目录：
+题目的 UUIDv7 `id` 是笔记、作答、评论和进度的唯一关联键，**一经发布不可修改或复用**；`ref` 同时是展示题号与公开链接。
+
+- 改写题目时只改 `title`、`module`、`difficulty`、`tags` 等内容，保留 `id`。
+- 删除题目时直接从对应岗位文件移除；不要把删除题目的 `id` 赋给新题。
+- 手动新增题目前先运行 `bun run content:new-id` 获取 UUIDv7，再填入新题的 `id` 和 `ref`。
+- 手动修改 `ref` 时，把旧值放入 `aliases`，旧链接会继续跳转到同一题。
+
+### 快速添加或编辑
+
+交互式命令会自动校验重复题号、UUID 和链接，并在保存后重建题库。新增题目时 UUIDv7 自动生成；编辑时 UUID 保持不变，改题号会自动保留旧链接别名。
 
 ```bash
-IFACE_QUESTIONS_DIR=/path/to/iFace/public/questions bun run content:generate
+bun run content:question add
+bun run content:question edit js-001
 ```
 
-生成物只包含题面、分类、模块、难度、标签、来源和内容哈希；iFace 的 `answer` 字段不会进入 QFace。
-
-题库中的每道题同时拥有三个独立字段：不可变的 UUIDv7 `id` 用于笔记、作答、评论和进度；`ref` 是展示题号；`slug` 是公开链接。永久身份记录在 `content/question-identities.json`，由生成脚本在新增题目时自动创建。
-
-- 改写同一道题时，保留 iFace 源题的 `id`，QFace 的用户数据会持续关联到同一题。
-- 删除题目时，身份记录会保留，题目则不再出现在生成题库中；已删除的 iFace 源题 `id` 永远不要给另一道题复用。
-- 新增题目后执行 `bun run content:generate`，会生成新的 UUIDv7 身份。
-- 要调整展示题号或 URL，只编辑对应身份记录里的 `ref` 或 `slug`，不要修改其 UUID；改 URL 时将旧值加入 `aliases`，旧链接仍会跳到同一题。
+需要浏览和维护完整题库时，启动本地开发环境后打开 [http://localhost:5173/manage](http://localhost:5173/manage)。管理页仅在本地 Vite 服务中提供读写接口，线上不会暴露题库编辑能力。
 
 ## 🧱 技术栈
 

@@ -1,0 +1,4646 @@
+[
+  {
+    "id": "01a08445-b215-71d0-9288-5b7f83aeb49c",
+    "ref": "code-001",
+    "module": "手写题",
+    "difficulty": 1,
+    "title": "手写防抖函数（debounce）",
+    "tags": ["防抖", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d14-b8a6-ce4cdb2bba94",
+    "ref": "code-002",
+    "module": "手写题",
+    "difficulty": 1,
+    "title": "手写节流函数（throttle）",
+    "tags": ["节流", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74b5-a30a-6643f8f13dcc",
+    "ref": "code-003",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写深拷贝（deepClone），需要处理循环引用、Date、RegExp、Map、Set 等特殊类型",
+    "tags": ["深拷贝", "对象"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70f3-8e88-2c566a41528f",
+    "ref": "code-004",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Promise.all",
+    "tags": ["Promise", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7962-a8a2-6468e00abdcc",
+    "ref": "code-005",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Promise.allSettled",
+    "tags": ["Promise", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ca1-9b9a-a730e22916a2",
+    "ref": "code-006",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Promise.race 和 Promise.any",
+    "tags": ["Promise", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7521-ae48-9ec3bb4e17f2",
+    "ref": "code-007",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写一个完整的 Promise（符合 Promises/A+ 规范）",
+    "tags": ["Promise", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7243-ba32-938f9d01a21d",
+    "ref": "code-008",
+    "module": "手写题",
+    "difficulty": 1,
+    "title": "手写 Function.prototype.call、apply、bind",
+    "tags": ["Function", "call", "apply", "bind"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-755a-8d3a-beb749e424ad",
+    "ref": "code-009",
+    "module": "手写题",
+    "difficulty": 1,
+    "title": "手写 new 操作符",
+    "tags": ["new", "原型链"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f86-987e-6af51a90c685",
+    "ref": "code-010",
+    "module": "手写题",
+    "difficulty": 1,
+    "title": "手写 instanceof",
+    "tags": ["instanceof", "原型链"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7569-aad6-cd5e5180b88e",
+    "ref": "code-011",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Array.prototype.flat（数组扁平化）",
+    "tags": ["数组", "flat"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e1e-a7d4-97c6c9ce66c3",
+    "ref": "code-012",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Array.prototype.reduce",
+    "tags": ["数组", "reduce"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7645-9997-5dc07674bc8b",
+    "ref": "code-013",
+    "module": "手写题",
+    "difficulty": 1,
+    "title": "手写 Array.prototype.map、filter、find",
+    "tags": ["数组", "map"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-710f-b52e-e259f2add134",
+    "ref": "code-014",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写发布订阅模式（EventEmitter）",
+    "tags": ["发布订阅", "设计模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77e8-859a-5464cc08516d",
+    "ref": "code-015",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写观察者模式，并说明与发布订阅模式的区别",
+    "tags": ["观察者模式", "设计模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7634-9602-4caa79b0973a",
+    "ref": "code-016",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 LRU 缓存（最近最少使用）",
+    "tags": ["LRU", "缓存", "数据结构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78de-80b7-e61373a622f9",
+    "ref": "code-017",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写简单的虚拟 DOM 和 diff 算法",
+    "tags": ["虚拟DOM", "diff"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7624-927d-6af8258ebdd5",
+    "ref": "code-018",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写函数柯里化（curry）",
+    "tags": ["curry", "函数式编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d68-b428-eb311bf6bbe0",
+    "ref": "code-019",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写函数组合（compose 和 pipe）",
+    "tags": ["compose", "pipe", "函数式编程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e47-9ee3-4c14ac50544f",
+    "ref": "code-020",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 ES5 寄生组合式继承",
+    "tags": ["继承", "原型链", "ES5"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b99-b63f-40ccf5f180ee",
+    "ref": "code-021",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写前端路由（Hash 路由和 History 路由）",
+    "tags": ["路由", "前端路由"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-739b-a561-1b1937fabe75",
+    "ref": "code-022",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写简版响应式状态管理（类似 Vuex / Zustand）",
+    "tags": ["状态管理", "Proxy"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72cd-8e42-39400f59e021",
+    "ref": "code-023",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写并发请求控制（限制同时执行的 Promise 数量）",
+    "tags": ["并发控制", "Promise", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7955-83ca-3af4eac90409",
+    "ref": "code-024",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写异步任务串行调度器（实现 add 方法和 start 方法）",
+    "tags": ["异步", "串行", "队列"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e05-92be-2e6d29340bfe",
+    "ref": "code-025",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Object.create、Object.assign",
+    "tags": ["对象", "Object"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-785e-91ec-d93e5b39f974",
+    "ref": "code-026",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写简单模板引擎（支持 {{ variable }} 和 {{#if}} {{/if}} 等逻辑）",
+    "tags": ["字符串", "模板引擎"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c53-90c1-3c5c71894814",
+    "ref": "code-027",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 JSONP 实现",
+    "tags": ["JSONP", "网络"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7904-ae91-e42495242989",
+    "ref": "code-028",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写 Ajax 封装（基于 XMLHttpRequest）",
+    "tags": ["ajax", "XMLHttpRequest", "网络"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7527-89b7-85eb1078d785",
+    "ref": "code-029",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写图片懒加载（使用 IntersectionObserver 和传统方式两种实现）",
+    "tags": ["图片懒加载", "IntersectionObserver"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7404-adb5-3517e278b7c6",
+    "ref": "code-030",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写虚拟滚动列表（Virtual Scroll）",
+    "tags": ["虚拟滚动", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-766e-9086-d8efd95685e1",
+    "ref": "code-031",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写字符串相关常见题：驼峰转短横线、千分位格式化、URL 解析",
+    "tags": ["字符串", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-750c-8f98-8d0e77284d8b",
+    "ref": "code-032",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写快速排序和归并排序",
+    "tags": ["排序", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bcc-8555-9d76f5784565",
+    "ref": "code-033",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写二分查找（包括查找左边界和右边界）",
+    "tags": ["二分查找", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bdf-94b2-1effee105b43",
+    "ref": "code-034",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写树的深度优先遍历（DFS）和广度优先遍历（BFS）",
+    "tags": ["树", "DFS", "BFS", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7aee-bf02-7e12f53158af",
+    "ref": "code-035",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写链表常见操作：反转链表、检测环、合并两个有序链表",
+    "tags": ["链表", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77b1-8841-350cb09e6602",
+    "ref": "code-036",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写单例模式（包括普通版和基于 Proxy 的版本）",
+    "tags": ["设计模式", "单例"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-778b-b84f-df37cf2cfae1",
+    "ref": "code-037",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写策略模式（以表单校验为例）",
+    "tags": ["设计模式", "策略模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7451-8b7c-56aa925f0369",
+    "ref": "code-038",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写基于 Proxy 的响应式系统（类似 Vue3 reactivity）",
+    "tags": ["Proxy", "响应式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ee9-8696-ed074ee34bc9",
+    "ref": "code-039",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写函数记忆化（memoize）",
+    "tags": ["函数", "memoize", "缓存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7746-81c8-9e8b9188afd3",
+    "ref": "code-040",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写带优先级的任务调度器",
+    "tags": ["Promise", "async", "调度"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ac5-b794-0a7c498fd6e3",
+    "ref": "code-041",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写数组去重的多种方式，说明各自的时间复杂度和适用场景",
+    "tags": ["数组去重", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-733f-84c8-8d768b82f963",
+    "ref": "code-042",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写带超时和重试机制的请求函数",
+    "tags": ["Promise", "超时重试"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79d9-b4f7-4dc97a77ec82",
+    "ref": "code-043",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写自定义迭代器和生成器，实现 range、无限序列等",
+    "tags": ["迭代器", "生成器", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78b4-9fbd-3085f5ebb4a6",
+    "ref": "code-044",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "用 Promise 实现 async/await（Generator + 自动执行器）",
+    "tags": ["async", "串行并行", "控制流"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-727f-8b7d-a9eb4ea7f0e1",
+    "ref": "code-045",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写简单的双向数据绑定（模拟 Vue2 的 Object.defineProperty 方式）",
+    "tags": ["观察者", "双向绑定"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7371-9231-41c61e8802ff",
+    "ref": "code-046",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写完整的类型判断工具函数（is 系列）",
+    "tags": ["类型判断", "工具函数"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-735b-b449-da851ab3bf3e",
+    "ref": "code-047",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写字典树（Trie）实现自动补全功能",
+    "tags": ["Trie", "数据结构", "算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7eb9-8585-6504d5832f5a",
+    "ref": "code-048",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写 Koa/Express 风格的中间件（洋葱模型）",
+    "tags": ["设计模式", "中间件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f1a-ab7d-53698c555860",
+    "ref": "code-049",
+    "module": "手写题",
+    "difficulty": 2,
+    "title": "手写对象常见工具函数：omit、pick、merge、groupBy",
+    "tags": ["Object", "工具函数", "对象"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7827-86d4-a1d700e82ff1",
+    "ref": "code-050",
+    "module": "手写题",
+    "difficulty": 3,
+    "title": "手写请求合并（同一时刻多个相同请求合并为一个，类似 SWR 的 deduplication）",
+    "tags": ["Promise", "并发", "请求合并"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-775f-9551-2b0c32ba5b95",
+    "ref": "css-001",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "CSS 盒模型是什么？标准盒模型和 IE 盒模型的区别？",
+    "tags": ["盒模型", "box-sizing", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7963-bdf4-7ef5d4039032",
+    "ref": "css-002",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "什么是 BFC（块级格式化上下文）？如何创建？有什么用途？",
+    "tags": ["BFC", "浮动", "布局", "margin折叠"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70ff-a231-c60380a09a7d",
+    "ref": "css-003",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "Flexbox 布局的核心属性有哪些？",
+    "tags": ["Flexbox", "布局", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7701-a760-501ba5178edb",
+    "ref": "css-004",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "CSS Grid 布局是什么？核心属性有哪些？",
+    "tags": ["Grid", "布局", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-716e-97dc-f83d904521fd",
+    "ref": "css-005",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "CSS 选择器优先级是如何计算的？",
+    "tags": ["选择器", "优先级", "CSS", "层叠"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f96-b777-d863386540d3",
+    "ref": "css-006",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "如何实现水平垂直居中？有哪些方法？",
+    "tags": ["居中", "Flexbox", "Grid", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bfd-a961-f43b0edaddd1",
+    "ref": "css-007",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "什么是 CSS 伪类和伪元素？有什么区别？",
+    "tags": ["伪类", "伪元素", "选择器", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7335-8711-e0ef24cf7d73",
+    "ref": "css-008",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "什么是 CSS 变量（Custom Properties）？如何使用？",
+    "tags": ["CSS变量", "自定义属性", "主题", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7aee-bb98-1dc7afb4a7ba",
+    "ref": "css-009",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "什么是响应式设计？如何使用媒体查询？",
+    "tags": ["响应式", "媒体查询", "移动端", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79f0-8f32-65fca68d1e34",
+    "ref": "css-010",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "position 属性有哪些值？各有什么特点？",
+    "tags": ["position", "定位", "z-index", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78c2-97d7-37b18d2bd886",
+    "ref": "css-011",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是层叠上下文（Stacking Context）？它是如何形成的？",
+    "tags": ["层叠上下文", "z-index", "Stacking Context"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f79-9439-e517c4fded04",
+    "ref": "css-012",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 动画和过渡的区别？如何使用 animation 和 transition？",
+    "tags": ["animation", "transition", "CSS动画", "keyframes"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a72-9f4e-b64735529dc9",
+    "ref": "css-013",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是 CSS Modules？与普通 CSS 的区别？",
+    "tags": ["CSS Modules", "局部作用域", "React"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-779a-86f5-1e1dee6e2ef3",
+    "ref": "css-014",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是 SCSS/Sass？有哪些核心特性？",
+    "tags": ["SCSS", "Sass", "CSS预处理器", "Mixin"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7975-8375-633bc5ed941b",
+    "ref": "css-015",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "如何用 CSS 实现三角形等常见图形？",
+    "tags": ["CSS形状", "border技巧", "clip-path"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70a8-998c-b83b72662a6f",
+    "ref": "css-016",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是 CSS 的 contain 属性？有什么作用？",
+    "tags": ["contain", "content-visibility", "性能", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7871-b6ba-20ccc7796a88",
+    "ref": "css-017",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 属性变化如何触发 Layout、Paint 和 Composite？如何减少重排重绘？",
+    "tags": ["重排", "重绘", "性能优化", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77d4-97ed-7415c55cfe7e",
+    "ref": "css-018",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "如何实现 CSS 文字溢出省略号效果？",
+    "tags": ["text-overflow", "省略号", "溢出", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73f0-aa6f-b97d18836ed7",
+    "ref": "css-019",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "如何实现 0.5px 的细线（1px 问题）？",
+    "tags": ["1px问题", "移动端", "DPR", "transform"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-790e-9b9e-12ad45103b9a",
+    "ref": "css-020",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 中 em、rem、vw、vh 等单位的区别是什么？",
+    "tags": ["单位", "rem", "em", "vw", "响应式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-721a-b728-032ec815560b",
+    "ref": "css-021",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 如何实现两栏布局和三栏布局？",
+    "tags": ["两栏布局", "三栏布局", "圣杯布局", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d5a-a982-c0c3c9f287d0",
+    "ref": "css-022",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 中 display 有哪些常见值？各有什么特点？",
+    "tags": ["display", "块级元素", "行内元素", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78e7-b976-182723282324",
+    "ref": "css-023",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS Grid 和 Flexbox 各自的适用场景是什么？",
+    "tags": ["Grid", "Flexbox", "布局", "对比"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78ca-87ba-00919b9e3e5d",
+    "ref": "css-024",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是 CSS Houdini？它能做什么？",
+    "tags": ["Houdini", "CSS扩展", "Paint API", "高级CSS"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-77c9-840a-928e55c6a360",
+    "ref": "css-025",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 滚动行为有哪些优化手段？",
+    "tags": ["滚动", "scroll-snap", "overscroll-behavior", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f5c-9fe0-7e84aa3ea02c",
+    "ref": "css-026",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是 will-change？使用时需要注意什么？",
+    "tags": ["will-change", "合成层", "GPU加速", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c6c-bd63-abc8b3f3e101",
+    "ref": "css-027",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 如何实现暗色模式（Dark Mode）？",
+    "tags": ["暗色模式", "Dark Mode", "CSS变量", "媒体查询"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e87-bad4-f08532fe0bb1",
+    "ref": "css-028",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 中 overflow 属性的值和使用场景？",
+    "tags": ["overflow", "滚动", "BFC", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dec-8618-4087e06cd2c7",
+    "ref": "css-029",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "什么是 CSS 逻辑属性？为什么要使用它？",
+    "tags": ["逻辑属性", "RTL", "国际化", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b0d-ae82-f6afc645fadf",
+    "ref": "css-030",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS Grid 的 auto-fill 和 auto-fit 有什么区别？",
+    "tags": ["Grid", "auto-fill", "auto-fit", "响应式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77ac-b9f2-1772ca8903fd",
+    "ref": "css-031",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "如何用纯 CSS 实现一个加载动画（Spinner）？",
+    "tags": ["loading", "spinner", "CSS动画", "骨架屏"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-791d-a261-692be0dd9d83",
+    "ref": "css-032",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 中 margin 折叠（Margin Collapse）是什么？什么情况下发生？",
+    "tags": ["margin折叠", "margin", "BFC", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7854-8b29-3e98445190cd",
+    "ref": "css-033",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 如何处理文字排版？line-height 和 vertical-align 的原理是什么？",
+    "tags": ["line-height", "vertical-align", "排版", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-765a-8bf3-580a92b887ca",
+    "ref": "css-034",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "CSS 如何实现瀑布流布局？",
+    "tags": ["瀑布流", "columns", "Grid", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e05-a644-eef9379a35ca",
+    "ref": "css-035",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "解释 CSS 渲染流水线（Rendering Pipeline）",
+    "tags": ["渲染流水线", "重排", "重绘", "合成层", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7adc-8b45-9d4a8c36ddcd",
+    "ref": "css-036",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "如何用 CSS 实现一个响应式 Navbar，在移动端变为汉堡菜单？",
+    "tags": ["响应式", "Navbar", "汉堡菜单", "移动端"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d03-8148-8a8cb7baa383",
+    "ref": "css-037",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "CSS 中如何处理 font-face 和自定义字体性能优化？",
+    "tags": ["font-face", "字体", "性能优化", "font-display"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a87-9559-a0f343e5bfe6",
+    "ref": "css-038",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "CSS 中 transform 的性能优化原理是什么？",
+    "tags": ["transform", "合成层", "GPU加速", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70b6-abf2-8957b55d10fb",
+    "ref": "css-039",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "解释 CSS 中的 IFC（内联格式化上下文）",
+    "tags": ["IFC", "行盒子", "内联布局", "CSS"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-7807-8731-d6e61464f0d5",
+    "ref": "css-040",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "CSS 中如何实现视差滚动（Parallax）效果？",
+    "tags": ["视差滚动", "Parallax", "scroll-driven", "CSS动画"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7877-bde6-138b4335c70d",
+    "ref": "css-041",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "什么是 CSS @layer 层叠层？它解决了什么问题？",
+    "tags": ["@layer", "层叠", "优先级", "CSS"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-72dc-a979-6325fdc569ef",
+    "ref": "css-042",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "如何实现 CSS 主题系统？大型项目中怎么管理设计令牌（Design Tokens）？",
+    "tags": ["Design Tokens", "主题系统", "CSS变量", "设计系统"],
+    "source": "阿里巴巴"
+  },
+  {
+    "id": "01a08445-b215-7232-8210-b068bc09d15c",
+    "ref": "css-043",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "什么是 CSS Scroll-driven Animations？如何使用？",
+    "tags": ["Scroll-driven", "CSS动画", "性能", "现代CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7278-914a-5b50724cb806",
+    "ref": "css-044",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "什么是 CSS 容器查询（Container Queries）？",
+    "tags": ["容器查询", "Container Queries", "响应式", "现代CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-787e-86c7-ceac971a96c8",
+    "ref": "css-045",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "什么是浮动（float）？清除浮动的方法有哪些？",
+    "tags": ["浮动", "clearfix", "清除浮动", "BFC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-724d-8ed6-d1a72bfbc66c",
+    "ref": "css-046",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "CSS 中 visibility: hidden、display: none 和 opacity: 0 的区别？",
+    "tags": ["隐藏元素", "display", "visibility", "opacity"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d77-a7aa-d3ad1a59af45",
+    "ref": "css-047",
+    "module": "CSS",
+    "difficulty": 1,
+    "title": "CSS 中 px、em、rem 如何选择？什么场景用哪种？",
+    "tags": ["px", "em", "rem", "单位", "响应式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-787c-833d-a97c3b2be45d",
+    "ref": "css-048",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "什么是 Tailwind CSS？它的原理和优缺点是什么？",
+    "tags": ["Tailwind", "Utility-First", "CSS框架", "原子化CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77a5-847f-8c3ad4948b18",
+    "ref": "css-049",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 中如何实现粘性页脚（Sticky Footer）？",
+    "tags": ["sticky-footer", "Flexbox", "布局", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-732c-b028-cb4933da9846",
+    "ref": "css-050",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS 中如何实现等高列布局？",
+    "tags": ["等高列", "Flexbox", "Grid", "布局"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c5b-81e9-fb6cfb353ace",
+    "ref": "css-051",
+    "module": "CSS",
+    "difficulty": 2,
+    "title": "CSS filter 属性有哪些用法？",
+    "tags": ["filter", "backdrop-filter", "毛玻璃", "CSS效果"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7962-b803-37b39a741825",
+    "ref": "css-052",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "如何用 CSS 实现一个完整的暗色/亮色主题切换系统，包含过渡动画？",
+    "tags": ["主题切换", "Dark Mode", "View Transitions", "CSS变量"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-767c-b1cd-41313611acab",
+    "ref": "css-053",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "CSS 中如何实现复杂的网格动画效果（如交错动画）？",
+    "tags": ["交错动画", "Intersection Observer", "CSS动画", "Grid"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7baa-9177-d821390f7bad",
+    "ref": "css-054",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "CSS 性能优化有哪些常见手段？",
+    "tags": ["CSS性能", "重排重绘", "合成层", "优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7939-b1f1-853e843a95e8",
+    "ref": "css-055",
+    "module": "CSS",
+    "difficulty": 3,
+    "title": "解释 CSS 中的 Subgrid（子网格），它解决了什么问题？",
+    "tags": ["Subgrid", "Grid", "子网格", "CSS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bfa-b323-29c98f2d8904",
+    "ref": "js-001",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "var、let、const 的区别是什么？",
+    "tags": ["变量声明", "作用域", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-789f-ab5a-802897ebc737",
+    "ref": "js-002",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "什么是闭包？闭包的应用场景有哪些？",
+    "tags": ["闭包", "作用域", "内存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78a2-9c57-90e5b159304b",
+    "ref": "js-003",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "解释 JavaScript 中的原型链",
+    "tags": ["原型链", "继承", "OOP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a29-876d-9d222dd5a633",
+    "ref": "js-004",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "JavaScript 中 this 的指向规则是什么？",
+    "tags": ["this", "绑定", "箭头函数"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-798a-be7b-dcd8b553193d",
+    "ref": "js-005",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "== 和 === 的区别，以及隐式类型转换规则",
+    "tags": ["类型转换", "相等性", "陷阱"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-702d-af3b-64bbdabe4a69",
+    "ref": "js-006",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "什么是事件循环（Event Loop）？",
+    "tags": ["事件循环", "异步", "微任务", "宏任务"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79cd-ad22-63254383d9d5",
+    "ref": "js-007",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "Promise 的三种状态及常用方法",
+    "tags": ["Promise", "异步", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a59-a2a7-6f290eaa3d5d",
+    "ref": "js-008",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "async/await 的原理和使用",
+    "tags": ["async/await", "Promise", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ae2-b779-0ccb4f5a2064",
+    "ref": "js-009",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "JavaScript 数据类型有哪些？如何判断类型？",
+    "tags": ["类型系统", "typeof", "instanceof"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7356-bb49-badf80cd5ea9",
+    "ref": "js-010",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "说说 JavaScript 的垃圾回收机制",
+    "tags": ["垃圾回收", "内存管理", "V8"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7573-be98-db3fc5013242",
+    "ref": "js-011",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "什么是变量提升（Hoisting）？",
+    "tags": ["变量提升", "Hoisting", "作用域"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d7b-83be-4503421ef204",
+    "ref": "js-012",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "什么是作用域链？",
+    "tags": ["作用域链", "词法作用域", "执行上下文"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-755d-9f58-8c4f118f07b1",
+    "ref": "js-013",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "ES6 有哪些新特性？",
+    "tags": ["ES6", "新特性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f2b-94c2-896ceaca48a7",
+    "ref": "js-014",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "call、apply、bind 的区别？",
+    "tags": ["call", "apply", "bind", "this"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7693-bb7a-01b34ed0c6d3",
+    "ref": "js-015",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "什么是深拷贝和浅拷贝？",
+    "tags": ["深拷贝", "浅拷贝", "引用类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f57-a20b-6e52176e487d",
+    "ref": "js-016",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "new 操作符做了什么？",
+    "tags": ["new", "构造函数", "原型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7561-a1f8-8cfc845b31d4",
+    "ref": "js-017",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "JavaScript 继承的方式有哪些？",
+    "tags": ["继承", "原型链", "ES6", "Class"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74c5-a25f-bf9f03335f5e",
+    "ref": "js-018",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "说说 Array 常用方法及区别",
+    "tags": ["Array", "方法", "高阶函数"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74c5-885f-c2060ad3a41c",
+    "ref": "js-019",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "详解 Promise.all、Promise.race、Promise.allSettled、Promise.any 的区别",
+    "tags": ["Promise", "并发", "异步"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7239-aeb0-827dd96eff23",
+    "ref": "js-020",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 JavaScript 的执行上下文和调用栈",
+    "tags": ["执行上下文", "调用栈", "作用域"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7606-b1fb-7e96c72bd8ad",
+    "ref": "js-021",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "实现一个简版 Promise，理解其内部原理",
+    "tags": ["Promise", "手写", "原理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a8e-b7af-fd0609d9f0fa",
+    "ref": "js-022",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "Generator 生成器的原理和应用",
+    "tags": ["Generator", "迭代器", "异步", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7311-b72b-4a949fbb1b10",
+    "ref": "js-023",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "详解 Proxy 和 Reflect",
+    "tags": ["Proxy", "Reflect", "ES6", "响应式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a80-ae6c-cc8e00e62763",
+    "ref": "js-024",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "WeakMap 和 Map 的区别及应用场景",
+    "tags": ["WeakMap", "Map", "内存", "GC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7848-9983-b5c51e04fd56",
+    "ref": "js-025",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 Symbol 的用途",
+    "tags": ["Symbol", "ES6", "唯一性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77b5-a698-641a3e4cc093",
+    "ref": "js-026",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "描述 JavaScript 中的迭代器协议和可迭代协议",
+    "tags": ["迭代器", "Symbol.iterator", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79d7-a3db-423843b53f3f",
+    "ref": "js-027",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "箭头函数和普通函数的区别",
+    "tags": ["箭头函数", "this", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7057-b760-5fa0ca4ca9b8",
+    "ref": "js-028",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "Object.defineProperty 和 Proxy 的区别（Vue2 vs Vue3 响应式原理）",
+    "tags": ["Proxy", "Vue", "响应式", "Object.defineProperty"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7579-ad6d-4832224c7d62",
+    "ref": "js-029",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说防抖和节流的原理与区别",
+    "tags": ["防抖", "节流", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71a2-8f27-afe25f587b2f",
+    "ref": "js-030",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 for...in 和 for...of 的区别",
+    "tags": ["for...in", "for...of", "迭代"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b9c-835b-761d2fb992af",
+    "ref": "js-031",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "详解 JavaScript 模块化：CommonJS vs ES Module",
+    "tags": ["模块化", "CommonJS", "ESM", "Tree Shaking"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7521-80e2-bd88a660b323",
+    "ref": "js-032",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "什么是柯里化（Currying）？有什么用途？",
+    "tags": ["柯里化", "函数式编程", "高阶函数"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-752e-8474-0523f102e2a3",
+    "ref": "js-033",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 Object.create()、Object.assign()、Object.freeze() 的用途",
+    "tags": ["Object", "原型", "不可变"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-756b-b9c8-c27bdcc61519",
+    "ref": "js-034",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "JavaScript 中如何实现私有属性/方法？",
+    "tags": ["私有属性", "ES2022", "封装"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79c4-8ecd-9b66e0bc6586",
+    "ref": "js-035",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 Set 和 Map 数据结构的用法",
+    "tags": ["Set", "Map", "数据结构", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-784c-b69b-60d94c08cda6",
+    "ref": "js-036",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "解释可选链（?.）和空值合并（??）运算符",
+    "tags": ["可选链", "空值合并", "ES2020"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a1d-9f8b-cfdfd084304e",
+    "ref": "js-037",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "JavaScript 中的错误类型和错误处理最佳实践",
+    "tags": ["错误处理", "Error", "try/catch"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7618-b82b-620deb8c9c19",
+    "ref": "js-038",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 requestAnimationFrame 和 setTimeout 的区别",
+    "tags": ["requestAnimationFrame", "动画", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-757d-aa47-199fc2ba8629",
+    "ref": "js-039",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "ES2022+ 有哪些新特性？",
+    "tags": ["ES2022", "ES2023", "ES2024", "新特性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70af-9e91-d9dc8d81d611",
+    "ref": "js-040",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 JavaScript 中的隐式类型转换（ToPrimitive）",
+    "tags": ["类型转换", "ToPrimitive", "隐式转换"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dae-9082-b7a6332bac94",
+    "ref": "js-041",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "展开运算符和剩余参数的用法与区别",
+    "tags": ["展开运算符", "剩余参数", "ES6"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76b1-982b-a5e2264d7594",
+    "ref": "js-042",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "什么是尾调用优化？",
+    "tags": ["尾调用", "递归", "优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-777f-a16b-f4cd079d7dfa",
+    "ref": "js-043",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "V8 引擎的 JIT 编译原理（隐藏类、内联缓存）",
+    "tags": ["V8", "JIT", "隐藏类", "内联缓存", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a2d-8dd8-52be2def53db",
+    "ref": "js-044",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "详解 JavaScript 内存泄漏的场景和排查方法",
+    "tags": ["内存泄漏", "GC", "性能", "调试"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7242-9be8-ee20a04aaf19",
+    "ref": "js-045",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "JavaScript 并发模型与 Web Workers",
+    "tags": ["Web Workers", "多线程", "并发", "SharedArrayBuffer"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79a3-a5f4-9622112adbfe",
+    "ref": "js-046",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "详解 JavaScript 的事件委托机制及其实现",
+    "tags": ["事件委托", "事件冒泡", "性能", "DOM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7363-8258-959476865296",
+    "ref": "js-047",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "描述 JavaScript 中的 AbortController 和取消异步操作",
+    "tags": ["AbortController", "fetch", "异步取消"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75e2-8a5a-acc0bad08955",
+    "ref": "js-048",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "手写一个并发控制器（限制并发请求数量）",
+    "tags": ["并发控制", "Promise", "调度", "手写"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7282-a478-a53b01666c76",
+    "ref": "js-049",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "说说 JavaScript 中 BigInt 的使用场景和注意事项",
+    "tags": ["BigInt", "数字精度", "ES2020"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7030-9a70-3fc9627189c0",
+    "ref": "js-050",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "解释 JavaScript 中的 WeakRef 和 FinalizationRegistry",
+    "tags": ["WeakRef", "FinalizationRegistry", "GC", "ES2021"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ced-979c-b3789a56ff73",
+    "ref": "js-051",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "解释 JavaScript 中的 Temporal 提案和日期处理痛点",
+    "tags": ["Date", "Temporal", "日期处理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ae2-a403-afff00579879",
+    "ref": "js-052",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "说说 JavaScript 中的正则表达式高级用法",
+    "tags": ["正则表达式", "命名捕获组", "环视"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72dd-ac6b-e9472c7b5ad6",
+    "ref": "js-053",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "解释 JavaScript 中的异步迭代器（Async Iterator）",
+    "tags": ["异步迭代器", "for await...of", "Generator", "流"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7949-a0bc-0fc1bf70aba8",
+    "ref": "js-054",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "详解 JavaScript 的类型系统和 typeof / instanceof 的底层原理",
+    "tags": ["typeof", "instanceof", "类型系统", "原理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-728e-beee-25ea9040b405",
+    "ref": "js-055",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "说说 JavaScript 中的 Reflect API 有哪些方法及用途",
+    "tags": ["Reflect", "Proxy", "对象操作"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7029-b212-cf2b8b5e47ae",
+    "ref": "js-056",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "说说 String 常用方法",
+    "tags": ["String", "字符串方法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e80-affb-6dd25e13ac12",
+    "ref": "js-057",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "什么是立即执行函数表达式（IIFE）？",
+    "tags": ["IIFE", "作用域", "模块模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fdb-8fbc-13eee0cb67c4",
+    "ref": "js-058",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "解释 JavaScript 中的解构赋值",
+    "tags": ["解构", "ES6", "数组", "对象"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76ae-8d49-8f2f080618ad",
+    "ref": "js-059",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "null 和 undefined 的区别",
+    "tags": ["null", "undefined", "类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7837-8017-45eec10a1a33",
+    "ref": "js-060",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 JavaScript 中的 Mixin 模式",
+    "tags": ["Mixin", "组合", "设计模式", "继承"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d08-bcb2-51ad4f99bd93",
+    "ref": "js-061",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 JavaScript 中的尾递归和递归优化",
+    "tags": ["递归", "记忆化", "动态规划", "优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79ff-a1a1-5588e4761c41",
+    "ref": "js-062",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 JavaScript 中的函数式编程概念",
+    "tags": ["函数式编程", "纯函数", "不可变", "组合"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c3d-b973-76eafe3f1bb7",
+    "ref": "js-063",
+    "module": "JS基础",
+    "difficulty": 1,
+    "title": "说说 JavaScript 中的 Number 类型精度问题",
+    "tags": ["Number", "浮点精度", "IEEE 754"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7873-8334-4535bde7a5fb",
+    "ref": "js-064",
+    "module": "JS基础",
+    "difficulty": 2,
+    "title": "说说 JavaScript 中的函数重载如何实现",
+    "tags": ["函数重载", "参数处理", "设计模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7490-8c92-7424249c0689",
+    "ref": "js-065",
+    "module": "JS基础",
+    "difficulty": 3,
+    "title": "解释 JavaScript 中的 Atomics 和 SharedArrayBuffer",
+    "tags": ["Atomics", "SharedArrayBuffer", "多线程", "并发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7afd-8ed1-c11e483213e2",
+    "ref": "net-001",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "HTTP 和 HTTPS 的区别是什么？",
+    "tags": ["HTTP", "HTTPS", "TLS", "加密"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7328-9dfe-9dac8aefabae",
+    "ref": "net-002",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "HTTP 状态码有哪些？常见的有哪些？",
+    "tags": ["HTTP", "状态码", "REST"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7874-a696-c8d2a08cc326",
+    "ref": "net-003",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "GET 和 POST 请求有什么区别？",
+    "tags": ["HTTP", "GET", "POST", "RESTful"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7956-8623-d47e4f202e70",
+    "ref": "net-004",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "什么是跨域？为什么会出现跨域？如何解决？",
+    "tags": ["跨域", "CORS", "同源策略", "代理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7370-9ae7-25452ee08572",
+    "ref": "net-005",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "TCP 三次握手和四次挥手是什么？",
+    "tags": ["TCP", "三次握手", "四次挥手", "网络协议"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7338-a1bb-41ce2f3386e5",
+    "ref": "net-006",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "什么是 DNS？DNS 解析过程是怎样的？",
+    "tags": ["DNS", "域名解析", "网络", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ff3-a972-2a683ca352da",
+    "ref": "net-007",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "什么是 Cookie、Session 和 Token？它们的区别是什么？",
+    "tags": ["Cookie", "Session", "Token", "JWT", "认证"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7860-9061-36336f3bf52a",
+    "ref": "net-008",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "存储型、反射型和 DOM 型 XSS 有什么区别？CSP 与 HttpOnly 各自防什么？",
+    "tags": ["XSS", "安全", "CSP", "Cookie"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73e5-bb01-8182b53431fd",
+    "ref": "net-009",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "SameSite、CSRF Token 和 Origin 校验如何组合防御 CSRF？",
+    "tags": ["CSRF", "安全", "SameSite", "CSRF Token"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a4c-9db5-64eb22ea6965",
+    "ref": "net-010",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "什么是浏览器缓存？强缓存和协商缓存的流程？",
+    "tags": ["HTTP缓存", "强缓存", "协商缓存", "Cache-Control"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-718d-a268-64ae5ff89cbc",
+    "ref": "net-011",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "HTTP/1.1、HTTP/2、HTTP/3 的主要区别是什么？",
+    "tags": ["HTTP/2", "HTTP/3", "QUIC", "多路复用"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7df2-b2c0-7ce2dce8cfea",
+    "ref": "net-012",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "CORS 的工作原理是什么？什么是预检请求？",
+    "tags": ["CORS", "跨域", "预检请求", "OPTIONS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f19-8251-54883e2ecd3b",
+    "ref": "net-013",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 WebSocket？它与 HTTP 有什么区别？",
+    "tags": ["WebSocket", "实时通信", "全双工", "HTTP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ee7-863f-2d5f7d4ee64f",
+    "ref": "net-014",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 SSE（Server-Sent Events）？与 WebSocket 有何区别？",
+    "tags": ["SSE", "Server-Sent Events", "实时通信", "WebSocket"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b34-bb8f-3f837e8db2a2",
+    "ref": "net-015",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 TLS/SSL 握手过程？",
+    "tags": ["TLS", "SSL", "HTTPS", "加密", "握手"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ece-9f1d-54a4d754d76f",
+    "ref": "net-016",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是长轮询（Long Polling）？与普通轮询和 WebSocket 有何区别？",
+    "tags": ["长轮询", "轮询", "WebSocket", "实时通信"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7645-a916-815f368f7646",
+    "ref": "net-017",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "Content Security Policy（CSP）是什么？如何配置？",
+    "tags": ["CSP", "安全", "XSS防御", "HTTP头"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-725a-b187-ee4906b04a01",
+    "ref": "net-018",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "TCP 和 UDP 的区别？各自适用什么场景？",
+    "tags": ["TCP", "UDP", "网络协议", "传输层"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7364-86a9-9271c220758d",
+    "ref": "net-019",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 JWT？它的工作原理和安全注意事项？",
+    "tags": ["JWT", "Token", "认证", "安全"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7620-8683-c2da3cd10c07",
+    "ref": "net-020",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "HTTP 请求头和响应头有哪些常见字段？",
+    "tags": ["HTTP", "请求头", "响应头", "安全头"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7238-95cd-75a9eba29cc3",
+    "ref": "net-021",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 RESTful API？有哪些设计原则？",
+    "tags": ["RESTful", "API设计", "HTTP方法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7774-943f-d818f6512657",
+    "ref": "net-022",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "前端如何实现文件上传？有哪些注意事项？",
+    "tags": ["文件上传", "FormData", "XMLHttpRequest", "拖拽上传"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a67-bfaf-2298927e840b",
+    "ref": "net-023",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "Fetch API 和 XMLHttpRequest 的区别是什么？",
+    "tags": ["Fetch", "XMLHttpRequest", "AJAX", "网络请求"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7982-bf5d-d6d9898fe85d",
+    "ref": "net-024",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 CDN？CDN 如何工作？",
+    "tags": ["CDN", "缓存", "性能优化", "网络"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b25-9dbe-64ae268db6dc",
+    "ref": "net-025",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "浏览器输入 URL 到页面显示，整个过程发生了什么？",
+    "tags": ["网络", "浏览器渲染", "DNS", "TCP", "综合"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7778-b3e6-58f32de56e18",
+    "ref": "net-026",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 OSI 七层模型和 TCP/IP 四层模型？",
+    "tags": ["OSI", "TCP/IP", "网络模型", "协议"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c46-8d66-a8a7424a4bf8",
+    "ref": "net-027",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 HTTPS 证书？如何验证证书有效性？",
+    "tags": ["HTTPS", "证书", "CA", "TLS", "安全"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7234-9990-991c01e79068",
+    "ref": "net-028",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 HTTP 的 Keep-Alive？",
+    "tags": ["HTTP", "Keep-Alive", "持久连接", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70f5-a500-0b8106f173cf",
+    "ref": "net-029",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "详细讲解 TCP 的拥塞控制算法",
+    "tags": ["TCP", "拥塞控制", "慢启动", "网络协议"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7deb-9c6b-86a302e22744",
+    "ref": "net-030",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "什么是 SQL 注入？前端如何防御？",
+    "tags": ["SQL注入", "安全", "数据库", "后端"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7682-80fb-f19b1b080c8b",
+    "ref": "net-031",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 HSTS？如何防止协议降级攻击？",
+    "tags": ["HSTS", "HTTPS", "安全", "中间人攻击"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f81-868a-c193d5349513",
+    "ref": "net-032",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "如何实现前端请求的取消和超时控制？",
+    "tags": ["AbortController", "Fetch", "超时", "取消请求"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7077-8d9f-c589e34c8f28",
+    "ref": "net-033",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "HTTP/2 的多路复用是如何实现的？帧（Frame）是什么？",
+    "tags": ["HTTP/2", "多路复用", "帧", "HPACK"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71c8-ba5d-8a7c6d2c5baa",
+    "ref": "net-034",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "什么是中间人攻击（MITM）？如何防御？",
+    "tags": ["MITM", "中间人攻击", "HSTS", "证书", "安全"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b7b-9b88-c00a421dbf75",
+    "ref": "net-035",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "如何实现前端请求的重试机制？",
+    "tags": ["请求重试", "指数退避", "Axios", "React Query"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78de-9a7c-0b4df5f5f726",
+    "ref": "net-036",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 HTTPS 降级攻击？如何防止？",
+    "tags": ["HTTPS", "SSL Stripping", "HSTS", "安全"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72bc-aea0-eca9e3c7fc9b",
+    "ref": "net-037",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是点击劫持（Clickjacking）？如何防御？",
+    "tags": ["点击劫持", "Clickjacking", "X-Frame-Options", "CSP", "安全"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-769a-a17d-f68ebc1de11b",
+    "ref": "net-038",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "Cache-Control 指令如何组合？浏览器缓存、CDN 缓存和 no-cache/no-store 有什么区别？",
+    "tags": ["Cache-Control", "浏览器缓存", "CDN缓存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bbf-9e47-0458b2bf46a7",
+    "ref": "net-039",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "常见 HTTP 状态码有哪些？分别代表什么意思？",
+    "tags": ["HTTP", "状态码"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f10-9019-8ce6ccf24e88",
+    "ref": "net-040",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "HTTPS 的工作原理是什么？TLS 握手过程详解？",
+    "tags": ["HTTPS", "TLS", "加密", "证书"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72fe-9312-840622832bb6",
+    "ref": "net-041",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是同源策略？CORS 跨域的完整机制是什么？",
+    "tags": ["跨域", "CORS", "同源策略"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7721-8a2e-005b62144c4a",
+    "ref": "net-042",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "TCP 三次握手和四次挥手的过程是什么？为什么需要三次？",
+    "tags": ["TCP", "三次握手", "四次挥手"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7792-9d79-8307ce36de1f",
+    "ref": "net-043",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "HTTP/2 和 HTTP/3 在前端实践中有哪些常见误区？",
+    "tags": ["HTTP/2", "HTTP/3", "性能误区"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77d7-96d4-bf5e5d81d896",
+    "ref": "net-044",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 XSS 攻击？如何防御？",
+    "tags": ["XSS", "安全", "CSP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e2f-964a-d84998b5aad0",
+    "ref": "net-045",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "什么是 CSRF 攻击？如何防御？",
+    "tags": ["CSRF", "安全", "Cookie"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d24-b952-fef2a7cfdadf",
+    "ref": "net-046",
+    "module": "网络",
+    "difficulty": 1,
+    "title": "DNS 解析过程是什么？CDN 的工作原理是什么？",
+    "tags": ["DNS", "CDN", "域名解析"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75dd-88d3-353778a51982",
+    "ref": "net-047",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "WebSocket、SSE、长轮询的区别是什么？各自适用什么场景？",
+    "tags": ["WebSocket", "SSE", "长轮询", "实时通信"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7210-ac4e-b7f75ba209c8",
+    "ref": "net-048",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "Cookie、Session、Token、JWT 的区别和使用场景？",
+    "tags": ["HTTP", "Cookie", "Session", "Token", "JWT"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b6d-9e99-2b522dccc7f1",
+    "ref": "net-049",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "TCP 和 UDP 的区别是什么？什么场景下使用 UDP？",
+    "tags": ["TCP", "UDP", "对比"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7974-ba42-437cc07e0d4a",
+    "ref": "net-050",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "从输入 URL 到首屏显示，如果页面很慢，你会如何分阶段定位瓶颈？",
+    "tags": ["首屏性能", "网络瀑布图", "性能排查"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ee4-ab1a-2fc884ee31ae",
+    "ref": "net-051",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "HTTP 请求方法有哪些？GET 和 POST 的区别是什么？",
+    "tags": ["HTTP", "请求方法", "RESTful"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7af2-8e76-8325fa3426dc",
+    "ref": "net-052",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "前端常见安全攻击还有哪些？CSP、HSTS、点击劫持如何防御？",
+    "tags": ["网络安全", "CSP", "HSTS", "点击劫持"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79e3-836b-0987330f69ff",
+    "ref": "net-053",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "HTTP 长连接（keep-alive）是什么？HTTP/1.1 和 HTTP/2 连接复用有什么不同？",
+    "tags": ["HTTP", "连接", "keep-alive", "连接池"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-774e-829b-869209a81936",
+    "ref": "net-054",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "Service Worker 是什么？如何用它实现离线缓存？",
+    "tags": ["浏览器缓存", "Service Worker", "PWA"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72a2-a51d-3c899957781d",
+    "ref": "net-055",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "preload、prefetch、preconnect 的区别是什么？如何合理使用？",
+    "tags": ["网络性能", "优化", "preload", "prefetch"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78f6-b42b-82f6be3e798f",
+    "ref": "net-056",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "HTTP 如何实现大文件传输和断点续传？",
+    "tags": ["HTTP", "Range", "断点续传", "大文件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7cb5-8e71-a3a368624df8",
+    "ref": "net-057",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "除了 CORS，还有哪些跨域解决方案？",
+    "tags": ["跨域", "JSONP", "代理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7094-b4e3-dbc8051534e2",
+    "ref": "net-058",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "什么是 HTTP 队头阻塞（Head-of-Line Blocking）？HTTP/2 和 HTTP/3 分别如何解决？",
+    "tags": ["HTTP", "性能", "连接优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ef3-8a2d-f738a75bb262",
+    "ref": "net-059",
+    "module": "网络",
+    "difficulty": 2,
+    "title": "常见的 HTTP 请求头和响应头有哪些？分别有什么作用？",
+    "tags": ["HTTP", "请求头", "响应头", "Header"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70d9-86c2-edbbb0429ace",
+    "ref": "net-060",
+    "module": "网络",
+    "difficulty": 3,
+    "title": "前端网络性能优化有哪些综合手段？如何系统性地优化首屏加载？",
+    "tags": ["网络优化", "性能", "前端工程"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-773e-9d03-7074045add11",
+    "ref": "perf-001",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是 Core Web Vitals？包含哪些指标？",
+    "tags": ["Core Web Vitals", "LCP", "INP", "CLS", "性能指标"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-753d-ba3a-64ed5c225254",
+    "ref": "perf-002",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是重排（Reflow）和重绘（Repaint）？如何减少它们？",
+    "tags": ["重排", "重绘", "浏览器渲染", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e56-9055-5456b1629cdd",
+    "ref": "perf-003",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "图片懒加载是什么？如何实现？",
+    "tags": ["懒加载", "图片优化", "IntersectionObserver"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a09-a799-145981e31662",
+    "ref": "perf-004",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是防抖和节流？它们在性能优化中的应用？",
+    "tags": ["防抖", "节流", "事件优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-710b-8c8e-49d06ca41095",
+    "ref": "perf-005",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是强缓存和协商缓存？",
+    "tags": ["缓存", "强缓存", "协商缓存", "HTTP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77bc-93ca-787e3435385c",
+    "ref": "perf-006",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是代码分割（Code Splitting）？如何实现？",
+    "tags": ["代码分割", "懒加载", "Webpack", "Vite"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-723c-8b65-e00671ed21de",
+    "ref": "perf-007",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是 preload 和 prefetch？有什么区别？",
+    "tags": ["preload", "prefetch", "资源提示", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a42-a51a-a43a54a49da6",
+    "ref": "perf-008",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "什么是 Tree Shaking？它是如何工作的？",
+    "tags": ["Tree Shaking", "打包优化", "ES Module", "Webpack"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74e5-9254-c6a347d88a1e",
+    "ref": "perf-009",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "如何优化首屏加载速度？",
+    "tags": ["首屏优化", "性能优化", "加载速度"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71e8-9e2e-d0dff3370583",
+    "ref": "perf-010",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "script 标签的 async 和 defer 有什么区别？",
+    "tags": ["script加载", "async", "defer", "页面渲染"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7552-a100-ab200201deef",
+    "ref": "perf-011",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何优化 LCP（最大内容绘制）指标？",
+    "tags": ["LCP", "Core Web Vitals", "图片优化", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73e5-9d4f-76edf088213b",
+    "ref": "perf-012",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何优化 CLS（累积布局偏移）？",
+    "tags": ["CLS", "Core Web Vitals", "布局偏移", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74eb-ae35-4400a2bd7899",
+    "ref": "perf-013",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是合成层（Composite Layer）？如何利用它优化渲染？",
+    "tags": ["合成层", "GPU加速", "will-change", "渲染优化"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-75ae-b002-65501348bb85",
+    "ref": "perf-014",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "固定高度虚拟列表如何实现？生产环境应该注意哪些问题？",
+    "tags": ["虚拟列表", "长列表优化", "React"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7551-b580-1315516a5835",
+    "ref": "perf-015",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何分析和优化 Webpack 打包体积？",
+    "tags": ["Webpack", "打包优化", "Bundle分析", "Tree Shaking"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7770-b052-0492448c7bb0",
+    "ref": "perf-016",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "Service Worker 是什么？如何用它实现缓存策略？",
+    "tags": ["Service Worker", "PWA", "缓存策略", "离线缓存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b22-901a-b74510e45f73",
+    "ref": "perf-017",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何优化 React 应用的渲染性能？",
+    "tags": ["React", "渲染优化", "memo", "useMemo", "useCallback"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7003-8356-b922f4f803d5",
+    "ref": "perf-018",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是关键渲染路径（Critical Rendering Path）？如何优化？",
+    "tags": ["关键渲染路径", "浏览器渲染", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7064-a794-5eb95d44998e",
+    "ref": "perf-019",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何优化 Web 字体加载？",
+    "tags": ["字体优化", "FOIT", "FOUT", "font-display"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77fd-b712-4ce2ea441f82",
+    "ref": "perf-020",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是 requestAnimationFrame？如何用它优化动画？",
+    "tags": ["requestAnimationFrame", "动画优化", "渲染性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-771a-9646-5d91ed12a2d4",
+    "ref": "perf-021",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何实现图片的性能优化？",
+    "tags": ["图片优化", "WebP", "响应式图片", "懒加载"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-783b-9cf5-ea1c7c2bb6c8",
+    "ref": "perf-022",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是性能监控？如何在前端实现性能数据采集？",
+    "tags": ["性能监控", "Performance API", "Core Web Vitals", "埋点"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7953-ab23-5649714dc64c",
+    "ref": "perf-023",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "HTTP/2 对前端性能有哪些提升？",
+    "tags": ["HTTP/2", "多路复用", "性能优化", "网络"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e3a-b21e-f7bb68d470d6",
+    "ref": "perf-024",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是内存泄漏？前端常见的内存泄漏场景有哪些？",
+    "tags": ["内存泄漏", "GC", "性能优化", "React"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-713b-ba75-272dc0982352",
+    "ref": "perf-025",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "Vite 开发模式为什么快？这种性能优势有哪些边界？",
+    "tags": ["Vite", "开发性能", "HMR"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72ea-afe5-9c4211513f04",
+    "ref": "perf-026",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何优化长任务（Long Task）以提升 INP 指标？",
+    "tags": ["INP", "长任务", "Web Worker", "性能优化"],
+    "source": "Google"
+  },
+  {
+    "id": "01a08445-b215-7e33-b4c1-68160208af65",
+    "ref": "perf-027",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "CDN 是什么？前端如何利用 CDN 优化性能？",
+    "tags": ["CDN", "静态资源", "缓存", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75cb-ab56-f705d291b1bc",
+    "ref": "perf-028",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何减少页面白屏时间？",
+    "tags": ["白屏时间", "SSR", "骨架屏", "FCP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f33-b3b6-3068646546c7",
+    "ref": "perf-029",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "描述浏览器的完整渲染流水线，以及各阶段的性能瓶颈",
+    "tags": ["渲染流水线", "浏览器渲染", "性能优化", "合成层"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-7ead-9bdf-80d6deee745e",
+    "ref": "perf-030",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "如何实现一个完整的前端性能监控 SDK？",
+    "tags": ["性能监控", "SDK设计", "Core Web Vitals", "错误监控"],
+    "source": "美团"
+  },
+  {
+    "id": "01a08445-b215-7c31-9448-c5798241067a",
+    "ref": "perf-031",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "如何做大型单页应用的首屏性能优化？请从架构层面回答",
+    "tags": ["SPA优化", "SSR", "代码分割", "架构设计"],
+    "source": "阿里巴巴"
+  },
+  {
+    "id": "01a08445-b215-75b8-9f6e-aa3429f34109",
+    "ref": "perf-032",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "如何优化 Webpack 的构建速度？",
+    "tags": ["Webpack", "构建优化", "编译速度"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7697-837d-a9ee120f42a5",
+    "ref": "perf-033",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "如何设计一套完整的前端缓存策略？",
+    "tags": ["缓存策略", "Service Worker", "HTTP缓存", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c9d-993b-7b6e820837fa",
+    "ref": "perf-034",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "什么是 content-visibility？如何用它优化长页面性能？",
+    "tags": ["content-visibility", "CSS优化", "长页面", "渲染优化"],
+    "source": "Google"
+  },
+  {
+    "id": "01a08445-b215-7063-8ae9-c5ca297d4460",
+    "ref": "perf-035",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "如何优化 CSS 动画的性能？",
+    "tags": ["CSS动画", "渲染优化", "合成层", "60fps"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7455-8c64-e10d822fbfb4",
+    "ref": "perf-036",
+    "module": "性能优化",
+    "difficulty": 1,
+    "title": "Gzip 和 Brotli 压缩有什么区别？如何配置？",
+    "tags": ["Gzip", "Brotli", "压缩", "Nginx"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-789b-9b31-48c7a0546668",
+    "ref": "perf-037",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是 TTFB？如何优化？",
+    "tags": ["TTFB", "服务器性能", "CDN", "缓存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f6b-aa4d-887319b46ec5",
+    "ref": "perf-038",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是 Intersection Observer API？有哪些应用场景？",
+    "tags": ["IntersectionObserver", "懒加载", "无限滚动", "曝光埋点"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-770a-a924-cad1a321ecdd",
+    "ref": "perf-039",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "requestIdleCallback 和 requestAnimationFrame 的区别与适用场景",
+    "tags": ["requestIdleCallback", "requestAnimationFrame", "调度", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79a4-b52d-e5e02b320dd5",
+    "ref": "perf-040",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是 Core Web Vitals？LCP、INP、CLS 分别代表什么？如何优化？",
+    "tags": ["Core Web Vitals", "LCP", "INP", "CLS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7417-8b8e-ade6bd50cbbf",
+    "ref": "perf-041",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "前端图片优化有哪些手段？",
+    "tags": ["图片优化", "WebP", "AVIF", "懒加载"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77d9-86a5-cf784ecf9efa",
+    "ref": "perf-042",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是代码分割（Code Splitting）？如何在 React 项目中实现？",
+    "tags": ["代码分割", "懒加载", "dynamic import", "React"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a7b-bb57-cbea322000c7",
+    "ref": "perf-043",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是虚拟列表（Virtual List）？如何实现？",
+    "tags": ["虚拟列表", "长列表", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76a9-ab72-d69f2baf79b0",
+    "ref": "perf-044",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "如何在前端代码中采集性能指标？PerformanceObserver 怎么用？",
+    "tags": ["性能监控", "PerformanceObserver", "Web Vitals"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-741e-afc4-7a0c414214b8",
+    "ref": "perf-045",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "什么是 Tree Shaking？如何确保它正确工作？",
+    "tags": ["Tree Shaking", "Bundle优化", "Webpack", "Vite"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70a1-b14c-0a3ee00fc53c",
+    "ref": "perf-046",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "防抖（debounce）和节流（throttle）的区别是什么？各自适合什么场景？",
+    "tags": ["防抖", "节流", "性能", "事件优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73d2-9e85-1dc53637f2b5",
+    "ref": "perf-047",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "Web Worker 是什么？如何用它优化性能？",
+    "tags": ["Web Worker", "多线程", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7011-bc9f-0d1f18be32a3",
+    "ref": "perf-048",
+    "module": "性能优化",
+    "difficulty": 2,
+    "title": "requestAnimationFrame 和 requestIdleCallback 的区别和使用场景？",
+    "tags": ["requestAnimationFrame", "requestIdleCallback", "动画"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7112-8968-55249a328232",
+    "ref": "perf-049",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "前端内存泄漏有哪些常见原因？如何排查和修复？",
+    "tags": ["内存泄漏", "内存管理", "Chrome DevTools"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f4e-a1d7-9dce06433a69",
+    "ref": "perf-050",
+    "module": "性能优化",
+    "difficulty": 3,
+    "title": "如何系统性地优化首屏加载性能？从哪些维度入手？",
+    "tags": ["首屏优化", "SSR", "骨架屏", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-757a-acf0-c9d6c3bb3c7b",
+    "ref": "proj-001",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "Webpack 的构建流程是什么？从入口到输出经历了哪些阶段？",
+    "tags": ["Webpack", "工程化", "构建"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7305-ad23-4a04c4546d04",
+    "ref": "proj-002",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "Webpack Loader 和 Plugin 的区别是什么？如何编写一个自定义 Loader 和 Plugin？",
+    "tags": ["Webpack", "Loader", "Plugin"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fe7-bb0d-1d9adb8ea39b",
+    "ref": "proj-003",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何优化 Webpack 构建速度和产物体积？",
+    "tags": ["Webpack", "优化", "Tree Shaking"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7957-a923-4aa89eda8fb9",
+    "ref": "proj-004",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "Vite 为什么比 Webpack 快？Vite 的原理是什么？",
+    "tags": ["Vite", "工程化", "ESBuild"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7957-843a-0ff46a0423e4",
+    "ref": "proj-005",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "什么是微前端？qiankun 的实现原理是什么？如何解决样式隔离和 JS 沙箱问题？",
+    "tags": ["微前端", "qiankun", "架构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70a6-a735-a7f822762b14",
+    "ref": "proj-006",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在前端项目中实现错误监控和上报？捕获哪些类型的错误？",
+    "tags": ["监控", "错误上报", "埋点"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bdb-a550-20c5a822b6c4",
+    "ref": "proj-007",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何设计前端埋点系统？声明式埋点和命令式埋点有什么区别？",
+    "tags": ["埋点", "性能监控", "用户行为"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-767a-b493-aaf8df8916ed",
+    "ref": "proj-008",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在项目中采集和监控 Core Web Vitals（LCP、INP、CLS）？",
+    "tags": ["性能监控", "Web Vitals", "LCP"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-792e-8d94-709c56c2ce91",
+    "ref": "proj-009",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "描述一个完整的前端 CI/CD 流程，包括代码检查、构建、测试、部署各阶段",
+    "tags": ["CI/CD", "部署", "DevOps"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f71-8150-898fb3eb3f08",
+    "ref": "proj-010",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "如何设计一个可维护的大型前端项目架构？包括目录结构、模块划分、状态管理等",
+    "tags": ["架构设计", "大型项目", "模块化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-712c-bb5b-e457918bcd05",
+    "ref": "proj-011",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何用 Rollup 打包一个 npm 组件库？需要注意哪些配置？",
+    "tags": ["Rollup", "打包", "库开发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b5c-b93b-338af81e58a8",
+    "ref": "proj-012",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "项目首屏白屏时间过长，你会如何排查和优化？",
+    "tags": ["性能", "白屏", "首屏优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7186-b8f1-0fb2b3d3d2e0",
+    "ref": "proj-013",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "详解 Webpack splitChunks 配置，如何合理分割 Chunk？",
+    "tags": ["Webpack", "splitChunks", "代码分割"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-721e-8f68-5476a300095d",
+    "ref": "proj-014",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在项目中使用 Service Worker 实现离线缓存和性能优化？",
+    "tags": ["Service Worker", "缓存", "PWA"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f61-86ab-d65875914ad5",
+    "ref": "proj-015",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "你在项目中是如何做技术选型的？以\"选 React 还是 Vue\"为例说明思路",
+    "tags": ["技术选型", "React", "Vue"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d1d-b353-c48be148a0f0",
+    "ref": "proj-016",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "解释 CSR、SSR、SSG、ISR 四种渲染模式的区别和适用场景",
+    "tags": ["SSR", "Next.js", "渲染模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-775e-b125-9fd269efe143",
+    "ref": "proj-017",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "什么是 Monorepo？如何用 pnpm + Turborepo 管理 Monorepo 项目？",
+    "tags": ["monorepo", "pnpm", "Turborepo"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7409-b6e0-fd12d29415e3",
+    "ref": "proj-018",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "在前端项目中如何防御 XSS 和 CSRF 攻击？具体实践是什么？",
+    "tags": ["安全", "XSS", "CSRF"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7157-bc1d-622d76700748",
+    "ref": "proj-019",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在团队项目中建立统一的代码规范体系？",
+    "tags": ["代码规范", "ESLint", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f6f-9ddf-3f986e3a9488",
+    "ref": "proj-020",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "项目中有一个包含 10 万条数据的列表，如何优化渲染性能？",
+    "tags": ["性能", "长列表", "虚拟滚动"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dc0-9ad3-ea0adb9b4670",
+    "ref": "proj-021",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端项目如何做单元测试？如何测试 React 组件和自定义 Hooks？",
+    "tags": ["测试", "Jest", "单元测试"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7516-9be5-b2f161d28b83",
+    "ref": "proj-022",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端静态资源如何部署到 CDN？有哪些需要注意的点？",
+    "tags": ["CDN", "静态资源", "部署"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7287-a456-1b6ebf2f2c33",
+    "ref": "proj-023",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "如何在前端实现基于角色的权限控制（RBAC）？",
+    "tags": ["架构", "权限", "RBAC"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75a8-8c86-0fc2290b32ee",
+    "ref": "proj-024",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在 React 项目中实现国际化（i18n）？有哪些需要考虑的细节？",
+    "tags": ["国际化", "i18n", "多语言"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d3b-8d73-4694ca619d3b",
+    "ref": "proj-025",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "Zustand 和 Redux 的核心区别是什么？各自适用什么场景？",
+    "tags": ["状态管理", "Zustand", "Redux"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7273-9405-1bb140446977",
+    "ref": "proj-026",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "Webpack HMR（热模块替换）的原理是什么？",
+    "tags": ["Webpack", "HMR", "热更新"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e62-9b76-3eda8ade39a9",
+    "ref": "proj-027",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端有哪些本地存储方案？如何选择？各自的限制是什么？",
+    "tags": ["缓存", "前端缓存", "IndexedDB"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74f5-8bb5-dd9e50711ad1",
+    "ref": "proj-028",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端项目中如何做图片优化？有哪些格式选择和加载策略？",
+    "tags": ["图片优化", "WebP", "资源优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c69-b4cc-7c34bfbb1b5b",
+    "ref": "proj-029",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "项目中如何实现实时消息推送？WebSocket 连接断开如何处理重连？",
+    "tags": ["WebSocket", "实时通信", "项目"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74c5-8db4-9ea9a66c1b0d",
+    "ref": "proj-030",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何处理前端项目的浏览器兼容性？Babel 和 Polyfill 是如何工作的？",
+    "tags": ["polyfill", "兼容性", "babel"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79d2-87c4-ee5f789fefbf",
+    "ref": "proj-031",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何将前端项目容器化部署？Dockerfile 如何编写？",
+    "tags": ["Docker", "容器化", "部署"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-78a1-8582-d4a1c6abae63",
+    "ref": "proj-032",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "React Query 解决了什么问题？核心概念是什么？如何处理缓存和数据同步？",
+    "tags": ["React Query", "数据请求", "缓存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72b0-816a-4b2e22dab4a6",
+    "ref": "proj-033",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何编写一个 Vite 插件？Vite 插件与 Rollup 插件的关系是什么？",
+    "tags": ["Vite", "插件", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7663-aeb7-36c980994ffd",
+    "ref": "proj-034",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端动画有哪些实现方案？如何选择和优化动画性能？",
+    "tags": ["动画", "性能", "CSS动画"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e07-895d-06b616248d68",
+    "ref": "proj-035",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "Webpack Module Federation（模块联邦）是什么？与 qiankun 微前端的区别？",
+    "tags": ["微前端", "模块联邦", "Webpack"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a71-9b18-c00abff9e6c0",
+    "ref": "proj-036",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在项目中集成 Sentry 进行错误监控？Source Map 是如何关联到原始代码的？",
+    "tags": ["Sentry", "错误监控", "APM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fcf-a098-9b7014a81b3a",
+    "ref": "proj-037",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "GraphQL 相比 REST API 有什么优势？在项目中如何实践 GraphQL？",
+    "tags": ["GraphQL", "API", "数据层"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a73-8d7c-b90073034842",
+    "ref": "proj-038",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "页面出现明显卡顿，如何排查和优化 Long Task？",
+    "tags": ["性能", "卡顿", "优化", "Long Task"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7582-a078-09e59bee2b32",
+    "ref": "proj-039",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "Web Font 加载会导致哪些性能问题？如何优化字体加载？",
+    "tags": ["字体", "性能", "Web Font"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72d7-90ba-d1b3f1f0abf1",
+    "ref": "proj-040",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "什么是前端领域驱动设计（DDD）？如何在大型项目中落地？",
+    "tags": ["架构", "DDD", "前端架构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ae7-bafd-8d4fdb3359f9",
+    "ref": "proj-041",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何设计一个低代码/可视化页面编辑器的前端架构？",
+    "tags": ["低代码", "可视化编辑器", "架构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70bd-b32a-d115742398d4",
+    "ref": "proj-042",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端如何安全地存储和使用 JWT Token？Token 刷新机制如何实现？",
+    "tags": ["前端安全", "JWT", "认证"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7868-af67-e86b7267b8d5",
+    "ref": "proj-043",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "前端项目如何管理多环境配置（开发、测试、生产）？有哪些最佳实践？",
+    "tags": ["工程化", "环境变量", "配置"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ed5-a42d-03cce71b2f6a",
+    "ref": "proj-044",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "前端内存泄漏如何排查？常见的内存泄漏场景有哪些？",
+    "tags": ["性能", "内存泄漏", "排查"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77cf-a5ce-906a56c42d3d",
+    "ref": "proj-045",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何在前端实现 A/B 测试和功能开关（Feature Flag）？",
+    "tags": ["A/B测试", "功能开关", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7456-b125-b4984f280cdb",
+    "ref": "proj-046",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何实现类似 ChatGPT 的流式文字输出效果？SSE 如何处理断线重连？",
+    "tags": ["SSE", "流式输出", "AI"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7846-8fe3-59a4729fbd01",
+    "ref": "proj-047",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "如何实现前端用户行为录制与回放（Session Replay）？rrweb 的原理是什么？",
+    "tags": ["前端监控", "用户行为", "Session Replay"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7229-b098-535ccb218b08",
+    "ref": "proj-048",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "如何编写一个 Babel 插件？以自动添加函数执行时间日志为例",
+    "tags": ["编译器", "AST", "Babel插件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73e5-a008-7d60d5fa88af",
+    "ref": "proj-049",
+    "module": "项目深挖",
+    "difficulty": 2,
+    "title": "什么是 BFF（Backend for Frontend）？前端为什么需要 BFF 层？",
+    "tags": ["前端架构", "BFF", "接口层"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72b9-8d4e-c5f518c2749b",
+    "ref": "proj-050",
+    "module": "项目深挖",
+    "difficulty": 3,
+    "title": "什么是性能预算（Performance Budget）？如何在 CI 中强制执行性能预算？",
+    "tags": ["前端架构", "性能预算", "工程化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ca6-86e7-8c341e7b6992",
+    "ref": "react-001",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中 useState 的用法和注意事项",
+    "tags": ["useState", "Hooks", "状态管理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dec-9bb9-0c941c69d196",
+    "ref": "react-002",
+    "module": "React",
+    "difficulty": 1,
+    "title": "useEffect 的用法、依赖项和清理函数",
+    "tags": ["useEffect", "Hooks", "副作用", "生命周期"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76c2-b100-04c380c01892",
+    "ref": "react-003",
+    "module": "React",
+    "difficulty": 1,
+    "title": "useRef 的用法和应用场景",
+    "tags": ["useRef", "Hooks", "DOM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dfc-9c94-55c786f08ace",
+    "ref": "react-004",
+    "module": "React",
+    "difficulty": 1,
+    "title": "useMemo 和 useCallback 的区别及使用时机",
+    "tags": ["useMemo", "useCallback", "性能优化", "Hooks"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e99-9b25-70d6dcbb7bd4",
+    "ref": "react-005",
+    "module": "React",
+    "difficulty": 1,
+    "title": "useContext 的用法和注意事项",
+    "tags": ["useContext", "Context", "状态管理", "Hooks"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ffc-a159-adab9acfa024",
+    "ref": "react-006",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 组件的生命周期（类组件 vs 函数组件）",
+    "tags": ["生命周期", "类组件", "Hooks"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77fe-ac4f-d079bf33c7ad",
+    "ref": "react-007",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中的受控组件和非受控组件",
+    "tags": ["受控组件", "非受控组件", "表单", "ref"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7521-acae-6a8cad04c8ac",
+    "ref": "react-008",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中的 key 的作用，为什么不能用 index 作为 key？",
+    "tags": ["key", "列表渲染", "Diff算法"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ea0-81fb-b642323112cd",
+    "ref": "react-009",
+    "module": "React",
+    "difficulty": 1,
+    "title": "什么是 React.memo，什么时候使用？",
+    "tags": ["React.memo", "性能优化", "重渲染"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7782-a71b-157409908b6a",
+    "ref": "react-010",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 的虚拟 DOM（Virtual DOM）是什么？有什么优缺点？",
+    "tags": ["虚拟DOM", "Diff算法", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71c0-9abf-580c2a063ea0",
+    "ref": "react-011",
+    "module": "React",
+    "difficulty": 1,
+    "title": "JSX 是什么？它是如何工作的？",
+    "tags": ["JSX", "React基础", "编译"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7397-8c8c-affe622d16aa",
+    "ref": "react-012",
+    "module": "React",
+    "difficulty": 1,
+    "title": "什么是 React 的 Props？如何进行 Props 类型验证？",
+    "tags": ["Props", "PropTypes", "TypeScript", "React基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ad6-bc9a-da28b4a8b884",
+    "ref": "react-013",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React Fiber 架构的原理和设计目标",
+    "tags": ["Fiber", "架构", "调度", "协调"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b09-8911-57aec1ef2ecf",
+    "ref": "react-014",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 的 Diff 算法原理",
+    "tags": ["Diff算法", "Reconciliation", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b6d-9a5c-51c25c68151e",
+    "ref": "react-015",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 18 的并发特性有哪些？",
+    "tags": ["React 18", "并发", "useTransition", "useDeferredValue"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75cf-9c96-198a4e2da4af",
+    "ref": "react-016",
+    "module": "React",
+    "difficulty": 2,
+    "title": "useReducer 的用法及与 useState 的区别",
+    "tags": ["useReducer", "状态管理", "Hooks"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7633-81fb-bd7ac923ec09",
+    "ref": "react-017",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中如何实现代码分割和懒加载？",
+    "tags": ["代码分割", "懒加载", "Suspense", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e0c-931d-51bab1d16878",
+    "ref": "react-018",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 的错误边界（Error Boundary）如何实现？",
+    "tags": ["错误边界", "ErrorBoundary", "异常处理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7595-94f1-dbfc89da74c1",
+    "ref": "react-019",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React Portal 是什么，有哪些使用场景？",
+    "tags": ["Portal", "Modal", "DOM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-781d-ad95-f8222dcb5702",
+    "ref": "react-020",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的自定义 Hook 如何设计？",
+    "tags": ["自定义Hook", "Hooks", "最佳实践"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-787e-bd72-8693bde7012a",
+    "ref": "react-021",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 Context 和 Redux 如何选择？",
+    "tags": ["Context", "Redux", "Zustand", "状态管理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ec5-9471-a2f0f4bc8713",
+    "ref": "react-022",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中如何进行性能优化？",
+    "tags": ["性能优化", "React.memo", "虚拟化", "代码分割"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7820-b78b-3b7dcfd3c783",
+    "ref": "react-023",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 Render Props 模式是什么？",
+    "tags": ["Render Props", "设计模式", "组件复用"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7213-82a0-51caf94a39fe",
+    "ref": "react-024",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的高阶组件（HOC）是什么？",
+    "tags": ["HOC", "高阶组件", "设计模式", "组件复用"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-787d-9b8c-01740b9fac0e",
+    "ref": "react-025",
+    "module": "React",
+    "difficulty": 2,
+    "title": "useLayoutEffect 和 useEffect 的区别",
+    "tags": ["useLayoutEffect", "useEffect", "DOM", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d9d-8c56-4936efbbee7a",
+    "ref": "react-026",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 forwardRef 是什么，如何使用？",
+    "tags": ["forwardRef", "ref", "useImperativeHandle", "Hooks"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7aae-a768-a6602728af29",
+    "ref": "react-027",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 Suspense 和数据获取",
+    "tags": ["Suspense", "懒加载", "数据获取", "React 18"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-79ee-820d-31cfb360e1a0",
+    "ref": "react-028",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的批处理（Batching）机制",
+    "tags": ["批处理", "性能优化", "React 18", "flushSync"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75bb-929e-612e1a33b646",
+    "ref": "react-029",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 服务端渲染（SSR）和客户端渲染（CSR）的区别",
+    "tags": ["SSR", "CSR", "Next.js", "Hydration"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7159-bf48-4aa9b555ede8",
+    "ref": "react-030",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中 useEffect 的常见陷阱和最佳实践",
+    "tags": ["useEffect", "陷阱", "闭包", "最佳实践"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ced-bc40-6ff7d879498e",
+    "ref": "react-031",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React Server Components（RSC）的原理和优势",
+    "tags": ["RSC", "Server Components", "Next.js", "App Router"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-73f3-b871-9701a6ecc7dc",
+    "ref": "react-032",
+    "module": "React",
+    "difficulty": 3,
+    "title": "深入理解 React 的调度机制（Scheduler）",
+    "tags": ["Scheduler", "调度", "时间分片", "优先级", "Fiber"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7d44-811e-2119b11b5597",
+    "ref": "react-033",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 18 的 startTransition 底层原理",
+    "tags": ["startTransition", "React 18", "并发", "优先级"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70fe-9d42-3c8d4e6c6154",
+    "ref": "react-034",
+    "module": "React",
+    "difficulty": 3,
+    "title": "实现一个高性能的虚拟列表（Virtual List）",
+    "tags": ["虚拟列表", "性能优化", "长列表"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7dbe-a5f7-295c2059a5a5",
+    "ref": "react-035",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 中如何实现状态机（State Machine）？",
+    "tags": ["状态机", "XState", "状态管理", "设计模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7436-ab75-59fcb4833c82",
+    "ref": "react-036",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 StrictMode 有什么作用？",
+    "tags": ["StrictMode", "开发工具", "最佳实践"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7119-853c-9df4a15b5033",
+    "ref": "react-037",
+    "module": "React",
+    "difficulty": 1,
+    "title": "什么是 React Fragment？为什么需要它？",
+    "tags": ["Fragment", "React基础", "DOM结构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c3c-a95c-b4a0c43b5999",
+    "ref": "react-038",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 Compound Component 模式",
+    "tags": ["Compound Component", "设计模式", "Context"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-701e-858d-680f0d570e5d",
+    "ref": "react-039",
+    "module": "React",
+    "difficulty": 2,
+    "title": "如何在 React 中处理表单验证？",
+    "tags": ["表单", "验证", "React Hook Form", "Zod"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b97-b8f4-a546a6e4c46d",
+    "ref": "react-040",
+    "module": "React",
+    "difficulty": 2,
+    "title": "Redux Toolkit 的使用和原理",
+    "tags": ["Redux", "RTK", "Redux Toolkit", "状态管理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77ac-a501-a6bff78688f0",
+    "ref": "react-041",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 中如何实现一个 Modal 组件（包含动画、焦点管理、可访问性）？",
+    "tags": ["Modal", "可访问性", "焦点管理", "Portal"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bc7-a654-acda15b47d17",
+    "ref": "react-042",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中条件渲染的几种方式",
+    "tags": ["条件渲染", "React基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7527-a625-bfa78f7ea5dc",
+    "ref": "react-043",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React Query（TanStack Query）的核心概念和使用",
+    "tags": ["React Query", "数据获取", "缓存"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7097-af68-01ac40fb5810",
+    "ref": "react-044",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中如何处理列表的增删改操作？",
+    "tags": ["列表", "不可变", "状态更新"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c6e-8812-35a0ea82a095",
+    "ref": "react-045",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 中如何实现一个完整的无限滚动（Infinite Scroll）？",
+    "tags": ["无限滚动", "IntersectionObserver", "性能优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73fa-9015-22ba00657b87",
+    "ref": "react-046",
+    "module": "React",
+    "difficulty": 2,
+    "title": "Zustand 的原理和与 Redux 的对比",
+    "tags": ["Zustand", "状态管理", "Redux"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fed-991b-4e5e2e70462c",
+    "ref": "react-047",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 useId Hook 有什么用途？",
+    "tags": ["useId", "React 18", "SSR", "可访问性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7596-aabc-baf987efabc8",
+    "ref": "react-048",
+    "module": "React",
+    "difficulty": 3,
+    "title": "如何在 React 中实现一个完整的拖拽（Drag and Drop）功能？",
+    "tags": ["拖拽", "DnD", "交互"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77a1-bdb5-ec60c97513f7",
+    "ref": "react-049",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 useSyncExternalStore 有什么用途？",
+    "tags": ["useSyncExternalStore", "React 18", "外部Store", "并发"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e44-b7e4-00798508ba17",
+    "ref": "react-050",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 中的 Reconciliation（协调）算法详解",
+    "tags": ["Reconciliation", "Fiber", "协调", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-71b8-b6c0-a6badbb08d74",
+    "ref": "react-051",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中 Zustand vs Jotai vs Recoil 的对比",
+    "tags": ["Zustand", "Jotai", "状态管理", "对比"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-716d-9280-71d5669fc264",
+    "ref": "react-052",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 中如何处理竞态条件（Race Condition）？",
+    "tags": ["竞态条件", "异步", "AbortController", "useEffect"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73fa-bb4f-02e214077d34",
+    "ref": "react-053",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 Portals 和 Dialog 可访问性实现",
+    "tags": ["可访问性", "Dialog", "ARIA", "Portal"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-768f-a816-63ac8c6e532d",
+    "ref": "react-054",
+    "module": "React",
+    "difficulty": 3,
+    "title": "micro-frontend 微前端中 React 应用如何集成？",
+    "tags": ["微前端", "Module Federation", "qiankun"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7fda-aa85-2cf1c5b4fcaa",
+    "ref": "react-055",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中如何实现主题切换（Dark Mode）？",
+    "tags": ["主题", "Dark Mode", "CSS变量", "Context"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f52-b252-5a9553e4c80b",
+    "ref": "react-056",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 的单向数据流是什么意思？",
+    "tags": ["单向数据流", "状态提升", "Props", "React基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e62-9178-fffcbc3010a0",
+    "ref": "react-057",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 useInsertionEffect 有什么用途？",
+    "tags": ["useInsertionEffect", "CSS-in-JS", "React 19"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7762-b105-a423298aa8d9",
+    "ref": "react-058",
+    "module": "React",
+    "difficulty": 3,
+    "title": "如何实现一个通用的 React 表格组件（支持排序、分页、筛选）？",
+    "tags": ["表格", "排序", "分页", "组件设计"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7cd7-b104-0d2b2da9f295",
+    "ref": "react-059",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中如何优化 Context 导致的性能问题？",
+    "tags": ["Context", "性能优化", "重渲染"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7294-8e03-322ed18fba24",
+    "ref": "react-060",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 useOptimistic 有什么用途？",
+    "tags": ["useOptimistic", "乐观更新", "React 19", "Action"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-720c-96a2-4ef7a1b06e96",
+    "ref": "react-061",
+    "module": "React",
+    "difficulty": 3,
+    "title": "React 渲染流程完整梳理（从 JSX 到屏幕）",
+    "tags": ["渲染流程", "Fiber", "Commit", "底层原理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f87-8ca1-2621bd1e3225",
+    "ref": "react-062",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中的事件系统和合成事件",
+    "tags": ["合成事件", "事件委托", "事件系统"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7693-b60f-4f77c126ed44",
+    "ref": "react-063",
+    "module": "React",
+    "difficulty": 2,
+    "title": "React 中的 Transition 和 Suspense 如何配合使用？",
+    "tags": ["useTransition", "Suspense", "并发", "React 18"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f5d-8c83-1055590b2f68",
+    "ref": "react-064",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中如何避免子组件的不必要重渲染？",
+    "tags": ["性能优化", "重渲染", "React.memo", "useCallback"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-776e-850c-408537128feb",
+    "ref": "react-065",
+    "module": "React",
+    "difficulty": 3,
+    "title": "详解 React Hooks 的实现原理（链表结构）",
+    "tags": ["Hooks原理", "链表", "Fiber", "底层实现"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08445-b215-7092-b294-affa10a46c82",
+    "ref": "ts-001",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "TypeScript 中有哪些基础类型？",
+    "tags": ["TypeScript", "类型", "基础"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76c0-be0e-70fb0c1d6e2d",
+    "ref": "ts-002",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "interface 和 type 有什么区别？",
+    "tags": ["TypeScript", "interface", "type", "区别"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7067-9ec1-78e856817856",
+    "ref": "ts-003",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "什么是泛型（Generics）？为什么需要泛型？",
+    "tags": ["TypeScript", "泛型", "Generic"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73b4-b529-039a1070983a",
+    "ref": "ts-004",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "TypeScript 中 enum（枚举）有哪些使用方式？有什么注意事项？",
+    "tags": ["TypeScript", "枚举", "enum"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7374-b1df-fb1b91e4be85",
+    "ref": "ts-005",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "TypeScript 中类型断言（Type Assertion）有哪些方式？",
+    "tags": ["TypeScript", "类型断言", "as", "非空断言"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-70ee-a96e-74159b05e787",
+    "ref": "ts-006",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 内置工具类型有哪些？分别有什么作用？",
+    "tags": ["TypeScript", "工具类型", "Partial", "Required", "Readonly", "Pick", "Omit"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b3b-9dca-9fa6949ac291",
+    "ref": "ts-007",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "什么是类型守卫（Type Guard）？有哪些实现方式？",
+    "tags": ["TypeScript", "类型守卫", "narrowing"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7550-a5e9-f5e1ffc15234",
+    "ref": "ts-008",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "什么是条件类型（Conditional Types）？infer 关键字有什么用？",
+    "tags": ["TypeScript", "条件类型", "infer"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72bf-baf9-0b04791a92ee",
+    "ref": "ts-009",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "什么是映射类型（Mapped Types）？keyof 和 typeof 有什么用？",
+    "tags": ["TypeScript", "映射类型", "keyof", "typeof"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b20-aee1-8c70a74ae637",
+    "ref": "ts-010",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 装饰器（Decorator）是什么？有哪些类型？",
+    "tags": ["TypeScript", "装饰器", "Decorator"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7507-9c8b-360fd5284676",
+    "ref": "ts-011",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "tsconfig.json 中有哪些重要配置项？",
+    "tags": ["TypeScript", "tsconfig", "配置"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73bb-bcec-f94253433cc6",
+    "ref": "ts-012",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 与 React 结合时，如何正确定义组件 Props 和常用类型？",
+    "tags": ["TypeScript", "React", "组件类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d76-99e5-d48586fb0e1d",
+    "ref": "ts-013",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 函数重载（Overload）是什么？如何使用？",
+    "tags": ["TypeScript", "函数重载", "overload"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75f0-9847-26c194d951d2",
+    "ref": "ts-014",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中 namespace 和 module 有什么区别？",
+    "tags": ["TypeScript", "命名空间", "模块", "namespace"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c2c-8103-3d726a967778",
+    "ref": "ts-015",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "什么是 .d.ts 声明文件？如何为第三方 JS 库编写类型声明？",
+    "tags": ["TypeScript", "声明文件", "d.ts", "类型声明"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7952-af09-b6f5c51dbd4e",
+    "ref": "ts-016",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "TypeScript 模板字面量类型（Template Literal Types）是什么？有什么实用场景？",
+    "tags": ["TypeScript", "高级类型", "模板字面量类型"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-7672-8c0a-b0fbdac01d05",
+    "ref": "ts-017",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "什么是 TypeScript 中的协变（Covariance）和逆变（Contravariance）？",
+    "tags": ["TypeScript", "协变", "逆变", "双变"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-79d4-a013-7cac1080fa0b",
+    "ref": "ts-018",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "如何实现 TypeScript 中的递归类型？写出 DeepPartial 和 DeepReadonly。",
+    "tags": ["TypeScript", "递归类型", "DeepPartial", "DeepReadonly"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7b1d-80ba-715eeec29f1d",
+    "ref": "ts-019",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 类中有哪些访问修饰符？abstract 抽象类有什么用？",
+    "tags": ["TypeScript", "类", "访问修饰符", "抽象类"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7166-9a37-82e26e64f323",
+    "ref": "ts-020",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中索引签名（Index Signature）和索引访问类型是什么？",
+    "tags": ["TypeScript", "索引签名", "索引访问"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-788e-bdf8-8ae05187041e",
+    "ref": "ts-021",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 联合类型（Union）和交叉类型（Intersection）的区别？",
+    "tags": ["TypeScript", "联合类型", "交叉类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f71-ad51-b5e1e2bdc01f",
+    "ref": "ts-022",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "实现 TypeScript 工具类型：Flatten、UnionToIntersection、TupleToUnion。",
+    "tags": ["TypeScript", "类型体操", "高级"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-76a7-ab34-c0f1b0475e47",
+    "ref": "ts-023",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中如何正确定义函数类型？什么是函数类型兼容性？",
+    "tags": ["TypeScript", "函数类型", "高阶函数"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7037-bf3f-36036ac33014",
+    "ref": "ts-024",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "TypeScript 的类型推断（Type Inference）是如何工作的？",
+    "tags": ["TypeScript", "类型推断", "自动推断"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-782f-baae-181b91f1b5a9",
+    "ref": "ts-025",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中如何扩展第三方模块的类型（模块扩展 Module Augmentation）？",
+    "tags": ["TypeScript", "namespace", "模块扩展", "augmentation"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f65-8be2-8333f99069f1",
+    "ref": "ts-026",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "如何用 TypeScript 实现一个类型安全的 EventEmitter？",
+    "tags": ["TypeScript", "泛型约束", "条件类型", "实战"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7689-8117-c9c5d4acadad",
+    "ref": "ts-027",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "如何用 TypeScript 泛型实现链式调用（Builder 模式）并保持类型安全？",
+    "tags": ["TypeScript", "高级类型", "Builder模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7be4-88cf-fc7abaef951e",
+    "ref": "ts-028",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "如何用 TypeScript 实现类型安全的错误处理（Result/Either 类型）？",
+    "tags": ["TypeScript", "错误处理", "Result类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-775b-b1ee-42ddf26bfe1b",
+    "ref": "ts-029",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "TypeScript 项目中有哪些常见的类型检查性能问题？如何优化？",
+    "tags": ["TypeScript", "性能", "类型检查优化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c5c-9161-52f27b84a616",
+    "ref": "ts-030",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "如何用 TypeScript 泛型设计一个类型安全的 API 请求封装？",
+    "tags": ["TypeScript", "泛型", "API设计"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f70-8f1f-9f1c9ce6adab",
+    "ref": "ts-031",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中如何实现一个类型安全的依赖注入容器？",
+    "tags": ["TypeScript", "泛型", "工厂函数"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ad1-9973-44fd8e96f1ef",
+    "ref": "ts-032",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 类型只在编译时有效，如何在运行时验证数据类型？",
+    "tags": ["TypeScript", "Zod", "运行时类型验证"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7207-8def-73ab9b01b169",
+    "ref": "ts-033",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "TypeScript 中可选链（?.）和空值合并（??）操作符有什么用？",
+    "tags": ["TypeScript", "可选链", "空值合并"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-730c-81fd-1b04955ddd4f",
+    "ref": "ts-034",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中如何用接口和抽象类实现多态？",
+    "tags": ["TypeScript", "抽象类", "多态", "设计模式"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7007-87aa-50947eb2e3f3",
+    "ref": "ts-035",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 可辨识联合（Discriminated Union）的最佳实践是什么？",
+    "tags": ["TypeScript", "类型收窄", "discriminated union"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7153-b17f-97fe7547b0e6",
+    "ref": "ts-036",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "实现 TypeScript 工具类型 Permutation（排列组合），将联合类型转为所有排列的元组。",
+    "tags": ["TypeScript", "类型编程", "Permutation"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-743d-895d-202a6bfe42d4",
+    "ref": "ts-037",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 如何为柯里化（Currying）函数提供类型支持？",
+    "tags": ["TypeScript", "泛型", "柯里化"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75b2-afd7-48ec7fdc5421",
+    "ref": "ts-038",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中 Awaited、NoInfer 等较新的工具类型是什么？",
+    "tags": ["TypeScript", "工具类型", "实战"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dfa-87eb-82e2abf6616d",
+    "ref": "ts-039",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "TypeScript 的类型系统是结构类型（Structural Typing）还是名义类型（Nominal Typing）？",
+    "tags": ["TypeScript", "类型兼容", "结构类型"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-773b-8491-047a133de3fb",
+    "ref": "ts-040",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中如何处理 ESM 和 CommonJS 模块互操作？",
+    "tags": ["TypeScript", "模块", "ESM", "CommonJS"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f6d-aeb8-b188d22fdc7a",
+    "ref": "ts-041",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中如何实现一个类型安全的状态机（State Machine）？",
+    "tags": ["TypeScript", "泛型", "类型推断", "实战"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7271-bfd0-2b28decf5de3",
+    "ref": "ts-042",
+    "module": "TypeScript",
+    "difficulty": 1,
+    "title": "为什么有人推荐用 const 对象替代 TypeScript enum？",
+    "tags": ["TypeScript", "枚举替代", "const对象"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f28-be9d-ee243904f4ed",
+    "ref": "ts-043",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "实现 TypeScript 中的 DeepPick 工具类型，支持点路径访问。",
+    "tags": ["TypeScript", "泛型", "条件类型", "实战"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74b0-b65f-26a6394a7002",
+    "ref": "ts-044",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "如何用 TypeScript 实现一个类型安全的表单（Form）系统？",
+    "tags": ["TypeScript", "类型安全", "表单验证"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7eac-8f97-dcb6f35d1edb",
+    "ref": "ts-045",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript monorepo 项目中如何配置类型共享和项目引用（Project References）？",
+    "tags": ["TypeScript", "工程化", "配置", "monorepo"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7413-84e5-23d42bcb3fc0",
+    "ref": "ts-046",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "如何对 TypeScript 类型进行单元测试？",
+    "tags": ["TypeScript", "类型测试", "expect-type"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ad5-8e00-53349e392717",
+    "ref": "ts-047",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "如何用 TypeScript 实现类型安全的路由系统（类似 TanStack Router）？",
+    "tags": ["TypeScript", "类型安全路由", "实战"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7cf2-82fd-5f4661fb569f",
+    "ref": "ts-048",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中 any、unknown、never 三者的区别是什么？",
+    "tags": ["TypeScript", "类型", "any vs unknown vs never"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bab-a58d-57dd5c056803",
+    "ref": "ts-049",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "如何为 React 高阶组件（HOC）编写正确的 TypeScript 类型？",
+    "tags": ["TypeScript", "泛型", "高阶组件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7df5-a70a-255e5d711915",
+    "ref": "ts-050",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "TypeScript 中如何用类型系统解析字符串（如解析 URL 查询参数类型）？",
+    "tags": ["TypeScript", "类型编程", "StringParser"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-7a5a-8351-bd0e888aa632",
+    "ref": "ts-051",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 中有哪些常用的实战技巧和最佳实践？",
+    "tags": ["TypeScript", "性能", "类型检查", "实战技巧"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dc9-93cc-0de268ffd305",
+    "ref": "ts-052",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "TypeScript 4.0 起 catch 中的 error 变为 unknown，如何正确处理？",
+    "tags": ["TypeScript", "错误类型", "unknown", "catch"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-778c-ae12-cdad80af5200",
+    "ref": "ts-053",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "实现 TypeScript 工具类型：StringToUnion、ReplaceAll、CamelToSnake。",
+    "tags": ["TypeScript", "类型体操", "高级"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-77d7-9c4e-ccab1dc408ec",
+    "ref": "ts-054",
+    "module": "TypeScript",
+    "difficulty": 2,
+    "title": "如何用 TypeScript 为 JavaScript Proxy 提供类型安全的封装？",
+    "tags": ["TypeScript", "泛型", "实战", "Proxy"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7150-b962-95b8bec139b4",
+    "ref": "ts-055",
+    "module": "TypeScript",
+    "difficulty": 3,
+    "title": "TypeScript 类型系统是图灵完备的——用类型实现一个简单的四则运算（加法）。",
+    "tags": ["TypeScript", "类型系统", "图灵完备", "有趣"],
+    "source": "字节跳动"
+  },
+  {
+    "id": "01a08445-b215-7d56-bc24-bf999ac0b9d8",
+    "ref": "vue-001",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 3 应用是如何创建和挂载的？`createApp` 做了什么？",
+    "tags": ["Vue", "入门", "createApp"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7368-b2ad-3b44a82d2420",
+    "ref": "vue-002",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 模板语法和常用指令有哪些？`v-bind`、`v-on`、`v-if`、`v-for` 分别解决什么问题？",
+    "tags": ["模板语法", "指令", "数据绑定"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d82-9b18-aaa8f9f9af61",
+    "ref": "vue-003",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "`ref` 和 `reactive` 有什么区别？什么时候用哪个？",
+    "tags": ["响应式", "ref", "reactive"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-700e-88bc-f95b48d8835d",
+    "ref": "vue-004",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "`computed`、`watch` 和 `watchEffect` 的区别是什么？",
+    "tags": ["computed", "watch", "watchEffect"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7741-9157-128042ea2718",
+    "ref": "vue-005",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "`v-if` 和 `v-show` 有什么区别？如何选择？",
+    "tags": ["条件渲染", "v-if", "v-show"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e97-82d4-407db50daa63",
+    "ref": "vue-006",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "`v-for` 中 `key` 的作用是什么？为什么不推荐用数组下标作为 key？",
+    "tags": ["列表渲染", "key", "diff"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7dd7-8320-b3f6832f4977",
+    "ref": "vue-007",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 中如何绑定 class 和 style？对象写法和数组写法有什么使用场景？",
+    "tags": ["class", "style", "绑定"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c04-a3f2-39639164410f",
+    "ref": "vue-008",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 表单中的 `v-model` 是如何工作的？在不同表单控件上有什么差异？",
+    "tags": ["v-model", "表单", "双向绑定"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77e5-a266-de86a99b9c8a",
+    "ref": "vue-009",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 事件绑定有哪些常用修饰符？为什么推荐使用修饰符而不是在方法里写 DOM 细节？",
+    "tags": ["事件处理", "修饰符", "模板"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73fa-8fee-de45177a3f7b",
+    "ref": "vue-010",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 3 常用生命周期有哪些？Composition API 中如何使用？",
+    "tags": ["生命周期", "Composition API", "Hooks"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-777a-a663-96cd2df67396",
+    "ref": "vue-011",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 组件中 `props` 和 `emit` 的用法和注意事项是什么？",
+    "tags": ["props", "emits", "组件通信"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ebf-b459-7aa10a1db652",
+    "ref": "vue-012",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 插槽有哪些类型？默认插槽、具名插槽和作用域插槽分别解决什么问题？",
+    "tags": ["slot", "插槽", "组件封装"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7028-9033-80f669b5581e",
+    "ref": "vue-013",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "`provide` / `inject` 的作用是什么？适合哪些场景？",
+    "tags": ["provide", "inject", "依赖注入"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77b7-95d8-5ad4cb91d774",
+    "ref": "vue-014",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 组件通信方式有哪些？如何按场景选择？",
+    "tags": ["组件通信", "状态管理", "设计"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7cb0-a47a-86067204b115",
+    "ref": "vue-015",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 动态组件和异步组件如何使用？分别适合什么场景？",
+    "tags": ["动态组件", "异步组件", "组件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7427-b3f5-3da7cfe68263",
+    "ref": "vue-016",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 的 `Teleport` 是什么？常见应用场景有哪些？",
+    "tags": ["Teleport", "弹窗", "DOM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e92-93f0-4c029a256b53",
+    "ref": "vue-017",
+    "module": "Vue",
+    "difficulty": 1,
+    "title": "Vue 中 `Transition` 和 `TransitionGroup` 有什么用途？如何实现进入和离开动画？",
+    "tags": ["Transition", "动画", "交互"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7c91-a8d5-ed5643dc9640",
+    "ref": "vue-018",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Composition API 和 Options API 有什么区别？真实项目中如何选择？",
+    "tags": ["Composition API", "Options API", "代码组织"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-736f-ae18-0ad6fa6d4ff8",
+    "ref": "vue-019",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "`<script setup>` 有什么特点？`defineProps`、`defineEmits`、`defineExpose`、`defineModel` 分别做什么？",
+    "tags": ["script setup", "宏", "TypeScript"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7687-87c1-3abb10374d5f",
+    "ref": "vue-020",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 3 响应式有哪些常见限制？为什么解构 `reactive` 对象会丢失响应式？",
+    "tags": ["响应式", "reactive", "toRefs"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74ca-b9df-6662434556aa",
+    "ref": "vue-021",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "`computed` 和 methods 的区别是什么？`computed` 为什么有缓存？",
+    "tags": ["computed", "缓存", "派生状态"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7345-9b6b-6b73b5285901",
+    "ref": "vue-022",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "`watch` 的 `immediate`、`deep`、`flush` 和清理函数分别有什么用？",
+    "tags": ["watch", "副作用", "flush"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e0c-bd8d-079ca6f60dc1",
+    "ref": "vue-023",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 中 `nextTick` 的作用是什么？为什么修改状态后不能立刻拿到最新 DOM？",
+    "tags": ["nextTick", "DOM更新", "调度"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7239-b0b5-2f50c58bf95c",
+    "ref": "vue-024",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 从模板到页面渲染经历了哪些阶段？",
+    "tags": ["渲染流程", "虚拟DOM", "调度"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7733-81a1-5fc5b7768b8d",
+    "ref": "vue-025",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 3 的 Diff 大致如何工作？列表更新为什么需要稳定 key？",
+    "tags": ["diff", "虚拟DOM", "key"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7a54-8a5d-5950184717a0",
+    "ref": "vue-026",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "组件上的 `v-model` 是如何实现的？多 `v-model` 和 `defineModel` 怎么用？",
+    "tags": ["v-model", "defineModel", "组件设计"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-727b-a19c-ce75b0adc67e",
+    "ref": "vue-027",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 中 fallthrough attributes 是什么？`inheritAttrs` 和 `$attrs` 有什么用？",
+    "tags": ["emits", "attrs", "组件封装"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7fb2-ab8f-da1fa5d885de",
+    "ref": "vue-028",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "作用域插槽在表格组件中如何使用？有哪些性能注意点？",
+    "tags": ["作用域插槽", "性能", "组件设计"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7d1d-9e52-e379cdadcced",
+    "ref": "vue-029",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 自定义指令适合解决什么问题？如何实现一个点击外部关闭指令？",
+    "tags": ["自定义指令", "DOM", "插件"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7116-b412-c075319d2230",
+    "ref": "vue-030",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "如何设计一个好的 Vue composable？以 `useRequest` 为例说明。",
+    "tags": ["composable", "逻辑复用", "Composition API"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7688-ba44-0c893acd1a65",
+    "ref": "vue-031",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Pinia 的核心概念是什么？如何定义和使用一个 store？",
+    "tags": ["Pinia", "状态管理", "Store"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ab9-b50c-496a6b21d94a",
+    "ref": "vue-032",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Pinia 和 Vuex 有什么区别？为什么 Vue 3 项目通常更推荐 Pinia？",
+    "tags": ["Pinia", "Vuex", "状态管理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-700e-ae54-d0b0c0761c46",
+    "ref": "vue-033",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue Router 路由守卫有哪些？如何实现登录鉴权？",
+    "tags": ["Vue Router", "路由守卫", "权限"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7823-80ad-2eddad6117aa",
+    "ref": "vue-034",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "路由 params、query 和 hash 有什么区别？同一路由参数变化时组件为什么可能不会重新创建？",
+    "tags": ["Vue Router", "params", "query"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7383-aab1-0b2345906271",
+    "ref": "vue-035",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "`KeepAlive` 的作用是什么？`include`、`exclude`、`max` 和生命周期如何使用？",
+    "tags": ["KeepAlive", "缓存", "生命周期"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75a6-8862-068214e19da1",
+    "ref": "vue-036",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 异步组件和 `Suspense` 如何配合？适合哪些加载场景？",
+    "tags": ["异步组件", "Suspense", "加载状态"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7253-a231-ff4b511c5e3e",
+    "ref": "vue-037",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 项目如何做错误处理？`onErrorCaptured` 和 `app.config.errorHandler` 分别适合什么？",
+    "tags": ["错误处理", "ErrorCaptured", "稳定性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-77ea-b18c-bc0e47de88dd",
+    "ref": "vue-038",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 项目常见性能优化手段有哪些？",
+    "tags": ["性能优化", "Vue", "渲染"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75d1-994b-d59ffeafcc5e",
+    "ref": "vue-039",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "在 Vue 中如何实现一个高性能虚拟列表？核心思路是什么？",
+    "tags": ["虚拟列表", "大数据", "性能"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7ffd-ba14-4bf3807bc4d8",
+    "ref": "vue-040",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 中如何设计一个可维护的表单校验方案？",
+    "tags": ["表单", "校验", "架构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-713e-96e9-a73129640f0e",
+    "ref": "vue-041",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 中 CSR、SSR、SSG 和 Hydration 分别是什么？如何选择？",
+    "tags": ["SSR", "Hydration", "Nuxt"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-75cb-8094-073bc8eb3159",
+    "ref": "vue-042",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Nuxt 解决了 Vue 项目中的哪些问题？它和纯 Vue SPA 的区别是什么？",
+    "tags": ["Nuxt", "服务端渲染", "元框架"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7758-a846-3976c8031042",
+    "ref": "vue-043",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 3 与 TypeScript 结合时，如何给 props、emits、ref 和模板引用写类型？",
+    "tags": ["TypeScript", "props", "emits"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-76af-868b-968630b048f5",
+    "ref": "vue-044",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 中 template ref 如何使用？父组件如何调用子组件方法？",
+    "tags": ["template ref", "defineExpose", "DOM"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7190-aabf-2e858c7db2b7",
+    "ref": "vue-045",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "如何用 TypeScript 类型化 `provide` / `inject`？为什么推荐使用 `InjectionKey`？",
+    "tags": ["provide", "inject", "TypeScript"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-73c5-a37e-cf669658e93a",
+    "ref": "vue-046",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 项目如何防御 XSS？`v-html` 有什么风险？",
+    "tags": ["安全", "XSS", "模板"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7f31-9217-e171b2dfbb72",
+    "ref": "vue-047",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "如何设计一个 Vue 组件库中的 Button 或 Modal？需要考虑哪些 API 和工程细节？",
+    "tags": ["组件库", "设计", "可访问性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7bda-8dc3-3c5b0b3568d2",
+    "ref": "vue-048",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 组件和 composable 如何测试？常用测试策略是什么？",
+    "tags": ["测试", "Vitest", "Vue Test Utils"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7077-8e7a-659991479fc8",
+    "ref": "vue-049",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 项目中如何封装 API 请求层？如何处理 loading、错误、取消和竞态？",
+    "tags": ["API封装", "请求", "状态管理"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7744-a574-d7e3a4c28a4e",
+    "ref": "vue-050",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 后台系统如何实现权限控制？路由权限和按钮权限分别怎么做？",
+    "tags": ["权限", "RBAC", "路由"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7958-9225-71a8cac42991",
+    "ref": "vue-051",
+    "module": "Vue",
+    "difficulty": 2,
+    "title": "Vue 项目如何实现国际化和主题切换？",
+    "tags": ["国际化", "主题", "工程实践"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7e71-981b-075f57e4a2ed",
+    "ref": "vue-052",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "微前端中 Vue 应用如何接入？需要处理哪些生命周期、路由和样式问题？",
+    "tags": ["微前端", "Vue", "架构"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-771f-862c-7aca22f49382",
+    "ref": "vue-053",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue 3 响应式系统底层原理是什么？`track` 和 `trigger` 如何工作？",
+    "tags": ["响应式原理", "Proxy", "effect"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-7870-b24f-49f7fb7af5c4",
+    "ref": "vue-054",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue 的更新调度器如何避免重复渲染？`queueJob` 和 `nextTick` 的关系是什么？",
+    "tags": ["调度器", "更新队列", "nextTick"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-7f83-891e-16b683205620",
+    "ref": "vue-055",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue SFC 从 `.vue` 文件到可执行代码大致经历了哪些编译步骤？",
+    "tags": ["编译器", "SFC", "AST"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-7a78-9fbd-b9bca94c050e",
+    "ref": "vue-056",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue 3 的 PatchFlag 和 Block Tree 是什么？它们如何提升更新性能？",
+    "tags": ["PatchFlag", "Block Tree", "编译优化"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-7338-ba74-5cc2b75958b1",
+    "ref": "vue-057",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue SFC 的 scoped CSS 原理是什么？`:deep`、`:slotted`、`:global` 分别解决什么问题？",
+    "tags": ["Scoped CSS", "样式隔离", "SFC"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-70d7-9849-b7ce36080669",
+    "ref": "vue-058",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue SSR 中 hydration mismatch 常见原因有哪些？如何排查和修复？",
+    "tags": ["SSR", "Hydration", "排错"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-7143-96e2-5f5b2788f3b5",
+    "ref": "vue-059",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Pinia 插件如何工作？如何设计一个状态持久化插件？",
+    "tags": ["Pinia", "插件", "持久化"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-7ebb-8475-fd66508412e4",
+    "ref": "vue-060",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue Router 的 history 模式和 matcher 大致如何工作？`createWebHistory` 和 `createWebHashHistory` 如何选择？",
+    "tags": ["Vue Router", "History", "Matcher"],
+    "source": "深入"
+  },
+  {
+    "id": "01a08445-b215-76b2-9251-b1c32d922016",
+    "ref": "vue-061",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "如何在 Vue 中实现一个完整 Modal 组件？需要考虑哪些可访问性和边界问题？",
+    "tags": ["Modal", "Teleport", "可访问性"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-747f-ba8b-f282f7f43e2a",
+    "ref": "vue-062",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue + Vite 项目如何做构建优化和产物分析？",
+    "tags": ["Vite", "构建优化", "Vue"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-7665-851d-cbfb9897b251",
+    "ref": "vue-063",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue 项目中常见内存泄漏场景有哪些？如何排查和避免？",
+    "tags": ["内存泄漏", "性能", "生命周期"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-72fc-a220-2c66a0eb11f3",
+    "ref": "vue-064",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "Vue 2 迁移到 Vue 3 需要重点关注哪些变化？",
+    "tags": ["Vue2迁移", "Vue3", "兼容"],
+    "source": "高频"
+  },
+  {
+    "id": "01a08445-b215-74d8-9413-02da92ec077d",
+    "ref": "vue-065",
+    "module": "Vue",
+    "difficulty": 3,
+    "title": "手写一个简化版 Vue 响应式系统，需要实现哪些核心能力？",
+    "tags": ["手写响应式", "源码", "effect"],
+    "source": "字节"
+  },
+  {
+    "id": "01a08948-5445-7a0d-b260-b8fb0eb2f705",
+    "ref": "react-066",
+    "module": "React",
+    "difficulty": 1,
+    "title": "React 中 Hook 的使用规则",
+    "tags": ["Hooks"],
+    "source": "高频"
+  }
+]
