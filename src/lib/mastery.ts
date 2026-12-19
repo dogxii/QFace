@@ -8,7 +8,7 @@ const masteryKey = 'qface:mastery:v2'
 export const masteryChangedEvent = 'qface:mastery-changed'
 
 function isBrowser() {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
+  return typeof window !== 'undefined'
 }
 
 function emitMasteryChanged() {
@@ -29,8 +29,12 @@ export function readMastery() {
 export function persistMastery(next: MasteryMap) {
   if (!isBrowser()) return
 
-  localStorage.setItem(masteryKey, JSON.stringify(next))
-  emitMasteryChanged()
+  try {
+    localStorage.setItem(masteryKey, JSON.stringify(next))
+    emitMasteryChanged()
+  } catch {
+    // Keep the in-memory choice if browser storage is disabled.
+  }
 }
 
 export function useMastery() {
@@ -53,8 +57,10 @@ export function useMastery() {
   useEffect(() => {
     if (!user) return
 
+    let active = true
     getRemoteNotes()
       .then((payload) => {
+        if (!active) return
         const remoteMastery = Object.fromEntries(
           payload.notes
             .filter((note) => note.mastery > 0)
@@ -68,16 +74,22 @@ export function useMastery() {
         })
       })
       .catch(() => undefined)
+    return () => {
+      active = false
+    }
   }, [user])
 
   const setMastery = useCallback(
     (sourceId: string, value: number) => {
+      if (user)
+        void saveRemoteNote({ sourceId, mastery: value, expectedUserId: user.id }).catch(
+          () => undefined,
+        )
       setMasteryMap((current) => {
         const next = { ...current }
         if (value) next[sourceId] = value
         else delete next[sourceId]
         persistMastery(next)
-        if (user) saveRemoteNote({ sourceId, mastery: value }).catch(() => undefined)
         return next
       })
     },

@@ -1,6 +1,7 @@
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { questionText } from '@/lib/questions'
 
 interface ModuleQuestion {
   id: string
@@ -102,7 +103,7 @@ export function QuestionModuleDrawer({
                     key={question.id}
                   >
                     <span>{String(index + 1).padStart(2, '0')}</span>
-                    <strong>{question.title}</strong>
+                    <strong>{questionText(question.title).heading}</strong>
                   </Link>
                 )
               })}
@@ -111,6 +112,36 @@ export function QuestionModuleDrawer({
         </div>
       ) : null}
     </>
+  )
+}
+
+export function ReturnToList({
+  listSearch,
+  children,
+}: {
+  listSearch: { category: string; module: string }
+  children?: ReactNode
+}) {
+  const origin = useRouterState({ select: (state) => state.location.state.qfaceList })
+  const label = children ?? '返回'
+  if (origin?.to === '/profile')
+    return (
+      <Link className="question-step-link" to="/profile" search={origin.search}>
+        {label}我的
+      </Link>
+    )
+  if (origin?.to === '/notes')
+    return (
+      <Link className="question-step-link" to="/notes">
+        {label}笔记
+      </Link>
+    )
+  const search = origin?.search ?? { ...listSearch, view: 'bank' as const }
+  return (
+    <Link className="question-step-link" to="/" search={search}>
+      {label}
+      {search.view === 'bank' ? '题库' : '精选'}
+    </Link>
   )
 }
 
@@ -124,6 +155,7 @@ export function QuestionStepNav({
   listSearch: { category: string; module: string }
 }) {
   const navigate = useNavigate()
+  const qfaceList = useRouterState({ select: (state) => state.location.state.qfaceList })
   const previousHref = previous ? questionHref(previous.slug) : undefined
   const nextHref = next ? questionHref(next.slug) : undefined
   const previousSlug = previous?.slug
@@ -131,7 +163,11 @@ export function QuestionStepNav({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (document.body.dataset.moduleDrawerOpen === 'true') return
+      if (
+        document.body.dataset.moduleDrawerOpen === 'true' ||
+        document.querySelector('dialog[open], [aria-modal="true"], .answer-editor--fullscreen')
+      )
+        return
       if (
         event.defaultPrevented ||
         event.metaKey ||
@@ -145,17 +181,18 @@ export function QuestionStepNav({
 
       if (event.key === 'ArrowLeft' && previousHref) {
         event.preventDefault()
-        if (previousSlug) navigate({ to: '/q/$slug', params: { slug: previousSlug } })
+        if (previousSlug)
+          navigate({ to: '/q/$slug', state: { qfaceList }, params: { slug: previousSlug } })
       }
       if (event.key === 'ArrowRight' && nextHref) {
         event.preventDefault()
-        if (nextSlug) navigate({ to: '/q/$slug', params: { slug: nextSlug } })
+        if (nextSlug) navigate({ to: '/q/$slug', state: { qfaceList }, params: { slug: nextSlug } })
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [navigate, nextHref, nextSlug, previousHref, previousSlug])
+  }, [navigate, qfaceList, nextHref, nextSlug, previousHref, previousSlug])
 
   return (
     <nav className="question-step-nav" aria-label="题目切换">
@@ -164,6 +201,7 @@ export function QuestionStepNav({
           className="question-step-link question-step-link--previous"
           to="/q/$slug"
           params={{ slug: previous.slug }}
+          state={{ qfaceList }}
           aria-keyshortcuts="ArrowLeft"
         >
           <ChevronLeft size={13} strokeWidth={1.9} aria-hidden="true" />
@@ -176,15 +214,14 @@ export function QuestionStepNav({
         </span>
       )}
 
-      <Link className="question-step-link" to="/" search={listSearch}>
-        返回列表
-      </Link>
+      <ReturnToList listSearch={listSearch} />
 
       {next ? (
         <Link
           className="question-step-link question-step-link--next"
           to="/q/$slug"
           params={{ slug: next.slug }}
+          state={{ qfaceList }}
           aria-keyshortcuts="ArrowRight"
         >
           下一题

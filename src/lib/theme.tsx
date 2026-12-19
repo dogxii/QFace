@@ -66,7 +66,7 @@ function applyTheme(preference: ThemePreference) {
     root.dataset.themePreference = preference
     root.style.colorScheme = resolvedTheme
 
-    const themeColor = resolvedTheme === 'dark' ? '#101218' : '#ffffff'
+    const themeColor = resolvedTheme === 'dark' ? '#101218' : '#fcfbf8'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor)
   }
 

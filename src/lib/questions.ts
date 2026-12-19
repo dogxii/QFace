@@ -93,10 +93,29 @@ export function filterQuestions(filters: QuestionFilters) {
     if (filters.difficulty && question.difficulty !== filters.difficulty) return false
     if (!normalizedQuery) return true
 
-    const searchable = [question.title, question.category, question.module, ...question.tags]
+    const searchable = [
+      question.ref,
+      question.slug,
+      ...(question.aliases ?? []),
+      question.title,
+      question.title.replaceAll('`', ''),
+      question.category,
+      question.module,
+      moduleLabel(question.module),
+      ...question.tags,
+    ]
       .join('\n')
       .toLocaleLowerCase('zh-CN')
 
     return searchable.includes(normalizedQuery)
   })
+}
+
+export function moduleLabel(value: string) {
+  return value.replace(/([A-Za-z])(?=[\u4e00-\u9fff])/g, '$1 ')
+}
+
+export function questionText(title: string) {
+  const match = title.match(/^([\s\S]*?)\n\n```[a-zA-Z0-9_+-]*\n([\s\S]*?)\n```$/)
+  return { heading: match?.[1] ?? title, code: match?.[2] }
 }

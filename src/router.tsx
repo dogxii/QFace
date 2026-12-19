@@ -6,8 +6,9 @@ import { EditExperiencePage, NewExperiencePage } from '@/pages/experience-edit-p
 import { ExperiencesPage, type ExperiencesSearch } from '@/pages/experiences-page'
 import { HomePage, type HomeSearch } from '@/pages/home-page'
 import { NotesPage } from '@/pages/notes-page'
-import { ProfilePage } from '@/pages/profile-page'
+import { ProfilePage, type ProfileSearch } from '@/pages/profile-page'
 import { QuestionPage } from '@/pages/question-page'
+import { categories, type QuestionCategory } from '@/types/question'
 
 function parseString(value: unknown) {
   return typeof value === 'string' ? value.trim() : undefined
@@ -41,7 +42,16 @@ function parseHomeSearch(search: Record<string, unknown>): HomeSearch {
   if (search.resetFilters === '1' || search.resetFilters === true) next.resetFilters = true
   if (search.remember === '1' || search.remember === true) next.remember = true
 
+  if (search.view === 'bank' || Object.keys(next).length) next.view = 'bank'
+  else if (categories.includes(search.topic as QuestionCategory))
+    next.topic = search.topic as QuestionCategory
+
   return next
+}
+
+function parseProfileSearch(search: Record<string, unknown>): ProfileSearch {
+  const tab = search.tab
+  return tab === 'drafts' || tab === 'favorites' || tab === 'replies' ? { tab } : {}
 }
 
 function parseExperiencesSearch(search: Record<string, unknown>): ExperiencesSearch {
@@ -92,6 +102,7 @@ export const notesRoute = createRoute({
 export const profileRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/profile',
+  validateSearch: parseProfileSearch,
   component: ProfilePage,
 })
 
@@ -133,5 +144,16 @@ export const router = createRouter({
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
+  }
+}
+
+// Origin belongs to this history entry, not to a shared question URL.
+declare module '@tanstack/history' {
+  interface HistoryState {
+    qfaceList?:
+      | { to: '/'; search: HomeSearch }
+      | { to: '/profile'; search: ProfileSearch }
+      | { to: '/notes' }
+    qfaceWrite?: boolean
   }
 }

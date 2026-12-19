@@ -60,28 +60,38 @@ export default function MarkdownEditor({
   onChange,
   placeholder,
   editorRef,
+  label,
   tone = 'dark',
 }: {
   value: string
   onChange: (value: string) => void
   placeholder: string
   editorRef: RefObject<ReactCodeMirrorRef | null>
+  label?: string
   tone?: MarkdownEditorTone
 }) {
-  const extensions = useMemo(() => [markdown({ codeLanguages }), EditorView.lineWrapping], [])
+  const extensions = useMemo(
+    () => [
+      markdown({ codeLanguages }),
+      EditorView.lineWrapping,
+      EditorView.contentAttributes.of({ 'aria-label': label ?? placeholder }),
+    ],
+    [label, placeholder],
+  )
   const theme = tone === 'light' ? githubLight : githubDark
 
   return (
     <CodeMirror
       ref={editorRef}
       value={value}
-      onChange={onChange}
+      onChange={(text) => onChange(text)}
       placeholder={placeholder}
       theme={theme}
       extensions={extensions}
       basicSetup={{
         foldGutter: false,
-        highlightActiveLine: true,
+        lineNumbers: !label,
+        highlightActiveLine: !label,
       }}
       className={`markdown-code-editor markdown-code-editor--${tone}`}
     />

@@ -57,7 +57,7 @@ export function NewExperiencePage() {
   )
   const [saving, setSaving] = useState<ExperienceSubmitAction | null>(null)
   const [error, setError] = useState('')
-  const canWrite = Boolean(user || import.meta.env.DEV)
+  const canWrite = Boolean(user)
 
   useEffect(() => {
     document.title = '写面经 · QFace'

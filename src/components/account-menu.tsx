@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Avatar } from '@/components/avatar'
 import { githubLoginUrl, saveRemoteNote } from '@/lib/community-api'
 import { downloadTextFile, exportDate } from '@/lib/download'
 import { getExperiences } from '@/lib/experiences-api'
@@ -19,7 +20,7 @@ import {
   exportNotesAsJson,
   importNotesPayload,
   notesChangedEvent,
-  readLocalNotes,
+  visibleNotes,
 } from '@/lib/local-notes'
 import { useMastery } from '@/lib/mastery'
 import { allQuestions, getModules } from '@/lib/questions'
@@ -98,7 +99,7 @@ export function AccountMenu() {
   const { masteryMap } = useMastery()
   const [open, setOpen] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
-  const [localNotes, setLocalNotes] = useState(() => readLocalNotes())
+  const [localNotes, setLocalNotes] = useState(() => visibleNotes(user?.id))
   const [bookmarkCount, setBookmarkCount] = useState(() => getLocalBookmarkCount())
   const [experienceCount, setExperienceCount] = useState(0)
   const [progressScope, setProgressScope] = useState<AccountProgressScope>(() =>
@@ -107,7 +108,7 @@ export function AccountMenu() {
 
   useEffect(() => {
     const updateLocalStats = () => {
-      setLocalNotes(readLocalNotes())
+      setLocalNotes(visibleNotes(user?.id))
       setBookmarkCount(getLocalBookmarkCount())
     }
 
@@ -121,7 +122,7 @@ export function AccountMenu() {
       window.removeEventListener(bookmarksChangedEvent, updateLocalStats)
       window.removeEventListener('storage', updateLocalStats)
     }
-  }, [])
+  }, [user?.id])
 
   useEffect(() => {
     if (!open) setThemeOpen(false)
@@ -130,7 +131,7 @@ export function AccountMenu() {
   useEffect(() => {
     if (!open) return
 
-    if (!user && !import.meta.env.DEV) {
+    if (!user) {
       setExperienceCount(0)
       return
     }
@@ -244,13 +245,14 @@ export function AccountMenu() {
     if (!file) return
 
     try {
-      const imported = importNotesPayload(await file.text())
+      const notes = importNotesPayload(await file.text(), user?.id)
+      const imported = notes.length
       if (user && imported) {
-        const notes = Object.values(readLocalNotes())
         await Promise.all(
           notes.flatMap((note) => [
             note.answerContent.trim()
               ? saveRemoteNote({
+                  expectedUserId: user.id,
                   sourceId: note.sourceId,
                   kind: 'answer',
                   content: note.answerContent,
@@ -258,6 +260,7 @@ export function AccountMenu() {
               : undefined,
             note.explainContent.trim()
               ? saveRemoteNote({
+                  expectedUserId: user.id,
                   sourceId: note.sourceId,
                   kind: 'explain',
                   content: note.explainContent,
@@ -269,8 +272,12 @@ export function AccountMenu() {
       }
       window.alert(imported ? `已导入 ${imported} 条笔记` : '没有可导入的笔记')
       setOpen(false)
-    } catch {
-      window.alert('导入失败，请选择 QFace 导出的 JSON 文件')
+    } catch (error) {
+      window.alert(
+        error instanceof Error && !(error instanceof SyntaxError)
+          ? error.message
+          : '导入失败，请选择 QFace 导出的 JSON 文件',
+      )
     }
   }
 
@@ -279,12 +286,14 @@ export function AccountMenu() {
       <button
         className="account-trigger avatar-trigger"
         type="button"
-        aria-label="我的"
+        aria-label="账号与设置"
         aria-expanded={open}
         aria-haspopup="menu"
         onClick={() => setOpen((current) => !current)}
       >
-        <Avatar avatarUrl={user?.avatarUrl} label={user?.login ?? 'Q'} />
+        <span className="account-avatar">
+          <Avatar user={user} />
+        </span>
         <ChevronDown size={13} aria-hidden="true" />
       </button>
 
@@ -292,7 +301,9 @@ export function AccountMenu() {
         <div className="account-popover" role="menu">
           <div className="account-summary">
             <Link to="/profile" onClick={() => setOpen(false)}>
-              <Avatar avatarUrl={user?.avatarUrl} label={user?.login ?? 'Q'} large />
+              <span className="account-avatar account-avatar--large">
+                <Avatar user={user} />
+              </span>
               <span>
                 <strong>{user?.name || user?.login || '本地账户'}</strong>
                 <small>
@@ -473,24 +484,5 @@ export function AccountMenu() {
         tabIndex={-1}
       />
     </div>
-  )
-}
-
-function Avatar({
-  avatarUrl,
-  label,
-  large,
-}: {
-  avatarUrl?: string | null
-  label: string
-  large?: boolean
-}) {
-  return (
-    <span
-      className={large ? 'account-avatar account-avatar--large' : 'account-avatar'}
-      aria-hidden="true"
-    >
-      {avatarUrl ? <img src={avatarUrl} alt="" /> : label.slice(0, 1).toUpperCase()}
-    </span>
   )
 }

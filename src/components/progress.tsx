@@ -1,3 +1,4 @@
+import { Star } from 'lucide-react'
 import { useState } from 'react'
 
 const masteryValues = [1, 2, 3]
@@ -29,11 +30,20 @@ export function MasteryStars({
           type="button"
           onFocus={() => setPreviewValue(item)}
           onPointerEnter={() => setPreviewValue(item)}
-          onClick={() => onChange(sourceId, value === item ? 0 : item)}
+          onClick={() => {
+            setPreviewValue(0)
+            onChange(sourceId, value === item ? 0 : item)
+          }}
+          onBlur={() => setPreviewValue(0)}
+          aria-pressed={value === item}
           aria-label={`标记 ${item} 星掌握度`}
           key={item}
         >
-          ★
+          <Star
+            size={17}
+            aria-hidden="true"
+            fill={displayValue >= item ? 'currentColor' : 'none'}
+          />
         </button>
       ))}
     </fieldset>

@@ -1,12 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
-import { DifficultyBadge } from '@/components/difficulty-badge'
-import { getRemoteNotes } from '@/lib/community-api'
+import { BookmarkButton } from '@/components/bookmark-button'
+import { QuestionLabel, Reference } from '@/components/question-label'
+import { getMyReplies, getRemoteNotes, githubLoginUrl, type MyReply } from '@/lib/community-api'
 import { bookmarksChangedEvent, readLocalBookmarks } from '@/lib/local-bookmarks'
 import { getLocalNoteList, notesChangedEvent } from '@/lib/local-notes'
 import { useMastery } from '@/lib/mastery'
-import { getQuestion } from '@/lib/questions'
+import { getQuestion, moduleLabel } from '@/lib/questions'
 import { useSession } from '@/lib/session'
+import { profileRoute } from '@/router'
 import type { Question } from '@/types/question'
 
 interface ProfileNote {
@@ -16,8 +18,10 @@ interface ProfileNote {
     updatedAt: string
     answerContent?: string
     explainContent?: string
-    answer?: { content: string }
-    explain?: { content: string }
+    answerReviewed?: boolean
+    explainReviewed?: boolean
+    answer?: { content: string; publicCommentId?: string | null; publishedContent?: string }
+    explain?: { content: string; publicCommentId?: string | null; publishedContent?: string }
   }
   question: Question | undefined
 }
@@ -60,7 +64,9 @@ function createPreview(content: string) {
 function getQuestionSearchText(question: Question | undefined) {
   if (!question) return ''
 
-  return [question.title, question.category, question.module, ...question.tags].join('\n')
+  return [question.ref, question.title, question.category, question.module, ...question.tags].join(
+    '\n',
+  )
 }
 
 function noteMatchesQuery({ note, question }: ProfileNote, keyword: string) {
@@ -100,7 +106,16 @@ function mergeNotes(localNotes: ProfileNote[], remoteNotes: ProfileNote[]) {
   for (const item of remoteNotes) {
     const previous = notes.get(item.note.sourceId)
     if (!previous || item.note.updatedAt.localeCompare(previous.note.updatedAt) >= 0) {
-      notes.set(item.note.sourceId, item)
+      const answerReviewed =
+        previous?.note.answerReviewed &&
+        getAnswerContent(previous.note) === getAnswerContent(item.note)
+      const explainReviewed =
+        previous?.note.explainReviewed &&
+        getExplainContent(previous.note) === getExplainContent(item.note)
+      notes.set(item.note.sourceId, {
+        ...item,
+        note: { ...item.note, answerReviewed, explainReviewed },
+      })
     }
   }
 
@@ -113,59 +128,57 @@ function readBookmarkSourceIds() {
   return [...readLocalBookmarks()].reverse()
 }
 
-function ProfileQuestionRow({
-  sourceId,
-  question,
-  note,
-  mastery,
-  emptyText,
-}: {
-  sourceId: string
-  question: Question | undefined
-  note: ProfileNote['note'] | undefined
-  mastery?: number
-  emptyText?: string
-}) {
-  const answer = note ? getAnswerContent(note).trim() : ''
-  const explain = note ? getExplainContent(note).trim() : ''
-  const preview = note ? createPreview(getPreviewContent(note)) : ''
+const tabs = [
+  { key: 'answers', label: '作答', empty: '还没有保存作答' },
+  { key: 'drafts', label: '草稿', empty: '没有未完成的草稿' },
+  { key: 'favorites', label: '收藏', empty: '还没有收藏题目' },
+  { key: 'replies', label: '回复', empty: '还没有留下回复' },
+] as const
 
-  return (
-    <article className="note-row">
-      <div className="note-row__content">
-        <Link
-          className="note-row__title"
-          to="/q/$slug"
-          params={{ slug: question?.slug ?? sourceId }}
-        >
-          {question?.title ?? sourceId}
-        </Link>
-        <div className="note-row__meta">
-          {question ? (
-            <>
-              <span>{question.category}</span>
-              <span>{question.module}</span>
-              <DifficultyBadge difficulty={question.difficulty} />
-            </>
-          ) : (
-            <span>{sourceId}</span>
-          )}
-          {answer ? <span>回答</span> : null}
-          {explain ? <span>详解</span> : null}
-          {mastery ? <span>{mastery} 星</span> : null}
-        </div>
-        {preview ? <p>{preview}</p> : null}
-        {!preview && emptyText ? <p className="note-row__placeholder">{emptyText}</p> : null}
-      </div>
-      <Link className="answer-state" to="/q/$slug" params={{ slug: question?.slug ?? sourceId }}>
-        打开
-      </Link>
-    </article>
-  )
+export interface ProfileSearch {
+  tab?: (typeof tabs)[number]['key']
+}
+
+function matchesTab(note: ProfileNote['note'], drafts: boolean) {
+  return (['answer', 'explain'] as const).some((kind) => {
+    const content = kind === 'answer' ? getAnswerContent(note) : getExplainContent(note)
+    const reviewed = kind === 'answer' ? note.answerReviewed : note.explainReviewed
+    const remote = note[kind]
+    const published = remote?.publicCommentId && remote.publishedContent?.trim() === content.trim()
+    return content.trim() && (drafts ? !reviewed && !published : reviewed || published)
+  })
 }
 
 export function ProfilePage() {
-  const { user } = useSession()
+  const { user, loading } = useSession()
+  const search = profileRoute.useSearch()
+  const tab = search.tab ?? 'answers'
+  const [replies, setReplies] = useState<MyReply[]>([])
+  const [loadingReplies, setLoadingReplies] = useState(false)
+  const [error, setError] = useState('')
+  const [notesError, setNotesError] = useState(false)
+
+  useEffect(() => {
+    if (error) return
+    setReplies([])
+    if (!user || tab !== 'replies') return
+    let active = true
+    setLoadingReplies(true)
+    getMyReplies()
+      .then((payload) => {
+        if (active) setReplies(payload.replies)
+      })
+      .catch(() => {
+        if (active) setError('回复加载失败')
+      })
+      .finally(() => {
+        if (active) setLoadingReplies(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [tab, user, error])
+
   const { masteryMap } = useMastery()
   const [notes, setNotes] = useState<ProfileNote[]>([])
   const [bookmarkSourceIds, setBookmarkSourceIds] = useState<string[]>(() =>
@@ -174,34 +187,35 @@ export function ProfilePage() {
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    const updateLocalNotes = () =>
-      setNotes(getLocalNoteList().filter(({ note }) => hasNoteContent(note)))
-
+    let active = true
+    let remoteNotes: ProfileNote[] = []
+    const updateLocalNotes = () => {
+      const local = getLocalNoteList(user?.id).filter(({ note }) => hasNoteContent(note))
+      setNotes(mergeNotes(local, remoteNotes))
+    }
     document.title = '我的 · QFace'
     updateLocalNotes()
-
-    if (user) {
+    if (user && !notesError) {
       getRemoteNotes()
         .then((payload) => {
-          const localNotes = getLocalNoteList().filter(({ note }) => hasNoteContent(note))
-          const remoteNotes = payload.notes.filter(hasNoteContent).map((note) => ({
-            note,
-            question: getQuestion(note.sourceId),
-          }))
-
-          setNotes(mergeNotes(localNotes, remoteNotes))
+          if (!active) return
+          remoteNotes = payload.notes
+            .filter(hasNoteContent)
+            .map((note) => ({ note, question: getQuestion(note.sourceId) }))
+          updateLocalNotes()
         })
-        .catch(updateLocalNotes)
+        .catch(() => {
+          if (active) setNotesError(true)
+        })
     }
-
     window.addEventListener(notesChangedEvent, updateLocalNotes)
     window.addEventListener('storage', updateLocalNotes)
-
     return () => {
+      active = false
       window.removeEventListener(notesChangedEvent, updateLocalNotes)
       window.removeEventListener('storage', updateLocalNotes)
     }
-  }, [user])
+  }, [user, notesError])
 
   useEffect(() => {
     const updateBookmarks = () => setBookmarkSourceIds(readBookmarkSourceIds())
@@ -256,29 +270,137 @@ export function ProfilePage() {
     () => favoriteItems.filter((item) => favoriteMatchesQuery(item, keyword)),
     [favoriteItems, keyword],
   )
-  const recentNotes = filteredNotes.slice(0, 6)
-
+  const rows =
+    tab === 'favorites'
+      ? filteredFavorites.map((item) => ({
+          ...item,
+          preview: item.note ? getPreviewContent(item.note) : '',
+          id: item.sourceId,
+        }))
+      : tab === 'replies'
+        ? replies
+            .map((reply) => ({
+              ...reply,
+              question: getQuestion(reply.sourceId),
+              preview: reply.content,
+            }))
+            .filter((item) =>
+              [item.preview, getQuestionSearchText(item.question)]
+                .join(' ')
+                .toLowerCase()
+                .includes(keyword),
+            )
+        : filteredNotes
+            .filter(({ note }) => matchesTab(note, tab === 'drafts'))
+            .map(({ question, note }) => ({
+              id: note.sourceId,
+              sourceId: note.sourceId,
+              question,
+              preview: getPreviewContent(note),
+            }))
+  const state = { qfaceList: { to: '/profile' as const, search } }
+  const read = tab === 'replies'
+  const failed = tab === 'replies' ? error : notesError ? '云端笔记未加载，仅显示本机数据' : ''
   return (
-    <main className="page-shell profile-page">
-      <section className="notes-head profile-head" aria-labelledby="profile-heading">
-        <div>
-          <h1 id="profile-heading">我的</h1>
-          <span>{user ? `@${user.login}` : '本地数据'}</span>
+    <main className="page-shell directory personal">
+      <div className="directory-title">
+        <h1>
+          我的 <small>{user ? `@${user.login}` : '本机记录'}</small>
+        </h1>
+        <Link className="practice-link" to="/notes">
+          全部笔记
+        </Link>
+      </div>
+      <div className="practice-bar">
+        <nav className="practice-tabs" aria-label="我的记录">
+          {tabs.map(({ key, label }) => (
+            <Link
+              to="/profile"
+              search={key === 'answers' ? {} : { tab: key }}
+              key={key}
+              data-active={key === tab}
+              resetScroll={false}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          placeholder="搜索我的记录"
+          aria-label="搜索我的记录"
+        />
+      </div>
+      {failed && (
+        <div className="stats-notice" role="alert">
+          {failed}
+          <button
+            type="button"
+            onClick={() => {
+              setError('')
+              setNotesError(false)
+            }}
+          >
+            重试
+          </button>
         </div>
-        <div className="notes-head__actions">
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-            placeholder="搜索收藏或笔记"
-            aria-label="搜索收藏或笔记"
-          />
-          <Link className="profile-head__link" to="/notes">
-            全部笔记
-          </Link>
+      )}
+      {loading || (tab === 'replies' && user && loadingReplies) ? (
+        <p role="status">加载中…</p>
+      ) : tab === 'replies' && !user ? (
+        <div className="empty-list">
+          <a className="practice-button" href={githubLoginUrl()}>
+            登录查看我的回复
+          </a>
         </div>
-      </section>
-
+      ) : rows.length ? (
+        rows.map(({ id, sourceId, question, preview }) => {
+          const slug = question?.slug ?? sourceId
+          return (
+            <article className="directory-entry" key={id} id={tab === 'replies' ? id : slug}>
+              <div className="entry-text">
+                <h2>
+                  <Link
+                    to="/q/$slug"
+                    params={{ slug }}
+                    state={state}
+                    hash={read ? 'discussion' : ''}
+                  >
+                    <QuestionLabel title={question?.title ?? sourceId} />
+                  </Link>
+                </h2>
+                <div className="entry-meta">
+                  {question && (
+                    <>
+                      <Reference question={question} />
+                      <span>
+                        {question.category} · {moduleLabel(question.module)} ·{' '}
+                        {['', '初级', '中级', '高级'][question.difficulty]}
+                      </span>
+                    </>
+                  )}
+                  {masteryMap[sourceId] ? <span>{masteryMap[sourceId]} 星</span> : null}
+                </div>
+                {preview && <p className="personal-preview">{createPreview(preview)}</p>}
+              </div>
+              <BookmarkButton sourceId={sourceId} />
+            </article>
+          )
+        })
+      ) : (
+        !failed && (
+          <div className="empty-list">
+            <strong>
+              {keyword ? '没有匹配的记录' : tabs.find((item) => item.key === tab)?.empty}
+            </strong>
+            <Link to="/" search={{}} className="practice-button secondary">
+              看看精选
+            </Link>
+          </div>
+        )
+      )}
       <section className="profile-stats" aria-label="数据概览">
         <div>
           <strong>{notes.length}</strong>
@@ -297,49 +419,6 @@ export function ProfilePage() {
           <span>掌握</span>
         </div>
       </section>
-
-      <div className="profile-sections">
-        <section className="profile-section" aria-labelledby="favorites-heading">
-          <div className="profile-section__head">
-            <h2 id="favorites-heading">收藏</h2>
-            <span>{filteredFavorites.length} 题</span>
-          </div>
-          <div className="notes-list">
-            {filteredFavorites.length ? (
-              filteredFavorites.map((item) => (
-                <ProfileQuestionRow {...item} emptyText="未写作答" key={item.sourceId} />
-              ))
-            ) : (
-              <div className="empty-list empty-list--compact">
-                <strong>还没有收藏</strong>
-              </div>
-            )}
-          </div>
-        </section>
-
-        <section className="profile-section" aria-labelledby="recent-notes-heading">
-          <div className="profile-section__head">
-            <h2 id="recent-notes-heading">最近笔记</h2>
-            <span>{filteredNotes.length} 条</span>
-          </div>
-          <div className="notes-list">
-            {recentNotes.length ? (
-              recentNotes.map(({ note, question }) => (
-                <ProfileQuestionRow
-                  sourceId={note.sourceId}
-                  question={question}
-                  note={note}
-                  key={note.sourceId}
-                />
-              ))
-            ) : (
-              <div className="empty-list empty-list--compact">
-                <strong>还没有笔记</strong>
-              </div>
-            )}
-          </div>
-        </section>
-      </div>
     </main>
   )
 }

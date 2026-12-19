@@ -37,6 +37,7 @@ interface StoredNoteRow {
 }
 
 interface SaveNoteBody {
+  expectedUserId?: string
   sourceId?: string
   kind?: PublicCommentKind
   content?: string
@@ -248,6 +249,11 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
   assertSameOrigin(request)
   const auth = await requireAuth(request, env)
   const body = await readJson<SaveNoteBody>(request)
+  // Tabs share a session cookie. A pending draft must not follow an account switch.
+  // Older clients omit this precondition. The session always determines the owner.
+  if (body.expectedUserId !== undefined && body.expectedUserId !== auth.user.id) {
+    return json({ error: '登录账号已切换，未同步本次更改。请切回原账号后重试。' }, { status: 409 })
+  }
   const sourceId = cleanQuestionId(body.sourceId)
   const kind = cleanKind(body.kind)
   const action = cleanNoteSaveAction(body.action)

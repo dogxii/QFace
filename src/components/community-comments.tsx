@@ -1,13 +1,14 @@
 import type { ReactCodeMirrorRef } from '@uiw/react-codemirror'
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUp,
+  ChevronUp,
   Copy,
   ImageDown,
   Info,
   Maximize2,
   MessageCircle,
-  MessageSquareText,
   Minimize2,
   Moon,
   Sun,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react'
 import {
   lazy,
+  type ReactNode,
   Suspense,
   useCallback,
   useEffect,
@@ -23,6 +25,8 @@ import {
   useRef,
   useState,
 } from 'react'
+import { Avatar } from '@/components/avatar'
+import { AuthorStack } from '@/components/featured-questions'
 import {
   acceptComment,
   createComment,
@@ -299,8 +303,27 @@ function applyMarkdownTool(content: string, tool: MarkdownToolId, start: number,
   }
 }
 
-export function CommunityComments({ sourceId }: { sourceId: string }) {
+export function CommunityComments({
+  sourceId,
+  openDiscussion,
+  writing,
+  rating,
+}: {
+  sourceId: string
+  openDiscussion: boolean
+  writing?: boolean
+  rating: ReactNode
+}) {
   const { refresh } = useSession()
+  const [expanded, setExpanded] = useState(openDiscussion)
+  const linked = useRef(false)
+  const request = useRef(0)
+  const view = () => {
+    setExpanded(true)
+    requestAnimationFrame(() =>
+      document.getElementById('discussion')?.focus({ preventScroll: true }),
+    )
+  }
   const [comments, setComments] = useState<CommunityComment[]>([])
   const [kind, setKind] = useState<CommentKind | 'all'>('all')
   const [sort, setSort] = useState<CommentSort>('hot')
@@ -308,22 +331,46 @@ export function CommunityComments({ sourceId }: { sourceId: string }) {
   const [error, setError] = useState('')
 
   const loadComments = useCallback(async () => {
+    const id = ++request.current
     setLoading(true)
     setError('')
 
     try {
       const payload = await getComments(sourceId)
-      setComments(payload.comments)
+      if (id === request.current) setComments(payload.comments)
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : '评论加载失败')
+      if (id === request.current)
+        setError(caught instanceof Error ? caught.message : '评论加载失败')
     } finally {
-      setLoading(false)
+      if (id === request.current) setLoading(false)
     }
   }, [sourceId])
 
   useEffect(() => {
-    loadComments()
+    setComments([])
+    void loadComments()
+    return () => {
+      request.current++
+    }
   }, [loadComments])
+
+  useEffect(() => {
+    if (!openDiscussion) {
+      linked.current = false
+      return
+    }
+    if (linked.current) return
+    setExpanded(true)
+    // A direct link can reach the router before the session and thread are ready.
+    if (loading) return
+    const frame = requestAnimationFrame(() => {
+      linked.current = true
+      const discussion = document.getElementById('discussion')
+      discussion?.focus({ preventScroll: true })
+      discussion?.scrollIntoView({ block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [openDiscussion, loading])
 
   const syncCommunity = useCallback(async () => {
     await loadComments()
@@ -351,75 +398,103 @@ export function CommunityComments({ sourceId }: { sourceId: string }) {
   }
 
   return (
-    <section
-      className="answer-section community-section"
-      id="discussion"
-      aria-labelledby="answer-heading"
-    >
-      <div className="section-heading community-heading">
-        <h2 id="answer-heading" className="community-title">
-          <span className="community-title__icon" aria-hidden="true">
-            <MessageSquareText size={15} strokeWidth={1.9} />
-          </span>
-          回答
-        </h2>
-      </div>
-
+    <section className="answer-section community-section" aria-label="作答与讨论">
       <div className="community-body">
-        <AnswerEditor sourceId={sourceId} onSynced={syncCommunity} />
-
-        <div className="community-list-toolbar">
-          <fieldset className="community-tabs" aria-label="评论筛选">
-            {kindOptions.map((item) => (
-              <button
-                type="button"
-                data-active={kind === item.value ? 'true' : undefined}
-                onClick={() => setKind(item.value)}
-                key={item.value}
-              >
-                {item.label}
+        <AnswerEditor
+          sourceId={sourceId}
+          onSynced={syncCommunity}
+          writing={writing}
+          rating={rating}
+          onCompare={view}
+        />
+        <div id="discussion" tabIndex={-1} className="discussion-start">
+          <button
+            className="discussion-toggle"
+            type="button"
+            aria-expanded={expanded}
+            aria-controls="public-answers"
+            onClick={() => setExpanded(!expanded)}
+          >
+            <span>
+              {!expanded && <AuthorStack comments={roots} />}
+              {expanded || !roots.length ? '回答与讨论' : `${roots.length} 条回答与讨论`}
+            </span>
+            <span>
+              {expanded ? (
+                <>
+                  收起
+                  <ChevronUp size={17} />
+                </>
+              ) : (
+                <>
+                  直接查看
+                  <ArrowRight size={17} />
+                </>
+              )}
+            </span>
+          </button>
+          {error && (
+            <div className="community-message" role="alert">
+              {error}
+              <button type="button" className="practice-link" onClick={loadComments}>
+                重试
               </button>
-            ))}
-          </fieldset>
-
-          <fieldset className="community-sort" aria-label="回答排序">
-            {sortOptions.map((item) => (
-              <button
-                type="button"
-                data-active={sort === item.value ? 'true' : undefined}
-                onClick={() => setSort(item.value)}
-                key={item.value}
-              >
-                {item.label}
-              </button>
-            ))}
-          </fieldset>
+            </div>
+          )}
         </div>
+        <div id="public-answers" hidden={!expanded}>
+          <div className="community-list-toolbar">
+            <fieldset className="community-tabs" aria-label="评论筛选">
+              {kindOptions.map((item) => (
+                <button
+                  type="button"
+                  data-active={kind === item.value ? 'true' : undefined}
+                  onClick={() => setKind(item.value)}
+                  key={item.value}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </fieldset>
 
-        {error ? <div className="community-message">{error}</div> : null}
-        {loading ? <div className="community-message">加载中</div> : null}
-
-        {!loading && !sortedRoots.length ? (
-          <div className="community-empty">
-            <span>{kind === 'all' ? '暂无回答' : `暂无${kindLabels[kind]}`}</span>
+            <fieldset className="community-sort" aria-label="回答排序">
+              {sortOptions.map((item) => (
+                <button
+                  type="button"
+                  data-active={sort === item.value ? 'true' : undefined}
+                  onClick={() => setSort(item.value)}
+                  key={item.value}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </fieldset>
           </div>
-        ) : null}
 
-        <div className="comment-list">
-          {sortedRoots.map((comment) => (
-            <CommentItem
-              comment={comment}
-              replies={replies.get(comment.id) ?? []}
-              sourceId={sourceId}
-              onCreated={async (reply) => {
-                setComments((current) => [...current, reply])
-                await refresh()
-              }}
-              onUpdated={replaceComment}
-              onDeleted={removeComment}
-              key={comment.id}
-            />
-          ))}
+          {loading ? <div className="community-message">加载中</div> : null}
+
+          {!loading && !error && !sortedRoots.length ? (
+            <div className="community-empty">
+              <span>{kind === 'all' ? '暂无回答' : `暂无${kindLabels[kind]}`}</span>
+            </div>
+          ) : null}
+
+          <div className="comment-list">
+            {sortedRoots.map((comment) => (
+              <CommentItem
+                comment={comment}
+                replies={replies.get(comment.id) ?? []}
+                sourceId={sourceId}
+                onCreated={async (reply) => {
+                  setComments((current) => [...current, reply])
+                  await refresh()
+                }}
+                onUpdated={replaceComment}
+                onDeleted={removeComment}
+                key={comment.id}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -452,9 +527,11 @@ function readAnswerEditorCollapsed() {
 
 function readAnswerEditorTone(): AnswerEditorTone {
   try {
-    return window.localStorage.getItem(answerEditorToneKey) === 'light' ? 'light' : 'dark'
+    const stored = window.localStorage.getItem(answerEditorToneKey)
+    if (stored === 'light' || stored === 'dark') return stored
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
@@ -529,8 +606,13 @@ function localDraftUpdatedAt(
   return kind === 'answer' ? note?.answerUpdatedAt : note?.explainUpdatedAt
 }
 
-function mergeLocalAndRemoteDrafts(sourceId: string, remoteNote: RemoteNote | null) {
-  const localNote = getLocalNote(sourceId)
+function mergeLocalAndRemoteDrafts(
+  sourceId: string,
+  remoteNote: RemoteNote | null,
+  owner?: string,
+) {
+  const localNote =
+    getLocalNote(sourceId, owner) ?? (owner && !remoteNote ? getLocalNote(sourceId) : undefined)
   const drafts = createEmptyDrafts()
 
   for (const { value } of draftKindOptions) {
@@ -568,11 +650,33 @@ function updateDraftFromRemote(current: EditorDrafts, note: RemoteNote, kind: Pu
 function AnswerEditor({
   sourceId,
   onSynced,
+  onCompare,
+  rating,
+  writing,
 }: {
   sourceId: string
   onSynced: () => void | Promise<void>
+  onCompare: () => void
+  rating: ReactNode
+  writing?: boolean
 }) {
-  const { user, refresh } = useSession()
+  const { user, refresh, loading: sessionLoading } = useSession()
+  const [storageError, setStorageError] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [loadingDraft, setLoadingDraft] = useState(false)
+  const [undo, setUndo] = useState<{
+    kind: PublicCommentKind
+    content: string
+    reviewed: boolean
+  } | null>(null)
+  // CodeMirror defers external text changes while typing. Reset its buffer
+  // only on an explicit clear or when switching to a different document.
+  const [clearCount, setClearCount] = useState(0)
+  const [toolsOpen, setToolsOpen] = useState(false)
+  const [reviewed, setReviewed] = useState<Record<PublicCommentKind, boolean>>({
+    answer: false,
+    explain: false,
+  })
   const initializedRef = useRef(false)
   const draftDirtyRef = useRef<Record<PublicCommentKind, boolean>>({
     answer: false,
@@ -587,7 +691,7 @@ function AnswerEditor({
   const [activeKind, setActiveKind] = useState<PublicCommentKind>(() => readAnswerEditorKind())
   const [mode, setMode] = useState<'edit' | 'preview'>('edit')
   const [fullscreen, setFullscreen] = useState(false)
-  const [collapsed, setCollapsedState] = useState(() => readAnswerEditorCollapsed())
+  const [collapsed, setCollapsedState] = useState(() => !writing && readAnswerEditorCollapsed())
   const [editorTone, setEditorTone] = useState<AnswerEditorTone>(() => readAnswerEditorTone())
   const [pendingCursor, setPendingCursor] = useState<number | null>(null)
   const [syncError, setSyncError] = useState('')
@@ -602,8 +706,9 @@ function AnswerEditor({
   const hasPublished = Boolean(activeDraft.publicCommentId)
   const hasUnpublishedChanges =
     hasPublished && activeDraft.content.trim() !== activeDraft.publishedContent.trim()
+  const busy = publishing || unpublishing || saving || loadingDraft || sessionLoading
   const publishDisabled =
-    publishing || !user || content.trim().length < 2 || (hasPublished && !hasUnpublishedChanges)
+    busy || !user || content.trim().length < 2 || (hasPublished && !hasUnpublishedChanges)
   const publishLabel = hasPublished
     ? hasUnpublishedChanges
       ? `更新${activeLabel}`
@@ -614,13 +719,15 @@ function AnswerEditor({
       ? '有修改未公开'
       : `${activeLabel}已公开`
     : content.trim()
-      ? '本地草稿'
-      : '本地保存'
-  const visibleStatusText = actionMessage || statusText
+      ? reviewed[activeKind]
+        ? user
+          ? '已保存 · 未公开'
+          : '已保存在本机'
+        : '草稿已保存'
+      : '本机自动保存'
+  const visibleStatusText = storageError ? '未存入本机' : actionMessage || statusText
   const placeholder =
-    activeKind === 'answer'
-      ? '写回答，适合整理成面试时能直接说出的版本'
-      : '写详解，可以展开原理、例子和代码'
+    activeKind === 'answer' ? '如果面对面被问到，你会怎么说？' : '写详解，可以展开原理、例子和代码'
   const setEditorCollapsed = (next: boolean) => {
     setCollapsedState(next)
     writeAnswerEditorCollapsed(next)
@@ -648,32 +755,64 @@ function AnswerEditor({
     return () => window.clearTimeout(timer)
   }, [actionMessage])
 
+  const readReviewState = useCallback(
+    (drafts: EditorDrafts) => {
+      const local = getLocalNote(sourceId, user?.id)
+      setReviewed({
+        answer: Boolean(local?.answerReviewed && local.answerContent === drafts.answer.content),
+        explain: Boolean(local?.explainReviewed && local.explainContent === drafts.explain.content),
+      })
+    },
+    [sourceId, user?.id],
+  )
+
+  const saveLocal = useCallback(
+    (kind: PublicCommentKind, value: string, isReviewed?: boolean) => {
+      try {
+        saveLocalNote(sourceId, value, kind, isReviewed, user?.id)
+        setStorageError(false)
+        return true
+      } catch {
+        setStorageError(true)
+        return false
+      }
+    },
+    [sourceId, user?.id],
+  )
+
   useEffect(() => {
-    const nextDrafts = mergeLocalAndRemoteDrafts(sourceId, null)
+    const nextDrafts = mergeLocalAndRemoteDrafts(sourceId, null, user?.id)
+    readReviewState(nextDrafts)
     setDrafts(nextDrafts)
     setMode('edit')
     setFullscreen(false)
     setSyncError('')
     initializedRef.current = false
     draftDirtyRef.current = { answer: false, explain: false }
-  }, [sourceId])
+  }, [sourceId, readReviewState, user?.id])
 
   useEffect(() => {
-    if (!user) {
+    if (!user?.id) {
+      setLoadingDraft(false)
       initializedRef.current = true
       return
     }
 
     let cancelled = false
 
+    setLoadingDraft(true)
     getRemoteNote(sourceId)
       .then(({ note }) => {
         if (cancelled) return
 
-        const nextDrafts = mergeLocalAndRemoteDrafts(sourceId, note)
+        const nextDrafts = mergeLocalAndRemoteDrafts(sourceId, note, user?.id)
+        for (const { value: kind } of draftKindOptions) {
+          if (draftDirtyRef.current[kind]) {
+            nextDrafts[kind].content = draftsRef.current[kind].content
+          }
+        }
         setDrafts(nextDrafts)
-        saveLocalNote(sourceId, nextDrafts.answer.content, 'answer')
-        saveLocalNote(sourceId, nextDrafts.explain.content, 'explain')
+        readReviewState(nextDrafts)
         setSyncError('')
       })
       .catch((caught) => {
@@ -681,40 +820,51 @@ function AnswerEditor({
         setSyncError(caught instanceof Error ? caught.message : '同步失败')
       })
       .finally(() => {
-        if (!cancelled) initializedRef.current = true
+        if (!cancelled) {
+          initializedRef.current = true
+          setLoadingDraft(false)
+        }
       })
 
     return () => {
       cancelled = true
     }
-  }, [sourceId, user])
+  }, [sourceId, user?.id, readReviewState])
 
-  useEffect(() => {
-    if (!user || !initializedRef.current || !draftDirtyRef.current[activeKind]) return
+  // Each draft keeps its own clock when the reader changes tabs.
+  const scheduleDraft = useCallback(
+    (kind: PublicCommentKind, content: string) => {
+      const expectedUserId = user?.id
+      if (
+        !expectedUserId ||
+        loadingDraft ||
+        !initializedRef.current ||
+        !draftDirtyRef.current[kind]
+      )
+        return
+      const timer = window.setTimeout(() => {
+        if (!draftDirtyRef.current[kind] || draftsRef.current[kind].content !== content) return
+        saveRemoteNote({ sourceId, kind, content, expectedUserId, action: 'draft' })
+          .then(async () => {
+            if (draftsRef.current[kind].content === content) draftDirtyRef.current[kind] = false
+            setSyncError('')
+            await refresh()
+          })
+          .catch((caught) => setSyncError(caught instanceof Error ? caught.message : '同步失败'))
+      }, 30_000)
+      return () => window.clearTimeout(timer)
+    },
+    [loadingDraft, refresh, sourceId, user?.id],
+  )
 
-    const contentToSync = activeDraft.content
-    const kindToSync = activeKind
-    const timer = window.setTimeout(() => {
-      saveRemoteNote({
-        sourceId,
-        kind: kindToSync,
-        content: contentToSync,
-        action: 'draft',
-      })
-        .then(async () => {
-          if (draftsRef.current[kindToSync].content === contentToSync) {
-            draftDirtyRef.current[kindToSync] = false
-          }
-          setSyncError('')
-          await refresh()
-        })
-        .catch((caught) => {
-          setSyncError(caught instanceof Error ? caught.message : '同步失败')
-        })
-    }, 30000)
-
-    return () => window.clearTimeout(timer)
-  }, [activeDraft.content, activeKind, refresh, sourceId, user])
+  useEffect(
+    () => scheduleDraft('answer', drafts.answer.content),
+    [scheduleDraft, drafts.answer.content],
+  )
+  useEffect(
+    () => scheduleDraft('explain', drafts.explain.content),
+    [scheduleDraft, drafts.explain.content],
+  )
 
   useEffect(() => {
     if (!fullscreen) return
@@ -733,7 +883,9 @@ function AnswerEditor({
     }
   }, [fullscreen])
 
-  const updateContent = (value: string) => {
+  const updateContent = (value: string, isReviewed = false) => {
+    setUndo(null)
+    setReviewed((previous) => ({ ...previous, [activeKind]: isReviewed }))
     draftDirtyRef.current[activeKind] = true
     setDrafts((current) => ({
       ...current,
@@ -742,13 +894,51 @@ function AnswerEditor({
         content: value,
       },
     }))
-    saveLocalNote(sourceId, value, activeKind)
+    saveLocal(activeKind, value, isReviewed)
+  }
+
+  const compare = async () => {
+    if (!content.trim() || busy) return
+    setSaving(true)
+    setSyncError('')
+    try {
+      const local = saveLocal(activeKind, content, !user)
+      if (user) {
+        await saveRemoteNote({
+          sourceId,
+          kind: activeKind,
+          content,
+          expectedUserId: user.id,
+          action: 'draft',
+        })
+        if (draftsRef.current[activeKind].content !== content) return
+        draftDirtyRef.current[activeKind] = false
+        saveLocal(activeKind, content, true)
+      } else if (!local) return
+      setReviewed((previous) => ({ ...previous, [activeKind]: true }))
+      setFullscreen(false)
+      setMode('preview')
+      onCompare()
+    } catch (error) {
+      setSyncError(error instanceof Error ? error.message : '同步失败')
+    } finally {
+      setSaving(false)
+    }
   }
 
   const syncRemoteResult = async (note: RemoteNote | null, kind: PublicCommentKind) => {
     if (note) {
+      if (draftsRef.current[kind].content !== content) {
+        setDrafts((current) => ({
+          ...current,
+          [kind]: { ...note[kind], content: current[kind].content },
+        }))
+        await onSynced()
+        return
+      }
       setDrafts((current) => updateDraftFromRemote(current, note, kind))
-      saveLocalNote(sourceId, note[kind].content, kind)
+      setReviewed((current) => ({ ...current, [kind]: true }))
+      saveLocal(kind, note[kind].content, true)
     }
 
     draftDirtyRef.current[kind] = false
@@ -766,6 +956,7 @@ function AnswerEditor({
     setPublishing(true)
     try {
       const payload = await saveRemoteNote({
+        expectedUserId: user.id,
         sourceId,
         kind: activeKind,
         content,
@@ -786,6 +977,7 @@ function AnswerEditor({
     setUnpublishing(true)
     try {
       const payload = await saveRemoteNote({
+        expectedUserId: user.id,
         sourceId,
         kind: activeKind,
         content,
@@ -934,6 +1126,17 @@ function AnswerEditor({
             ))}
           </fieldset>
           <div className="answer-editor__head-actions">
+            {!fullscreen && (
+              <button
+                type="button"
+                className="answer-editor__collapse-button"
+                onClick={() => setToolsOpen(!toolsOpen)}
+                aria-expanded={toolsOpen}
+                aria-label="Markdown 工具"
+              >
+                工具
+              </button>
+            )}
             <span className="answer-editor__state">{visibleStatusText}</span>
             {!fullscreen ? (
               <button
@@ -947,7 +1150,7 @@ function AnswerEditor({
           </div>
         </div>
 
-        <div className="answer-editor__toolbar">
+        <div className="answer-editor__toolbar" hidden={!toolsOpen && !fullscreen}>
           <div className="answer-editor__tools">
             {markdownTools.map((tool) => (
               <button
@@ -1052,6 +1255,7 @@ function AnswerEditor({
                 }
               >
                 <MarkdownEditor
+                  key={`${activeKind}:${clearCount}`}
                   value={content}
                   onChange={updateContent}
                   placeholder={placeholder}
@@ -1085,6 +1289,8 @@ function AnswerEditor({
             }
           >
             <MarkdownEditor
+              key={`${activeKind}:${clearCount}`}
+              label={`我的${activeLabel}`}
               value={content}
               onChange={updateContent}
               placeholder={placeholder}
@@ -1100,7 +1306,50 @@ function AnswerEditor({
       </div>
 
       <div className="answer-editor__footer">
-        {syncError ? <span className="answer-editor__error">{syncError}</span> : null}
+        {storageError && (
+          <span role="alert" className="answer-editor__error">
+            本机存储不可用，请先复制内容。
+          </span>
+        )}
+        {syncError ? (
+          <span role="alert" className="answer-editor__error">
+            {syncError}
+          </span>
+        ) : null}
+        {rating}
+        {mode === 'preview' && !fullscreen && (
+          <button className="practice-link" type="button" onClick={openEditMode}>
+            修改
+          </button>
+        )}
+        {undo?.kind === activeKind ? (
+          <button
+            className="practice-link"
+            type="button"
+            onClick={() => updateContent(undo.content, undo.reviewed)}
+          >
+            撤销清空
+          </button>
+        ) : (
+          content.trim() &&
+          !hasPublished && (
+            <button
+              className="clear-draft"
+              aria-label={`清空${activeLabel}`}
+              title={`清空${activeLabel}`}
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setClearCount((count) => count + 1)
+                updateContent('')
+                setUndo({ kind: activeKind, content, reviewed: reviewed[activeKind] })
+                openEditMode()
+              }}
+            >
+              <Trash2 size={15} />
+            </button>
+          )
+        )}
 
         <div className="answer-editor__actions">
           {user ? (
@@ -1110,7 +1359,7 @@ function AnswerEditor({
                   className="answer-editor__secondary-action"
                   type="button"
                   onClick={unpublishDraft}
-                  disabled={unpublishing}
+                  disabled={busy}
                 >
                   {unpublishing ? '取消中' : '取消公开'}
                 </button>
@@ -1129,6 +1378,14 @@ function AnswerEditor({
               登录发布
             </a>
           )}
+          <button
+            className="practice-button"
+            type="button"
+            onClick={compare}
+            disabled={busy || !content.trim()}
+          >
+            {saving ? '保存中' : '保存并对照'}
+          </button>
         </div>
       </div>
     </div>
@@ -1157,6 +1414,7 @@ export function CommentComposer({
   const { user } = useSession()
   const [content, setContent] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const submit = async () => {
     if (!user) {
@@ -1166,6 +1424,7 @@ export function CommentComposer({
     if (!content.trim()) return
 
     setSubmitting(true)
+    setSubmitError('')
     try {
       const payload = await createComment({
         sourceId,
@@ -1175,6 +1434,8 @@ export function CommentComposer({
       })
       setContent('')
       await onCreated(payload.comment)
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : '发布失败，请重试')
     } finally {
       setSubmitting(false)
     }
@@ -1194,7 +1455,14 @@ export function CommentComposer({
         value={content}
         onChange={(event) => setContent(event.currentTarget.value)}
         placeholder={placeholder ?? (parentId ? '回复' : '写回答')}
+        aria-label={placeholder ?? (parentId ? '回复' : '写回答')}
+        readOnly={submitting}
       />
+      {submitError && (
+        <span role="alert" className="answer-editor__error">
+          {submitError}
+        </span>
+      )}
       <div
         className={
           parentId
@@ -1212,9 +1480,11 @@ export function CommentComposer({
 }
 
 export function CommentAvatar({ user }: { user: CommunityComment['user'] }) {
-  const children = user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : user.login.slice(0, 1)
-
-  return <span className="comment-item__avatar">{children}</span>
+  return (
+    <span className="comment-item__avatar">
+      <Avatar user={user} />
+    </span>
+  )
 }
 
 export function CommentAuthor({ user }: { user: CommunityComment['user'] }) {
@@ -1302,6 +1572,21 @@ export function CommentItem({
   const [replying, setReplying] = useState(false)
   const [repliesExpanded, setRepliesExpanded] = useState(false)
 
+  const [pending, setPending] = useState(false)
+  const [actionError, setActionError] = useState('')
+  const runAction = async (action: () => Promise<void>) => {
+    if (pending) return
+    setPending(true)
+    setActionError('')
+    try {
+      await action()
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : '操作失败，请重试')
+    } finally {
+      setPending(false)
+    }
+  }
+
   const remove = async () => {
     if (!window.confirm('删除这条回复？')) return
 
@@ -1346,7 +1631,8 @@ export function CommentItem({
             className="comment-vote"
             type="button"
             data-active={comment.viewerVote === 1 ? 'true' : undefined}
-            onClick={() => vote(1)}
+            disabled={pending}
+            onClick={() => runAction(() => vote(1))}
             aria-label="顶贴"
             title="顶贴"
           >
@@ -1357,7 +1643,8 @@ export function CommentItem({
             className="comment-vote comment-vote--down"
             type="button"
             data-active={comment.viewerVote === -1 ? 'true' : undefined}
-            onClick={() => vote(-1)}
+            disabled={pending}
+            onClick={() => runAction(() => vote(-1))}
             aria-label="踩贴"
             title="踩贴"
           >
@@ -1384,7 +1671,7 @@ export function CommentItem({
             </button>
           ) : null}
           {comment.canAccept ? (
-            <button type="button" onClick={accept}>
+            <button type="button" disabled={pending} onClick={() => runAction(accept)}>
               {comment.acceptedAt ? '取消采纳' : '采纳'}
             </button>
           ) : null}
@@ -1392,7 +1679,8 @@ export function CommentItem({
             <button
               className="comment-delete-button"
               type="button"
-              onClick={remove}
+              disabled={pending}
+              onClick={() => runAction(remove)}
               aria-label="删除回复"
               title="删除回复"
             >
@@ -1400,6 +1688,12 @@ export function CommentItem({
             </button>
           ) : null}
         </div>
+
+        {actionError && (
+          <span role="alert" className="answer-editor__error">
+            {actionError}
+          </span>
+        )}
 
         {allowReplies && replying ? (
           <CommentComposer

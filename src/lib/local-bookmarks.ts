@@ -2,7 +2,7 @@ export const bookmarksStorageKey = 'qface:bookmarks:v2'
 export const bookmarksChangedEvent = 'qface:bookmarks-changed'
 
 function isBrowser() {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
+  return typeof window !== 'undefined'
 }
 
 function emitBookmarksChanged() {

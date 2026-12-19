@@ -11,6 +11,8 @@ export interface LocalNote {
   updatedAt: string
   answerUpdatedAt: string | null
   explainUpdatedAt: string | null
+  answerReviewed?: boolean
+  explainReviewed?: boolean
 }
 
 export interface NotesExportFile {
@@ -36,7 +38,7 @@ function now() {
 }
 
 function isBrowser() {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
+  return typeof window !== 'undefined'
 }
 
 function readString(value: unknown) {
@@ -57,9 +59,16 @@ function normalizeNote(sourceId: string, value: unknown): LocalNote | undefined 
       explain?: { content?: string; updatedAt?: string }
     }
   >
+  // Older exports only have content. Newer ones also use that field for
+  // an explanation when the answer is empty, so an explicit empty string wins.
   const answerContent =
-    readString(note.answerContent) || readNestedContent(note.answer) || readString(note.content)
-  const explainContent = readString(note.explainContent) || readNestedContent(note.explain)
+    typeof note.answerContent === 'string'
+      ? note.answerContent
+      : typeof note.answer?.content === 'string'
+        ? note.answer.content
+        : readString(note.content)
+  const explainContent =
+    typeof note.explainContent === 'string' ? note.explainContent : readNestedContent(note.explain)
 
   if (!answerContent.trim() && !explainContent.trim()) return undefined
 
@@ -95,6 +104,8 @@ function normalizeNote(sourceId: string, value: unknown): LocalNote | undefined 
     updatedAt: typeof note.updatedAt === 'string' ? note.updatedAt : timestamp,
     answerUpdatedAt,
     explainUpdatedAt,
+    answerReviewed: note.answerReviewed === true,
+    explainReviewed: note.explainReviewed === true,
   }
 }
 
@@ -103,11 +114,17 @@ function emitNotesChanged() {
   window.dispatchEvent(new Event(notesChangedEvent))
 }
 
-export function readLocalNotes(): LocalNoteMap {
+// The original v2 key has no owner metadata. Keep it available to visitors
+// and never move or upload it just because somebody signed in.
+function cacheKey(owner?: string) {
+  return owner ? `${notesStorageKey}:user:${owner}` : notesStorageKey
+}
+
+export function readLocalNotes(owner?: string): LocalNoteMap {
   if (!isBrowser()) return {}
 
   try {
-    const raw = window.localStorage.getItem(notesStorageKey)
+    const raw = window.localStorage.getItem(cacheKey(owner))
     if (!raw) return {}
 
     const parsed = JSON.parse(raw) as Record<string, unknown>
@@ -124,7 +141,12 @@ export function readLocalNotes(): LocalNoteMap {
   }
 }
 
-export function writeLocalNotes(notes: LocalNoteMap) {
+export function visibleNotes(owner?: string) {
+  const guest = readLocalNotes()
+  return owner ? { ...guest, ...readLocalNotes(owner) } : guest
+}
+
+export function writeLocalNotes(notes: LocalNoteMap, owner?: string) {
   if (!isBrowser()) return
 
   const cleaned = Object.fromEntries(
@@ -133,20 +155,22 @@ export function writeLocalNotes(notes: LocalNoteMap) {
     ),
   ) as LocalNoteMap
 
-  window.localStorage.setItem(notesStorageKey, JSON.stringify(cleaned))
+  window.localStorage.setItem(cacheKey(owner), JSON.stringify(cleaned))
   emitNotesChanged()
 }
 
-export function getLocalNote(sourceId: string) {
-  return readLocalNotes()[sourceId]
+export function getLocalNote(sourceId: string, owner?: string) {
+  return readLocalNotes(owner)[sourceId]
 }
 
 export function saveLocalNote(
   sourceId: string,
   content: string,
   kind: PublicCommentKind = 'answer',
+  reviewed?: boolean,
+  owner?: string,
 ) {
-  const notes = readLocalNotes()
+  const notes = readLocalNotes(owner)
   const previous = notes[sourceId]
   const timestamp = now()
   const answerContent = kind === 'answer' ? content : (previous?.answerContent ?? '')
@@ -154,7 +178,7 @@ export function saveLocalNote(
 
   if (!answerContent.trim() && !explainContent.trim()) {
     delete notes[sourceId]
-    writeLocalNotes(notes)
+    writeLocalNotes(notes, owner)
     return undefined
   }
 
@@ -163,6 +187,14 @@ export function saveLocalNote(
     content: answerContent || explainContent,
     answerContent,
     explainContent,
+    answerReviewed:
+      kind === 'answer' && reviewed !== undefined
+        ? reviewed
+        : previous?.answerContent === answerContent && previous.answerReviewed,
+    explainReviewed:
+      kind === 'explain' && reviewed !== undefined
+        ? reviewed
+        : previous?.explainContent === explainContent && previous.explainReviewed,
     createdAt: previous?.createdAt ?? timestamp,
     updatedAt: timestamp,
     answerUpdatedAt:
@@ -176,7 +208,7 @@ export function saveLocalNote(
   }
 
   notes[sourceId] = note
-  writeLocalNotes(notes)
+  writeLocalNotes(notes, owner)
 
   return note
 }
@@ -199,8 +231,8 @@ export function getLocalNoteCount() {
   return Object.keys(readLocalNotes()).length
 }
 
-export function getLocalNoteList() {
-  return Object.values(readLocalNotes())
+export function getLocalNoteList(owner?: string) {
+  return Object.values(visibleNotes(owner))
     .map((note) => ({
       note,
       question: getQuestion(note.sourceId),
@@ -252,7 +284,7 @@ export function exportNotesAsMarkdown() {
   return [`# QFace 笔记`, '', `导出时间：${exportedAt}`, '', ...sections].join('\n')
 }
 
-export function importNotesPayload(payload: string) {
+export function importNotesPayload(payload: string, owner?: string) {
   const parsed = JSON.parse(payload) as Partial<NotesExportFile> | LocalNote[] | LocalNoteMap
   const incoming = Array.isArray(parsed)
     ? parsed
@@ -260,8 +292,8 @@ export function importNotesPayload(payload: string) {
       ? parsed.notes
       : Object.values(parsed)
 
-  const notes = readLocalNotes()
-  let imported = 0
+  const notes = readLocalNotes(owner)
+  const imported = new Map<string, LocalNote>()
 
   for (const item of incoming) {
     if (!item || typeof item !== 'object') continue
@@ -271,10 +303,10 @@ export function importNotesPayload(payload: string) {
     if (!sourceId || !note) continue
 
     notes[sourceId] = note
-    imported += 1
+    imported.set(sourceId, note)
   }
 
-  if (imported) writeLocalNotes(notes)
+  if (imported.size) writeLocalNotes(notes, owner)
 
-  return imported
+  return [...imported.values()]
 }

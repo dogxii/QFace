@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/community-api'
 import type { SessionStats, SessionUser } from '@/types/community'
 
@@ -26,21 +26,27 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [stats, setStats] = useState<SessionStats>(emptyStats)
   const [loading, setLoading] = useState(true)
 
+  const epoch = useRef(0)
   const refresh = useCallback(async () => {
+    const id = ++epoch.current
     try {
       const payload = await apiGet<SessionPayload>('/api/session')
+      if (id !== epoch.current) return
       setUser(payload.user)
       setStats(payload.stats)
     } catch {
+      if (id !== epoch.current) return
       setUser(null)
       setStats(emptyStats)
     } finally {
-      setLoading(false)
+      if (id === epoch.current) setLoading(false)
     }
   }, [])
 
   const logout = useCallback(async () => {
     await apiSend('/api/auth/logout', 'POST')
+    epoch.current++
+    setLoading(false)
     setUser(null)
     setStats(emptyStats)
   }, [])

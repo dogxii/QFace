@@ -1,6 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router'
 import { PencilLine, Search, UserRound } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExperiencePost } from '@/components/experience-post'
 import { githubLoginUrl } from '@/lib/community-api'
 import { deleteExperience, getExperiences } from '@/lib/experiences-api'
@@ -38,26 +38,42 @@ export function ExperiencesPage() {
   const [experiences, setExperiences] = useState<Experience[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const wasSignedIn = useRef(false)
 
   useEffect(() => {
     document.title = '面经 · QFace'
   }, [])
 
   useEffect(() => {
-    if (clean.mine && !user && !sessionLoading && !import.meta.env.DEV) {
-      window.location.href = githubLoginUrl('/experiences?mine=1')
+    if (sessionLoading) return
+    if (clean.mine && !user) {
+      // Signing out of a private list must not immediately restart OAuth.
+      setExperiences([])
+      if (wasSignedIn.current) {
+        void navigate({ search: (previous) => ({ ...previous, mine: undefined }), replace: true })
+      } else window.location.href = githubLoginUrl('/experiences?mine=1')
       return
     }
-
-    if (clean.mine && !user && !import.meta.env.DEV) return
-
+    wasSignedIn.current = Boolean(user)
+    let active = true
     setLoading(true)
     setError('')
     getExperiences({ query: clean.q, mine: clean.mine, sort: clean.sort })
-      .then((payload) => setExperiences(payload.experiences))
-      .catch((caught) => setError(caught instanceof Error ? caught.message : '面经加载失败'))
-      .finally(() => setLoading(false))
-  }, [clean.mine, clean.q, clean.sort, sessionLoading, user])
+      .then((payload) => {
+        if (active) setExperiences(payload.experiences)
+      })
+      .catch((caught) => {
+        if (!active) return
+        setExperiences([])
+        setError(caught instanceof Error ? caught.message : '面经加载失败')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [clean.mine, clean.q, clean.sort, sessionLoading, user, navigate])
 
   const countText = useMemo(() => `${experiences.length} 篇`, [experiences.length])
   const updateSearch = (next: Partial<ReturnType<typeof cleanSearch>>) => {
@@ -76,7 +92,7 @@ export function ExperiencesPage() {
     setExperiences((current) => current.filter((item) => item.id !== experience.id))
   }
   const toggleMine = () => {
-    if (!user && !import.meta.env.DEV) {
+    if (!user) {
       window.location.href = githubLoginUrl('/experiences?mine=1')
       return
     }

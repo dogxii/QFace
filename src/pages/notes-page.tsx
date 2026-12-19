@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import { DifficultyBadge } from '@/components/difficulty-badge'
+import { QuestionLabel, Reference } from '@/components/question-label'
 import { getRemoteNotes } from '@/lib/community-api'
 import { downloadTextFile, exportDate } from '@/lib/download'
 import { exportNotesAsMarkdown, getLocalNoteList, notesChangedEvent } from '@/lib/local-notes'
@@ -79,21 +80,29 @@ export function NotesPage() {
   }
 
   useEffect(() => {
-    const updateLocalNotes = () => setNotes(getLocalNoteList())
+    let active = true
+    const updateLocalNotes = () => {
+      if (active) setNotes(getLocalNoteList(user?.id))
+    }
 
     document.title = '笔记 · QFace'
     if (user) {
+      setNotes([])
       getRemoteNotes()
-        .then((payload) =>
-          setNotes(
-            payload.notes.map((note) => ({
-              note,
-              question: getQuestion(note.sourceId),
-            })),
-          ),
+        .then(
+          (payload) =>
+            active &&
+            setNotes(
+              payload.notes.map((note) => ({
+                note,
+                question: getQuestion(note.sourceId),
+              })),
+            ),
         )
         .catch(updateLocalNotes)
-      return
+      return () => {
+        active = false
+      }
     }
 
     updateLocalNotes()
@@ -101,6 +110,7 @@ export function NotesPage() {
     window.addEventListener('storage', updateLocalNotes)
 
     return () => {
+      active = false
       window.removeEventListener(notesChangedEvent, updateLocalNotes)
       window.removeEventListener('storage', updateLocalNotes)
     }
@@ -112,6 +122,7 @@ export function NotesPage() {
 
     return notes.filter(({ note, question }) =>
       [
+        question?.ref,
         question?.title,
         question?.category,
         question?.module,
@@ -158,12 +169,14 @@ export function NotesPage() {
                   className="note-row__title"
                   to="/q/$slug"
                   params={{ slug: question?.slug ?? note.sourceId }}
+                  state={{ qfaceList: { to: '/notes' } }}
                 >
-                  {question?.title ?? note.sourceId}
+                  <QuestionLabel title={question?.title ?? note.sourceId} />
                 </Link>
                 <div className="note-row__meta">
                   {question ? (
                     <>
+                      <Reference question={question} />
                       <span>{question.category}</span>
                       <span>{question.module}</span>
                       <DifficultyBadge difficulty={question.difficulty} />
@@ -181,6 +194,7 @@ export function NotesPage() {
                 className="answer-state"
                 to="/q/$slug"
                 params={{ slug: question?.slug ?? note.sourceId }}
+                state={{ qfaceList: { to: '/notes' } }}
               >
                 打开
               </Link>

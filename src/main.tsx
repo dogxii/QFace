@@ -5,6 +5,7 @@ import { SessionProvider } from '@/lib/session'
 import { ThemeProvider } from '@/lib/theme'
 import { router } from './router'
 import './styles.css'
+import './practice.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing #root')

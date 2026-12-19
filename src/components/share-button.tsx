@@ -23,7 +23,7 @@ export function ShareButton({ title }: { title: string }) {
       title={copied ? '已复制链接' : '分享'}
     >
       {copied ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />}
-      {copied ? '已复制' : '分享'}
+      {copied ? '已复制' : null}
     </button>
   )
 }

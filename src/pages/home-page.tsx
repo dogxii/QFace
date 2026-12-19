@@ -1,16 +1,20 @@
-import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowDown, ArrowUp, Search, X } from 'lucide-react'
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
+import { PencilLine, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { DifficultyBadge } from '@/components/difficulty-badge'
+import { BookmarkButton } from '@/components/bookmark-button'
+import { FeaturedQuestions } from '@/components/featured-questions'
 import { Pagination } from '@/components/pagination'
 import { MasteryStars } from '@/components/progress'
+import { QuestionLabel, Reference } from '@/components/question-label'
 import { getQuestionStats, type QuestionStatsMap } from '@/lib/community-api'
-import { notesChangedEvent, readLocalNotes } from '@/lib/local-notes'
+import { featured } from '@/lib/featured'
+import { notesChangedEvent, visibleNotes } from '@/lib/local-notes'
 import { type MasteryMap, useMastery } from '@/lib/mastery'
-import { filterQuestions, getModules, questionCatalog } from '@/lib/questions'
+import { filterQuestions, getModules, moduleLabel, questionCatalog } from '@/lib/questions'
+import { useSession } from '@/lib/session'
 import { homeRoute } from '@/router'
 import type { Question } from '@/types/question'
-import { categories, type QuestionDifficulty } from '@/types/question'
+import { categories, type QuestionCategory, type QuestionDifficulty } from '@/types/question'
 
 type SortField = 'difficulty' | 'discussion' | 'mastery' | 'answered'
 type QuestionSort =
@@ -25,6 +29,8 @@ type QuestionSort =
   | '-answered'
 
 export interface HomeSearch {
+  view?: 'bank'
+  topic?: QuestionCategory
   q?: string
   category?: string
   module?: string
@@ -35,7 +41,7 @@ export interface HomeSearch {
   remember?: boolean
 }
 
-const pageSize = 24
+const pageSize = 16
 const memoryKey = 'qface:home-filter:v3'
 
 const difficultyLabels: Record<QuestionDifficulty, string> = {
@@ -72,13 +78,6 @@ function normalizedSort(sort: string): QuestionSort {
 function getSortField(sort: QuestionSort) {
   if (sort === 'default') return undefined
   return sort.replace('-', '') as SortField
-}
-
-function nextSortFor(field: SortField, current: QuestionSort): QuestionSort {
-  const currentField = getSortField(current)
-  if (currentField !== field)
-    return field === 'difficulty' ? 'difficulty' : (`-${field}` as QuestionSort)
-  return current.startsWith('-') ? field : (`-${field}` as QuestionSort)
 }
 
 function sortLabel(sort: QuestionSort) {
@@ -156,6 +155,7 @@ function toCache(search: ReturnType<typeof cleanSearch>) {
 
 function toRouterSearch(search: ReturnType<typeof cleanSearch>): HomeSearch {
   return {
+    view: 'bank',
     ...(search.q ? { q: search.q } : {}),
     ...(search.category ? { category: search.category } : {}),
     ...(search.module ? { module: search.module } : {}),
@@ -179,20 +179,37 @@ function parseCache(value: string) {
 
 export function HomePage() {
   const search = homeRoute.useSearch()
+  const { user } = useSession()
   const navigate = useNavigate({ from: '/' })
   const { masteryMap, setMastery } = useMastery()
-  const [questionStats, setQuestionStats] = useState<QuestionStatsMap>({})
-  const [localNotes, setLocalNotes] = useState(() => readLocalNotes())
-  const clean = cleanSearch(search)
+  const [questionStats, setQuestionStats] = useState<QuestionStatsMap | null>(null)
+  const [statsFailed, setStatsFailed] = useState(false)
+
+  const [query, setQuery] = useState(search.q ?? '')
+  const hash = useRouterState({ select: (state) => state.location.hash })
+  const [localNotes, setLocalNotes] = useState(() => visibleNotes(user?.id))
+  const clean = useMemo(() => cleanSearch(search), [search])
   const modules = getModules(clean.category)
 
   useEffect(() => {
-    document.title = '问题 · QFace'
-  }, [])
+    document.title = search.view === 'bank' ? '内置题库 · QFace' : '精选 · QFace'
+  }, [search.view])
 
   useEffect(() => {
-    const updateLocalNotes = () => setLocalNotes(readLocalNotes())
+    if (hash === 'catalog-search' && search.view === 'bank') {
+      const field = document.getElementById('catalog-search') as HTMLInputElement | null
+      field?.focus({ preventScroll: true })
+      field?.select()
+    }
+  }, [hash, search.view])
+  useEffect(() => {
+    setQuery(clean.q)
+  }, [clean.q])
 
+  useEffect(() => {
+    const updateLocalNotes = () => setLocalNotes(visibleNotes(user?.id))
+
+    updateLocalNotes()
     window.addEventListener(notesChangedEvent, updateLocalNotes)
     window.addEventListener('storage', updateLocalNotes)
 
@@ -200,28 +217,27 @@ export function HomePage() {
       window.removeEventListener(notesChangedEvent, updateLocalNotes)
       window.removeEventListener('storage', updateLocalNotes)
     }
-  }, [])
+  }, [user?.id])
 
   useEffect(() => {
-    if (search.resetFilters) {
-      localStorage.removeItem(memoryKey)
-      navigate({ search: {}, replace: true })
-      return
+    if (search.view !== 'bank') return
+    try {
+      if (search.remember) {
+        const cached = localStorage.getItem(memoryKey)
+        void navigate({
+          search: cached ? toRouterSearch(parseCache(cached)) : { view: 'bank' },
+          replace: true,
+        })
+        return
+      }
+      if (search.resetFilters || !hasUsefulCleanSearch(clean)) localStorage.removeItem(memoryKey)
+      else localStorage.setItem(memoryKey, toCache(clean))
+    } catch {
+      // URL navigation also works with browser storage disabled.
     }
-
-    if (hasUsefulCleanSearch(clean)) {
-      localStorage.setItem(memoryKey, toCache(clean))
-      return
-    }
-
-    if (search.remember) {
-      navigate({ search: {}, replace: true })
-      return
-    }
-
-    const cached = localStorage.getItem(memoryKey)
-    if (cached) navigate({ search: toRouterSearch(parseCache(cached)), replace: true })
-  }, [clean, navigate, search.remember, search.resetFilters])
+    if (search.resetFilters || search.remember)
+      void navigate({ search: { view: 'bank' }, replace: true })
+  }, [clean, navigate, search.remember, search.resetFilters, search.view])
 
   const filtered = useMemo(
     () =>
@@ -243,7 +259,7 @@ export function HomePage() {
     [localNotes],
   )
   const sortedQuestions = useMemo(
-    () => sortQuestions(filtered, clean.sort, masteryMap, questionStats, answeredSourceIds),
+    () => sortQuestions(filtered, clean.sort, masteryMap, questionStats ?? {}, answeredSourceIds),
     [answeredSourceIds, clean.sort, filtered, masteryMap, questionStats],
   )
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize))
@@ -256,272 +272,217 @@ export function HomePage() {
   useEffect(() => {
     let cancelled = false
 
+    if (statsFailed) return
     getQuestionStats()
       .then((payload) => {
         if (!cancelled) setQuestionStats(payload.stats)
       })
       .catch(() => {
-        if (!cancelled) setQuestionStats({})
+        if (!cancelled) setStatsFailed(true)
       })
 
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [statsFailed])
 
-  const updateSearch = (changes: Partial<HomeSearch>) => {
+  const updateSearch = (changes: Partial<HomeSearch>, typing = false) => {
     const nextClean = cleanSearch({
       ...clean,
       ...changes,
       page: changes.page ?? 1,
     })
 
-    if (hasUsefulCleanSearch(nextClean)) {
-      localStorage.setItem(memoryKey, toCache(nextClean))
-    } else {
-      localStorage.removeItem(memoryKey)
-    }
-
-    navigate({ search: toRouterSearch(nextClean) })
+    void navigate({ search: toRouterSearch(nextClean), replace: typing, resetScroll: !typing })
   }
 
-  const activeFilterChips = [
-    clean.q
-      ? { label: '搜索', value: clean.q, clear: () => updateSearch({ q: '', page: 1 }) }
-      : undefined,
-    clean.category
-      ? {
-          label: '岗位',
-          value: clean.category,
-          clear: () => updateSearch({ category: undefined, module: undefined, page: 1 }),
-        }
-      : undefined,
-    clean.module
-      ? {
-          label: '模块',
-          value: clean.module,
-          clear: () => updateSearch({ module: undefined, page: 1 }),
-        }
-      : undefined,
-    clean.difficulty
-      ? {
-          label: '难度',
-          value: difficultyLabels[clean.difficulty],
-          clear: () => updateSearch({ difficulty: undefined, page: 1 }),
-        }
-      : undefined,
-    clean.sort !== 'default'
-      ? {
-          label: '排序',
-          value: sortLabel(clean.sort),
-          clear: () => updateSearch({ sort: 'default', page: 1 }),
-        }
-      : undefined,
-  ].filter((chip): chip is { label: string; value: string; clear: () => void } => Boolean(chip))
-
-  return (
-    <main className="page-shell home-shell">
-      <section className="catalog" aria-labelledby="catalog-heading">
-        <form
-          className="filter-bar"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const form = new FormData(event.currentTarget)
-            updateSearch({
-              q: String(form.get('q') ?? ''),
-              category: String(form.get('category') || '') || undefined,
-              module: String(form.get('module') || '') || undefined,
-              page: 1,
-            })
-          }}
-        >
-          <label className="search-field">
-            <Search size={17} aria-hidden="true" />
-            <input
-              type="search"
-              name="q"
-              defaultValue={clean.q}
-              placeholder="搜索题目、模块、标签"
-              aria-label="搜索题目、模块、标签"
-            />
-          </label>
-          <div className="filter-actions">
-            <select
-              className="filter-select"
-              name="category"
-              value={clean.category ?? ''}
-              onChange={(event) =>
-                updateSearch({
-                  category: event.currentTarget.value || undefined,
-                  module: undefined,
-                  page: 1,
-                })
-              }
-              aria-label="岗位"
-            >
-              <option value="">岗位</option>
-              {questionCatalog.categories.map((item) => (
-                <option value={item.name} key={item.name}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-            <select
-              className="filter-select filter-select--module"
-              name="module"
-              value={clean.module ?? ''}
-              onChange={(event) =>
-                updateSearch({ module: event.currentTarget.value || undefined, page: 1 })
-              }
-              aria-label="模块"
-            >
-              <option value="">模块</option>
-              {modules.map((item) => (
-                <option value={item} key={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-            <Link
-              className="filter-reset-button"
-              to="/"
-              search={{ resetFilters: true }}
-              aria-label="重置筛选"
-            >
-              ↻
-            </Link>
-          </div>
-        </form>
-
-        <div className="active-filter-slot">
-          {activeFilterChips.length ? (
-            <nav className="active-filter-row" aria-label="当前筛选">
-              {activeFilterChips.map((chip) => (
-                <button
-                  className="active-filter-chip"
-                  type="button"
-                  onClick={chip.clear}
-                  key={chip.label}
-                >
-                  <span>{chip.label}</span>
-                  <strong>{chip.value}</strong>
-                  <X size={14} aria-hidden="true" />
-                </button>
-              ))}
-            </nav>
-          ) : null}
-        </div>
-
-        <div className="catalog-heading">
-          <h1 id="catalog-heading">{filtered.length} 道问题</h1>
-        </div>
-
-        <div className="question-table">
-          <div className="question-table__header">
-            <span className="question-table__head question-table__head--title">题目</span>
-            <SortHead field="difficulty" label="难度" sort={clean.sort} onSort={updateSearch} />
-            <SortHead field="discussion" label="讨论" sort={clean.sort} onSort={updateSearch} />
-            <SortHead field="mastery" label="掌握" sort={clean.sort} onSort={updateSearch} />
-            <SortHead
-              field="answered"
-              label="作答"
-              sort={clean.sort}
-              onSort={updateSearch}
-              alignEnd
-            />
-          </div>
-
-          <div className="question-list">
-            {pageQuestions.length ? (
-              pageQuestions.map((question, index) => {
-                const answered = answeredSourceIds.has(question.id)
-                const commentCount = questionStats[question.id]?.commentCount ?? 0
-
-                return (
-                  <article className="question-row" key={question.id}>
-                    <div className="question-row__index" aria-hidden="true">
-                      {String((page - 1) * pageSize + index + 1).padStart(2, '0')}
-                    </div>
-                    <div className="question-row__content">
-                      <Link
-                        className="question-row__title"
-                        to="/q/$slug"
-                        params={{ slug: question.slug }}
-                      >
-                        {question.title}
-                      </Link>
-                    </div>
-                    <div className="question-row__difficulty">
-                      <DifficultyBadge difficulty={question.difficulty} />
-                    </div>
-                    <Link
-                      className="question-discussion-count"
-                      to="/q/$slug"
-                      params={{ slug: question.slug }}
-                      aria-label={`${commentCount} 条讨论`}
-                    >
-                      {commentCount}
-                    </Link>
-                    <MasteryStars
-                      sourceId={question.id}
-                      value={masteryMap[question.id] ?? 0}
-                      onChange={setMastery}
-                    />
-                    <Link
-                      className="answer-state"
-                      data-answered={answered ? 'true' : undefined}
-                      to="/q/$slug"
-                      params={{ slug: question.slug }}
-                    >
-                      {answered ? '已答' : '未答'}
-                    </Link>
-                  </article>
-                )
-              })
-            ) : (
-              <div className="empty-list">
-                <strong>没有匹配的问题</strong>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <Pagination
-          page={page}
-          pageCount={pageCount}
-          onPageChange={(nextPage) => updateSearch({ page: nextPage })}
-        />
-      </section>
-    </main>
+  const notice = statsFailed && (
+    <div className="stats-notice" role="status">
+      讨论统计暂不可用
+      <button type="button" onClick={() => setStatsFailed(false)}>
+        重试
+      </button>
+    </div>
   )
-}
 
-function SortHead({
-  field,
-  label,
-  sort,
-  onSort,
-  alignEnd,
-}: {
-  field: SortField
-  label: string
-  sort: QuestionSort
-  onSort: (changes: Partial<HomeSearch>) => void
-  alignEnd?: boolean
-}) {
-  const active = getSortField(sort) === field
-  const nextSort = nextSortFor(field, sort)
+  if (search.view !== 'bank' && featured.length) {
+    return (
+      <>
+        {notice}
+        <FeaturedQuestions topic={search.topic} stats={questionStats} localNotes={localNotes} />
+      </>
+    )
+  }
 
+  const origin = { qfaceList: { to: '/' as const, search: toRouterSearch(clean) } }
+  const reset = () => {
+    setQuery('')
+    void navigate({ search: { view: 'bank' } })
+  }
+  const sorts: QuestionSort[] = [
+    'difficulty',
+    '-difficulty',
+    '-discussion',
+    'discussion',
+    '-mastery',
+    'mastery',
+    '-answered',
+    'answered',
+  ]
   return (
-    <button
-      className={`question-table__head question-table__sort${alignEnd ? ' question-table__sort--end' : ''}`}
-      type="button"
-      onClick={() => onSort({ sort: nextSort, page: 1 })}
-      data-active={active ? 'true' : undefined}
-      aria-label={`${label}${active ? (sort.startsWith('-') ? '降序' : '升序') : '排序'}`}
-    >
-      <span>{label}</span>
-      {active ? sort.startsWith('-') ? <ArrowDown size={14} /> : <ArrowUp size={14} /> : null}
-    </button>
+    <main className="page-shell directory">
+      <div className="directory-title">
+        <h1>
+          内置题库 <small>{questionCatalog.count.toLocaleString('en-US')} 道题</small>
+        </h1>
+        <select
+          className="catalog-sort"
+          value={clean.sort}
+          onChange={(event) => updateSearch({ sort: event.currentTarget.value })}
+          aria-label="题目排序"
+        >
+          <option value="default">默认排序</option>
+          {sorts.map((sort) => (
+            <option key={sort} value={sort}>
+              {sortLabel(sort)}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="catalog-options">
+        <label>
+          <Search size={17} aria-hidden="true" />
+          <input
+            type="search"
+            id="catalog-search"
+            aria-label="搜索问题"
+            placeholder="搜题号、题目、模块或标签"
+            value={query}
+            onChange={(event) => {
+              const value = event.currentTarget.value
+              setQuery(value)
+              updateSearch({ q: value }, true)
+            }}
+          />
+        </label>
+        <select
+          value={clean.category ?? ''}
+          aria-label="方向"
+          onChange={(event) =>
+            updateSearch({
+              category: event.currentTarget.value || undefined,
+              module: undefined,
+            })
+          }
+        >
+          <option value="">全部方向</option>
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="模块"
+          value={clean.module ?? ''}
+          onChange={(event) => updateSearch({ module: event.currentTarget.value || undefined })}
+        >
+          <option value="">全部模块</option>
+          {modules.map((module) => (
+            <option key={module} value={module}>
+              {moduleLabel(module)}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="难度"
+          value={clean.difficulty ?? ''}
+          onChange={(event) =>
+            updateSearch({
+              difficulty: (Number(event.currentTarget.value) as QuestionDifficulty) || undefined,
+            })
+          }
+        >
+          <option value="">全部难度</option>
+          {Object.entries(difficultyLabels).map(([value, label]) => (
+            <option value={value} key={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+      {notice}
+      {hasUsefulCleanSearch({ ...clean, page: 1 }) && (
+        <div className="catalog-result">
+          <span role="status">{filtered.length.toLocaleString('en-US')} 道匹配</span>
+          <button className="practice-link" type="button" onClick={reset}>
+            重置
+          </button>
+        </div>
+      )}
+      {pageQuestions.length ? (
+        pageQuestions.map((question) => {
+          const count = questionStats?.[question.id]?.commentCount
+          const answered = answeredSourceIds.has(question.id)
+          return (
+            <article className="directory-entry" id={question.slug} key={question.id}>
+              <div className="entry-text">
+                <h2>
+                  <Link to="/q/$slug" params={{ slug: question.slug }} state={origin}>
+                    <QuestionLabel title={question.title} />
+                  </Link>
+                </h2>
+                <div className="entry-meta">
+                  <Reference question={question} />
+                  <span>
+                    {question.category} · {moduleLabel(question.module)} ·{' '}
+                    {difficultyLabels[question.difficulty]}
+                  </span>
+                  {count ? (
+                    <Link
+                      to="/q/$slug"
+                      params={{ slug: question.slug }}
+                      state={origin}
+                      hash="discussion"
+                    >
+                      {count} 条讨论
+                    </Link>
+                  ) : null}
+                  {answered && <span>有作答</span>}
+                </div>
+              </div>
+              <MasteryStars
+                sourceId={question.id}
+                value={masteryMap[question.id] ?? 0}
+                onChange={setMastery}
+              />
+              <Link
+                className="write-link"
+                to="/q/$slug"
+                params={{ slug: question.slug }}
+                state={{ ...origin, qfaceWrite: true }}
+              >
+                <PencilLine size={16} />
+                {answered ? '继续作答' : '写回答'}
+              </Link>
+              <BookmarkButton sourceId={question.id} />
+            </article>
+          )
+        })
+      ) : (
+        <div className="empty-list">
+          <strong>没有匹配的问题</strong>
+          <button className="practice-button secondary" type="button" onClick={reset}>
+            显示全部题目
+          </button>
+        </div>
+      )}
+      <Pagination
+        page={page}
+        pageCount={pageCount}
+        onPageChange={(page) => updateSearch({ page })}
+      />
+    </main>
   )
 }
